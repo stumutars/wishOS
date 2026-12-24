@@ -1611,5 +1611,199 @@
     });
   }
 </script>
+<!-- WISHOS AYARLAR PANELI (MOBIL + MASAUSTU) -->
+<style id="wishos-settings-style">
+  .wishos-settings-btn {
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border, #2a3b50);
+    background: var(--panel-2, #1c2838);
+    color: var(--text, #e6edf5);
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .wishos-settings-btn:hover {
+    filter: brightness(1.1);
+  }
+
+  #wishosSettingsModal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+    background: rgba(6, 10, 15, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 99999;
+  }
+  #wishosSettingsModal.open {
+    display: flex;
+  }
+
+  .wishos-settings-box {
+    width: min(460px, 100%);
+    max-height: 85dvh;
+    overflow-y: auto;
+    background: var(--panel, #16202d);
+    color: var(--text, #e6edf5);
+    border: 1px solid var(--border, #2a3b50);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+  .wishos-settings-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .wishos-settings-close {
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border, #2a3b50);
+    background: transparent;
+    color: var(--text, #e6edf5);
+    cursor: pointer;
+  }
+  .wishos-settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .wishos-settings-item {
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border, #2a3b50);
+    background: var(--panel-2, #1c2838);
+    color: var(--text, #e6edf5);
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+  }
+  .wishos-settings-item.danger {
+    grid-column: 1 / -1;
+    border-color: rgba(239, 68, 68, 0.55);
+    color: #fca5a5;
+  }
+
+  @media (max-width: 768px) {
+    .bottom-dock,
+    .dock-bar,
+    .footer-dock,
+    .footer-actions,
+    [class*="dock"] {
+      display: none !important;
+    }
+    header,
+    .top-nav,
+    .nav-tabs,
+    nav {
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+</style>
+
+<div id="wishosSettingsModal" aria-hidden="true">
+  <div class="wishos-settings-box">
+    <div class="wishos-settings-head">
+      <strong>Ayarlar</strong>
+      <button type="button" class="wishos-settings-close" id="wishosCloseSettings">Kapat</button>
+    </div>
+    <div class="wishos-settings-grid">
+      <button type="button" class="wishos-settings-item" data-wishos-action="mode">Mod Değişimi</button>
+      <button type="button" class="wishos-settings-item" data-wishos-action="mute">Ses Aç / Kapat</button>
+      <button type="button" class="wishos-settings-item" data-wishos-action="theme">Açık / Koyu Tema</button>
+      <button type="button" class="wishos-settings-item" data-wishos-action="log">LOG</button>
+      <button type="button" class="wishos-settings-item" data-wishos-action="export">İndir</button>
+      <button type="button" class="wishos-settings-item" data-wishos-action="import">Yükle</button>
+      <button type="button" class="wishos-settings-item danger" data-wishos-action="reset">Sıfırla</button>
+    </div>
+  </div>
+</div>
+
+<script id="wishos-settings-script">
+  (function () {
+    const modal = document.getElementById("wishosSettingsModal");
+    const closeBtn = document.getElementById("wishosCloseSettings");
+
+    function openModal() {
+      modal?.classList.add("open");
+      modal?.setAttribute("aria-hidden", "false");
+    }
+    function closeModal() {
+      modal?.classList.remove("open");
+      modal?.setAttribute("aria-hidden", "true");
+    }
+
+    function ensureNavButton() {
+      if (document.getElementById("wishosOpenSettings")) return;
+      const targets = [
+        document.querySelector("header .nav"),
+        document.querySelector("header nav"),
+        document.querySelector(".nav-tabs"),
+        document.querySelector(".top-nav"),
+        document.querySelector("header")
+      ];
+      const host = targets.find(Boolean);
+      if (!host) return;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "wishosOpenSettings";
+      btn.className = "wishos-settings-btn";
+      btn.textContent = "Ayarlar";
+      btn.addEventListener("click", openModal);
+      host.appendChild(btn);
+    }
+
+    function findMatchingButton(keywords) {
+      const buttons = Array.from(document.querySelectorAll("button, [role='button']"));
+      return buttons.find((btn) => {
+        if (modal?.contains(btn) || btn.id === "wishosOpenSettings") return false;
+        const txt = (btn.textContent || "").trim().toLowerCase();
+        const id = (btn.id || "").toLowerCase();
+        return keywords.some((k) => txt.includes(k) || id.includes(k));
+      });
+    }
+
+    const actionMap = {
+      mode: ["mod değişimi", "mod", "mode"],
+      mute: ["ses açık", "ses kapalı", "ses", "mute"],
+      theme: ["açık tema", "koyu tema", "tema", "theme"],
+      log: ["log", "hareket"],
+      export: ["indir", "export", "yedek"],
+      import: ["yükle", "import"],
+      reset: ["sıfırla", "reset"]
+    };
+
+    modal?.querySelectorAll("[data-wishos-action]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-wishos-action");
+        const target = findMatchingButton(actionMap[key] || []);
+        if (target) {
+          target.click();
+        }
+        closeModal();
+      });
+    });
+
+    closeBtn?.addEventListener("click", closeModal);
+    modal?.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", ensureNavButton);
+    } else {
+      ensureNavButton();
+    }
+  })();
+</script>
 </body>
 </html>
