@@ -1,4 +1,4 @@
-const CACHE_NAME = "wishos-v3-6";
+const CACHE_NAME = "wishos-v3-7";
 const ASSETS = [
   "./",
   "./index.html",
