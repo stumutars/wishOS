@@ -1,0 +1,1615 @@
+<!doctype html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta name="theme-color" content="#0c1118">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WishOS">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WishOS v3.5 — Kişisel Başarım & Profil</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0c1118; --bg-2: #121a24; --panel: #16202d; --panel-2: #1c2838;
+      --border: #2a3b50; --text: #e6edf5; --muted: #8fa2b8;
+      --common: #7d8b9c; --rare: #38bdf8; --epic: #a855f7; --legendary: #f59e0b; --mythic: #ec4899;
+      --danger: #ef4444; --ok: #22c55e; --locked-border: #4b5563;
+      --xp-c1: #38bdf8; --xp-c2: #60a5fa;
+      --topbar-bg: rgba(12, 17, 24, 0.92);
+      --body-grad: radial-gradient(circle at top, #172436 0%, var(--bg) 55%);
+    }
+    [data-theme="light"] {
+      --bg: #eef3f8; --bg-2: #e4ebf3; --panel: #ffffff; --panel-2: #f4f7fb;
+      --border: #cbd5e1; --text: #0f172a; --muted: #475569; --locked-border: #94a3b8;
+      --topbar-bg: rgba(255, 255, 255, 0.92);
+      --body-grad: radial-gradient(circle at top, #dbeafe 0%, var(--bg) 60%);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--body-grad); color: var(--text); min-height: 100vh; transition: background .2s ease, color .2s ease; }
+    .topbar { position: sticky; top: 0; z-index: 20; background: var(--topbar-bg); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+    .brand span { color: var(--rare); }
+    .nav { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .nav button, .btn { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px; font-size: 13px; cursor: pointer; }
+    .nav button.active { background: #1e354d; border-color: var(--rare); color: #fff; }
+    .btn.primary { background: #1d4ed8; border-color: #3b82f6; color: #fff; font-weight: 600; }
+    .btn.gold { background: rgba(245,158,11,.16); border-color: var(--legendary); color: #d97706; }
+    [data-theme="dark"] .btn.gold { color: #fcd34d; }
+    .btn.danger { background: rgba(239,68,68,.15); border-color: var(--danger); color: #dc2626; }
+    [data-theme="dark"] .btn.danger { color: #fca5a5; }
+    .btn:hover, .nav button:hover { filter: brightness(1.08); }
+    .btn:disabled { opacity: .55; cursor: default; }
+
+    .splash-screen { position: fixed; inset: 0; z-index: 900; background: radial-gradient(circle at center, #182940 0%, #090d13 75%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #fff; transition: opacity .35s ease, visibility .35s ease; }
+    .splash-screen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .splash-logo { font-size: 46px; font-weight: 900; letter-spacing: .5px; }
+    .splash-logo span { color: var(--rare); }
+    .splash-bar { width: 220px; height: 5px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; }
+    .splash-bar > i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--rare), var(--mythic)); animation: splashFill .75s ease forwards; }
+    @keyframes splashFill { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+
+    .topbar-datetime { display: flex; align-items: center; gap: 10px; padding: 6px 12px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--border); cursor: pointer; line-height: 1.2; min-width: 142px; transition: border-color .15s ease; }
+    .topbar-datetime:hover { border-color: var(--rare); }
+    .topbar-clock-logo { width: 28px; height: 28px; border-radius: 8px; background: rgba(56,189,248,.14); border: 1px solid rgba(56,189,248,.35); display: flex; align-items: center; justify-content: center; font-size: 15px; flex: 0 0 28px; }
+    .topbar-clock-text { display: flex; flex-direction: column; align-items: flex-end; flex: 1; }
+    .topbar-time { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text); }
+    .topbar-date { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+    .steam-level-ring {
+      --ring-color: #3b82f6; width: 56px; height: 56px; border-radius: 14px;
+      border: 3px solid var(--ring-color); background: rgba(12, 17, 24, 0.88); color: #f8fafc;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 0 16px color-mix(in srgb, var(--ring-color) 38%, transparent);
+      flex: 0 0 56px; margin-left: auto;
+    }
+    .steam-level-ring strong { font-size: 18px; line-height: 1; font-weight: 800; }
+    .steam-level-ring span { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; margin-top: 2px; }
+
+    .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill-btn { background: var(--bg-2); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .pill-btn.active { background: #1e354d; border-color: var(--rare); color: #fff; }
+    .pill-btn[data-rarity="common"].active { background: rgba(125,139,156,.22); border-color: var(--common); }
+    .pill-btn[data-rarity="rare"].active { background: rgba(56,189,248,.2); border-color: var(--rare); }
+    .pill-btn[data-rarity="epic"].active { background: rgba(168,85,247,.2); border-color: var(--epic); }
+    .pill-btn[data-rarity="legendary"].active { background: rgba(245,158,11,.2); border-color: var(--legendary); }
+    .pill-btn[data-rarity="mythic"].active { background: rgba(236,72,153,.22); border-color: var(--mythic); }
+
+    .container { max-width: 1320px; margin: 22px auto; padding: 0 16px 96px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    .profile-shell { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 16px; align-items: start; }
+    .profile-sidebar { position: sticky; top: 72px; display: flex; flex-direction: column; gap: 14px; }
+    .profile-side-log { background: linear-gradient(155deg, var(--panel) 0%, var(--bg-2) 100%); border: 1px solid var(--border); border-left: 4px solid var(--rare); border-radius: 14px; padding: 18px; }
+    .mini-log-list { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; max-height: 46vh; overflow-y: auto; padding-right: 2px; }
+    .mini-log-item { background: var(--bg-2); border: 1px solid var(--border); border-left: 3px solid var(--rare); border-radius: 10px; padding: 11px 12px; font-size: 13px; line-height: 1.4; }
+    .mini-log-item.ach { border-left-color: var(--legendary); }
+    .mini-log-item.quest { border-left-color: var(--ok); }
+    .mini-log-item.mythic { border-left-color: var(--mythic); }
+    .mini-log-time { font-size: 11px; color: var(--muted); margin-top: 5px; display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+
+    .focus-today-card { background: linear-gradient(155deg, var(--panel) 0%, var(--bg-2) 100%); border: 1px solid var(--border); border-left: 4px solid var(--rare); border-radius: 14px; padding: 16px 18px; }
+    .focus-today-val { font-size: 20px; font-weight: 800; margin-top: 6px; color: var(--text); }
+    .focus-today-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .rarity-dist-bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: var(--bg-2); border: 1px solid var(--border); margin-top: 10px; }
+    .rarity-dist-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; font-size: 11px; color: var(--muted); }
+    .set-badges-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .set-badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(56,189,248,.14); border: 1px solid rgba(56,189,248,.4); color: var(--rare); }
+    .night-pill { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: rgba(168,85,247,.18); border: 1px solid rgba(168,85,247,.45); color: #d8b4fe; }
+    .unlock-stamp { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(34,197,94,.14); border: 1px solid rgba(34,197,94,.4); color: var(--ok); }
+    .budget-over-pill { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: rgba(239,68,68,.18); border: 1px solid rgba(239,68,68,.55); color: #fca5a5; }
+
+    .wishos-stats-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+    .wishos-stat-card { background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .wishos-stat-val { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
+    .wishos-xp-bars { display: flex; align-items: flex-end; gap: 5px; height: 42px; margin-top: 8px; }
+    .wishos-xp-bar { flex: 1; background: linear-gradient(180deg, var(--xp-c1), var(--xp-c2)); border-radius: 5px 5px 2px 2px; min-height: 4px; }
+
+    .wishos-showcase-16 { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+    .showcase-tile { position: relative; aspect-ratio: 1 / 1; width: 100%; border-radius: 8px; background: var(--bg-2); border: 1px dashed rgba(143,162,184,.38); display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; }
+    .showcase-tile.filled { border-style: solid; border-color: var(--border); }
+    .showcase-tile.filled[data-rarity="rare"] { border-color: var(--rare); }
+    .showcase-tile.filled[data-rarity="epic"] { border-color: var(--epic); }
+    .showcase-tile.filled[data-rarity="legendary"] { border-color: var(--legendary); }
+    .showcase-tile.filled[data-rarity="mythic"] { border-color: var(--mythic); }
+    .showcase-tile .ach-icon { width: 100%; height: 100%; border: none; border-radius: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; }
+    .showcase-tile .ach-emoji { font-size: clamp(22px, 2.5vw, 36px); line-height: 1; }
+    .showcase-tile .ach-img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+    .showcase-plus { font-size: 16px; color: var(--muted); user-select: none; }
+
+    .countdown-list { display: flex; flex-direction: column; gap: 10px; }
+    .countdown-card { --c-accent: var(--mythic); background: var(--bg-2); border: 1px solid var(--border); border-left: 4px solid var(--c-accent); border-radius: 12px; padding: 12px 14px; }
+    .countdown-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .countdown-title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .countdown-logo { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 20px; overflow: hidden; }
+    .countdown-logo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+    .countdown-title { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .countdown-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; text-align: center; }
+    .countdown-box { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 6px 4px; }
+    .countdown-box strong { display: block; font-size: 15px; color: var(--c-accent); }
+    .countdown-box span { font-size: 10px; color: var(--muted); text-transform: uppercase; }
+
+    .savings-banner { margin-top: 12px; background: var(--bg-2); border: 1px solid var(--border); border-left: 4px solid var(--legendary); border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    .color-swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+    .color-swatch { width: 30px; height: 30px; border-radius: 999px; border: 2px solid transparent; cursor: pointer; }
+    .color-swatch.active { border-color: var(--text); transform: scale(1.12); }
+
+    .wishos-tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+    .wishos-tag-btn { padding: 4px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-2); color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 600; }
+    .wishos-tag-btn.is-active { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+    .journal-tag-pill { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(56,189,248,.14); border: 1px solid rgba(56,189,248,.35); color: var(--rare); margin-bottom: 6px; width: fit-content; }
+    .wishos-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; margin-right: 8px; background: rgba(148,163,184,.18); }
+    .wishos-badge.mythic { background: rgba(236,72,153,.25); color: #f9a8d4; }
+    .wishos-badge.level { background: rgba(59,130,246,.25); color: #93c5fd; }
+    .wishos-badge.io { background: rgba(34,197,94,.22); color: #86efac; }
+    .wishos-undo-toast { position: fixed; left: 20px; bottom: 72px; z-index: 260; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border); color: var(--text); box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+
+    .creator-layout { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 22px; align-items: start; }
+    .creator-head { margin-bottom: 18px; }
+    .creator-head h2 { margin: 0 0 4px; font-size: 20px; }
+    .field { margin-bottom: 14px; }
+    .field-label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; margin-bottom: 6px; }
+    .field input[type="text"], .field input[type="number"], .field select { width: 100%; padding: 10px 12px; border-radius: 10px; font-size: 14px; }
+    .media-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--bg-2); border: 1px dashed var(--border); border-radius: 12px; padding: 12px; }
+    .media-preview { width: 58px; height: 58px; flex: 0 0 58px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 30px; overflow: hidden; }
+    .media-preview img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+    .media-controls { flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: 8px; }
+    .media-controls-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; cursor: pointer; gap: 12px; }
+    .toggle-row input { width: 17px; height: 17px; accent-color: var(--rare); cursor: pointer; flex: 0 0 auto; }
+    .preview-panel { background: var(--bg-2); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .preview-panel h4 { margin: 0 0 12px; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
+    .logo-preview-box { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+    .logo-preview-square { width: 72px; height: 72px; border-radius: 14px; background: var(--panel); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 38px; overflow: hidden; flex: 0 0 72px; }
+    .logo-preview-square img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+    .preview-tips { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+    .manage-delete-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; max-height: 440px; overflow-y: auto; }
+    .manage-delete-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .manage-delete-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .manage-delete-icon { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .manage-delete-icon img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+
+    .profile-top-grid { display: grid; grid-template-columns: minmax(320px, 1.35fr) minmax(260px, 1fr); gap: 22px; align-items: center; }
+    .profile-left { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 8px; padding: 6px 0; }
+    .profile-header-row { display: flex; align-items: center; gap: 18px; width: 100%; }
+
+    .avatar-wrap { --glow: rgba(143, 162, 184, 0.45); --glow-strong: rgba(143, 162, 184, 0.85); width: 104px; height: 104px; border-radius: 16px; padding: 3px; background: var(--panel-2); border: 3px solid var(--border); display: grid; place-items: center; font-size: 46px; overflow: visible; position: relative; animation: frameGlow 2.4s ease-in-out infinite alternate; flex: 0 0 104px; }
+    .avatar-wrap::before { content: ""; position: absolute; inset: -5px; border-radius: 20px; padding: 2px; background: linear-gradient(120deg, transparent, var(--glow-strong), transparent, var(--glow), transparent); background-size: 260% 260%; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; pointer-events: none; animation: frameSweep 3.2s linear infinite; }
+    .avatar-wrap > span { width: 100%; height: 100%; display: grid; place-items: center; border-radius: 12px; overflow: hidden; position: relative; z-index: 1; background: var(--bg-2); }
+    .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; border-radius: 12px; display: block; }
+    @keyframes frameGlow { 0% { box-shadow: 0 0 10px var(--glow), inset 0 0 6px var(--glow); } 100% { box-shadow: 0 0 26px var(--glow-strong), 0 0 42px var(--glow), inset 0 0 14px var(--glow); } }
+    @keyframes frameSweep { 0% { background-position: 0% 50%; } 100% { background-position: 260% 50%; } }
+    .avatar-wrap.frame-lvl-1 { --glow: rgba(148, 163, 184, 0.35); --glow-strong: rgba(203, 213, 225, 0.78); border-color: #94a3b8; }
+    .avatar-wrap.frame-lvl-20 { --glow: rgba(56, 189, 248, 0.45); --glow-strong: rgba(125, 211, 252, 0.95); border-color: #38bdf8; }
+    .avatar-wrap.frame-lvl-40 { --glow: rgba(52, 211, 153, 0.45); --glow-strong: rgba(110, 231, 183, 0.95); border-color: #10b981; }
+    .avatar-wrap.frame-lvl-60 { --glow: rgba(168, 85, 247, 0.5); --glow-strong: rgba(216, 180, 254, 0.98); border-color: #a855f7; }
+    .avatar-wrap.frame-lvl-80 { --glow: rgba(251, 113, 133, 0.52); --glow-strong: rgba(253, 164, 175, 0.98); border-color: #fb7185; }
+    .avatar-wrap.frame-lvl-100 { --glow: rgba(236, 72, 153, 0.6); --glow-strong: rgba(103, 232, 249, 0.98); border-color: #ec4899; }
+
+    .xp-box { width: 100%; max-width: 380px; }
+    .bar { height: 6px; background: var(--bg-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--xp-c1), var(--xp-c2)); width: 0%; transition: width .3s ease, background .25s ease; }
+
+    .stats-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+    .stat { background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: left; }
+    .stat strong { display: block; font-size: 22px; margin-top: 4px; }
+
+    .lists-form-grid { display: grid; grid-template-columns: 165px minmax(0, 1fr) 120px 120px 115px 100px auto; gap: 8px; align-items: center; }
+    .lists-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .list-item-card { background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .list-item-title { font-weight: 700; font-size: 14px; }
+    .list-item-meta { font-size: 11px; color: var(--muted); margin-top: 3px; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .list-score-pill { font-size: 11px; font-weight: 800; color: #fcd34d; background: rgba(245,158,11,.16); border: 1px solid rgba(245,158,11,.35); border-radius: 999px; padding: 1px 7px; }
+    .list-share-pill { font-size: 10px; font-weight: 700; border-radius: 999px; padding: 1px 6px; border: 1px solid var(--border); color: var(--rare); background: rgba(56,189,248,.12); }
+    .list-item-note { font-size: 12px; color: var(--text); margin-top: 5px; opacity: .9; word-break: break-word; }
+
+    .vault-layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.78fr); gap: 16px; align-items: start; }
+    .vault-side { position: sticky; top: 72px; }
+    .vault-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .vault-kpi { background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .vault-kpi strong { display: block; font-size: 20px; margin-top: 4px; }
+    .vault-cat-bar { display: flex; height: 9px; border-radius: 999px; overflow: hidden; background: var(--bg-2); border: 1px solid var(--border); margin-top: 8px; }
+    .vault-cat-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; font-size: 11px; color: var(--muted); }
+    .vault-form-grid { display: grid; grid-template-columns: 120px 120px 140px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+    .savings-assets-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .savings-form-grid { display: grid; grid-template-columns: 125px 125px 115px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+    .debt-summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .debt-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .debt-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--bg-2); border: 1px solid var(--border); border-left: 4px solid var(--danger); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+    .debt-row.receivable { border-left-color: var(--ok); }
+    .debt-row.settled { opacity: .6; }
+    .tx-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--bg-2); border: 1px solid var(--border); border-left: 4px solid var(--ok); border-radius: 10px; padding: 11px 14px; margin-bottom: 8px; }
+    .tx-row.expense { border-left-color: var(--danger); }
+    .tx-row.over-budget { border-color: rgba(239,68,68,.55); background: rgba(239,68,68,.08); }
+    .tx-amt.income { color: var(--ok); font-weight: 800; }
+    .tx-amt.expense { color: var(--danger); font-weight: 800; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
+
+    .journal-layout { display: grid; grid-template-columns: 265px minmax(0, 1fr); gap: 16px; align-items: start; }
+    .mood-sidebar { position: sticky; top: 72px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .mood-summary-box { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--border); font-size: 12px; }
+    .mood-history-vertical { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; max-height: 62vh; overflow-y: auto; }
+    .mood-history-item { background: var(--bg-2); border: 1px solid var(--border); border-left: 3px solid var(--rare); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+    .mood-history-date { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .mood-history-val { font-size: 14px; font-weight: 700; margin-top: 3px; }
+
+    .journal-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .journal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-top: 12px; }
+    .journal-card { min-height: 195px; background: linear-gradient(160deg, var(--panel-2) 0%, var(--bg-2) 100%); border: 1px solid var(--border); border-top: 4px solid var(--rare); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; cursor: pointer; overflow: hidden; }
+    .journal-card.pinned { border-top-color: var(--legendary); }
+    .journal-card-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px dashed var(--border); }
+    .journal-card-date { font-size: 12px; font-weight: 800; color: var(--rare); }
+    .journal-card-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+    .journal-card-body { font-size: 13px; color: var(--text); line-height: 1.45; flex: 1; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; white-space: pre-wrap; word-break: break-word; }
+    .journal-card-foot { font-size: 11px; color: var(--muted); margin-top: 8px; display: flex; justify-content: space-between; }
+
+    .notebook-modal { width: 100%; max-width: 640px; max-height: 84vh; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--border); border-left: 10px solid var(--rare); border-radius: 6px 14px 14px 6px; padding: 20px 26px; }
+    .notebook-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 2px solid rgba(56,189,248,.35); }
+    .notebook-date { font-size: 17px; font-weight: 800; }
+    .notebook-sub { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; }
+    .notebook-content { flex: 1; overflow-y: auto; font-size: 15px; line-height: 28px; white-space: pre-wrap; word-break: break-word; min-height: 180px; }
+    .notebook-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--border); }
+
+    .ach-section-title { font-size: 12px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); margin: 14px 0 10px; display: flex; align-items: center; gap: 8px; }
+    .ach-section-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    .ach-card { display: flex; gap: 12px; align-items: center; background: var(--panel-2); border: 1px solid var(--border); border-left: 4px solid var(--common); border-radius: 12px; padding: 12px; overflow: hidden; }
+    .ach-card[data-rarity="rare"] { border-left-color: var(--rare); }
+    .ach-card[data-rarity="epic"] { border-left-color: var(--epic); }
+    .ach-card[data-rarity="legendary"] { border-left-color: var(--legendary); }
+    .ach-card[data-rarity="mythic"] { border-left-color: var(--mythic); }
+    .ach-card.milestone { border-style: dashed; border-left-style: solid; }
+    .ach-card.locked { border-left-color: var(--locked-border) !important; }
+    .ach-icon { width: 56px; height: 56px; flex: 0 0 56px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; overflow: hidden; user-select: none; }
+    .ach-emoji { font-size: 30px; line-height: 1; }
+    .ach-img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+    .ach-card.locked .ach-icon { filter: grayscale(1) opacity(.65); }
+    .ach-body { flex: 1; min-width: 0; }
+    .ach-title { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ach-meta { font-size: 12px; color: var(--muted); margin-top: 2px; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .ach-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
+
+    .ach-card:not(.locked)[data-rarity="legendary"] .ach-icon, .collector-tile:not(.locked)[data-rarity="legendary"] .ach-icon { border-color: var(--legendary); animation: achGlowGold 2.2s ease-in-out infinite alternate; }
+    .ach-card:not(.locked)[data-rarity="mythic"] .ach-icon, .collector-tile:not(.locked)[data-rarity="mythic"] .ach-icon { border-color: var(--mythic); animation: achGlowMythic 2s ease-in-out infinite alternate; }
+    @keyframes achGlowGold { 0% { box-shadow: 0 0 8px rgba(245,158,11,.35); } 100% { box-shadow: 0 0 20px rgba(245,158,11,.85); } }
+    @keyframes achGlowMythic { 0% { box-shadow: 0 0 10px rgba(236,72,153,.45); } 100% { box-shadow: 0 0 26px rgba(236,72,153,.95), 0 0 40px rgba(56,189,248,.35); } }
+
+    .mini-bar { width: 100%; height: 6px; margin-top: 7px; background: var(--bg-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .mini-bar > i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--rare), #60a5fa); transition: width .42s ease; }
+
+    #collectorList { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 10px; }
+    .collector-tile { position: relative; width: 64px; height: 64px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--border); border-bottom: 3px solid var(--common); display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; }
+    .collector-tile[data-rarity="rare"] { border-bottom-color: var(--rare); }
+    .collector-tile[data-rarity="epic"] { border-bottom-color: var(--epic); }
+    .collector-tile[data-rarity="legendary"] { border-bottom-color: var(--legendary); }
+    .collector-tile[data-rarity="mythic"] { border-bottom-color: var(--mythic); }
+    .collector-tile .ach-icon { width: 100%; height: 100%; border-radius: 11px; border: none; background: transparent; }
+
+    .collector-tooltip { position: fixed; z-index: 300; pointer-events: none; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 12px; white-space: nowrap; box-shadow: 0 10px 24px rgba(0,0,0,.35); opacity: 0; transform: translate(-50%, calc(-100% - 8px)); transition: opacity .14s ease; }
+    .collector-tooltip.show { opacity: 1; }
+    .collector-tooltip small { display: block; color: var(--muted); font-size: 11px; }
+
+    input, select, textarea { background: var(--bg-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-family: inherit; font-size: 13px; }
+    textarea { width: 100%; min-height: 140px; resize: vertical; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+
+    .quests-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .quest-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+    .quest-meta-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .quest-chip { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--panel); border: 1px solid var(--border); color: var(--muted); }
+    .quest-chip.prio-high { border-color: var(--danger); color: #ef4444; }
+    .quest-chip.prio-mid { border-color: var(--legendary); color: #d97706; }
+    .quest-head { margin: 0 0 12px; display: flex; align-items: center; justify-content: space-between; font-size: 15px; }
+    .quest-badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--border); color: var(--muted); }
+
+    .log-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--bg-2); border: 1px solid var(--border); border-left: 3px solid var(--rare); border-radius: 10px; padding: 11px 14px; margin-bottom: 8px; }
+    .log-item.clickable { cursor: pointer; border-left-color: var(--ok); }
+    .log-item.reward { border-left-color: var(--legendary); }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 120; background: rgba(6,10,15,.72); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 640px; max-height: 88vh; overflow-y: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .avatar-presets { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+    .avatar-presets button { width: 42px; height: 42px; border-radius: 10px; font-size: 20px; background: var(--bg-2); border: 1px solid var(--border); cursor: pointer; }
+    .avatar-presets button.active { border-color: var(--legendary); }
+    .modal-field { margin-bottom: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .modal-field input, .modal-field select, .modal-field textarea { width: 100%; }
+    .modal-field textarea { min-height: 82px; }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+    .picker-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--border); margin-bottom: 8px; }
+    .picker-row.disabled { opacity: .5; }
+    .picker-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .picker-icon { width: 40px; height: 40px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; overflow: hidden; flex: 0 0 40px; }
+
+    .frames-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; }
+    .frame-card { background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+    .frame-card.active { border-color: var(--ok); }
+    .frame-card.locked { opacity: .68; }
+    .frame-card .avatar-wrap { width: 68px; height: 68px; font-size: 28px; margin: 0; flex: 0 0 68px; }
+    .frame-tag { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+    .frame-tag.unlocked { border-color: rgba(34,197,94,.5); color: var(--ok); }
+
+    .toast { position: fixed; right: 20px; bottom: 72px; width: 350px; z-index: 99; display: flex; gap: 12px; align-items: center; background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--legendary); border-radius: 12px; padding: 12px; transform: translateX(135%); transition: transform .3s ease; }
+    .toast.show { transform: translateX(0); }
+    .toast-icon { width: 52px; height: 52px; flex: 0 0 52px; border-radius: 8px; background: var(--bg-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 28px; overflow: hidden; }
+    .toast-icon img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+    .toast-body { min-width: 0; flex: 1; }
+    .toast-title { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .mythic-center-backdrop { position: fixed; inset: 0; z-index: 250; display: none; align-items: center; justify-content: center; padding: 20px; background: radial-gradient(circle, rgba(236,72,153,.22) 0%, rgba(6,10,15,.72) 70%); backdrop-filter: blur(4px); pointer-events: none; }
+    .mythic-center-backdrop.show { display: flex; }
+    .mythic-center-card { position: relative; min-width: 340px; max-width: 480px; width: 100%; background: linear-gradient(155deg, #2b1328 0%, #141c2b 55%, #24122a 100%); border: 2px solid var(--mythic); border-radius: 20px; padding: 26px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; color: #fff; animation: mythicPop .55s ease forwards, achGlowMythic 1.7s ease-in-out infinite alternate; }
+    .mythic-center-icon { width: 84px; height: 84px; border-radius: 16px; border: 2px solid #f9a8d4; background: #0b1118; display: flex; align-items: center; justify-content: center; font-size: 44px; overflow: hidden; }
+    .mythic-center-icon img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+    @keyframes mythicPop { 0% { opacity: 0; transform: scale(.65) translateY(18px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+
+    .bottom-dock-left { position: fixed; left: 16px; bottom: 16px; z-index: 95; display: flex; gap: 8px; align-items: center; }
+    .bottom-dock-right { position: fixed; right: 16px; bottom: 16px; z-index: 95; display: flex; gap: 8px; align-items: center; }
+    .dock-btn { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 9px 14px; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.28); }
+    .dock-btn:hover { border-color: var(--rare); }
+    .dock-btn.danger { border-color: var(--danger); color: #dc2626; }
+    [data-theme="dark"] .dock-btn.danger { color: #fca5a5; }
+
+    .clock-overlay { position: fixed; inset: 0; z-index: 500; background: #000000; color: #ffffff; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; cursor: pointer; user-select: none; }
+    .clock-overlay.open { display: flex; }
+    .clock-time { font-size: clamp(54px, 14vw, 148px); font-weight: 800; letter-spacing: 6px; font-variant-numeric: tabular-nums; }
+    .clock-date { font-size: clamp(18px, 3vw, 30px); font-weight: 600; color: #cbd5e1; }
+    .clock-sub { color: #94a3b8; font-size: 14px; }
+
+    .hidden-tab { display: none; }
+    @media (max-width: 1020px) { .wishos-showcase-16 { grid-template-columns: repeat(8, minmax(0, 1fr)); } .lists-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 960px) { .profile-shell, .vault-layout { grid-template-columns: 1fr; } .profile-sidebar, .vault-side { position: static; } }
+    @media (max-width: 860px) { .profile-top-grid, .grid-2, .grid-3, .lists-grid, .lists-form-grid, .vault-kpis, .vault-form-grid, .savings-assets-grid, .savings-form-grid, .creator-layout, .wishos-stats-strip, .journal-layout { grid-template-columns: 1fr; } .mood-sidebar { position: static; } .stats-strip { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <div id="splashScreen" class="splash-screen">
+    <div class="splash-logo">🦋 Wish<span>OS</span> <span style="font-size:20px;font-weight:600;color:#94a3b8">v3.5</span></div>
+    <div class="splash-bar"><i></i></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">🦋 Wish<span>OS</span> <span class="muted" style="font-weight:500">v3.5</span></div>
+    <nav class="nav" id="tabs">
+      <button data-tab="profile" class="active">Profilim</button>
+      <button data-tab="achievements">Başarımlar</button>
+      <button data-tab="quests">Hedefler</button>
+      <button data-tab="lists">Listelerim</button>
+      <button data-tab="vault">Kasa</button>
+      <button data-tab="journal">Günlüğüm</button>
+      <button data-tab="manage">Yönetici</button>
+    </nav>
+    <div class="nav">
+      <div id="topbarDateTime" class="topbar-datetime" title="Odak moduna geçmek için tıkla (Alt+F)" onclick="openClockMode()">
+        <span class="topbar-clock-logo">🕒</span>
+        <span class="topbar-clock-text">
+          <span id="topbarTime" class="topbar-time">00:00:00</span>
+          <span id="topbarDate" class="topbar-date">-- -- ----</span>
+        </span>
+      </div>
+      <input id="fileImport" type="file" accept=".json" hidden />
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-profile">
+      <div class="profile-shell">
+        <aside class="profile-sidebar">
+          <div class="profile-side-log">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <h3 style="margin:0;font-size:16px">✨ Son Hareketler</h3>
+              <button type="button" class="btn" style="padding:4px 10px;font-size:11px" onclick="openLogModal()">Tümü</button>
+            </div>
+            <div class="muted" style="font-size:12px;margin-top:3px">Son açılan başarımlar ve hedefler.</div>
+            <div id="profileMiniLog" class="mini-log-list"></div>
+          </div>
+
+          <div class="focus-today-card">
+            <div class="muted" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px">🎯 Odak Modu (Bugün)</div>
+            <div id="focusTodayVal" class="focus-today-val">Odak modunda: 0 dk</div>
+            <div id="focusTodaySub" class="focus-today-sub">Tam ekran saat modunda geçirdiğin süre otomatik sayılır.</div>
+            <button type="button" class="btn" style="width:100%;margin-top:10px;font-size:12px" onclick="openClockMode()">Odak Modunu Aç</button>
+          </div>
+        </aside>
+
+        <div>
+          <div class="card">
+            <div class="profile-top-grid">
+              <div class="profile-left">
+                <div class="profile-header-row">
+                  <div id="avatarFrame" class="avatar-wrap frame-lvl-1"><span id="pAvatar">👤</span></div>
+                  <div style="min-width:0">
+                    <div style="font-size:26px;font-weight:800" id="pName">Umut</div>
+                    <div id="pTitle" style="color:var(--legendary);font-weight:700;font-size:14px;margin-top:2px">Çaylak</div>
+                  </div>
+                  <div id="steamLevelRing" class="steam-level-ring" title=""><strong>1</strong><span>LVL</span></div>
+                </div>
+                <div class="xp-box">
+                  <div class="bar"><i id="xpFill"></i></div>
+                  <div class="muted" id="xpText" style="margin-top:5px;font-size:12px"></div>
+                </div>
+                <div id="pBio" class="muted" style="max-width:560px"></div>
+                <div id="setBadgesRow" class="set-badges-row"></div>
+                <div class="ach-actions" style="margin-top:2px">
+                  <button class="btn primary" onclick="openProfileModal()">Profili Düzenle</button>
+                </div>
+              </div>
+              <div class="stats-strip" id="statsStrip"></div>
+            </div>
+            <div id="rarityDistBox" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)"></div>
+            <div id="wishosStatsShowcase" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="margin:0 0 10px">Başarım Koleksiyoncusu <span id="collectorCount" class="muted">(0)</span></h3>
+              <div class="muted" style="margin-bottom:10px">Mitik, Efsanevi, Epik ve Nadir başarımların</div>
+              <div id="collectorList"></div>
+            </div>
+            <div class="card">
+              <h3 style="margin:0 0 10px">Sayaçlar</h3>
+              <div id="countdownList" class="countdown-list"></div>
+              <button type="button" class="btn primary" style="width:100%;margin-top:12px" onclick="openCounterModal()">+ Sayaç Ekle</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-achievements" class="hidden-tab">
+      <div class="card">
+        <div class="filter-row">
+          <input id="searchAch" placeholder="Başarım ara... (/)" style="min-width:200px" />
+          <select id="filterAchCategory">
+            <option value="all">Tüm Kategoriler</option>
+            <option value="Genel">Genel</option>
+            <option value="Oyun">Oyun</option>
+            <option value="Kişisel">Kişisel</option>
+            <option value="Sağlık">Sağlık</option>
+            <option value="Sorumluluk">Sorumluluk</option>
+            <option value="Hayat">Hayat</option>
+            <option value="Ders">Ders</option>
+            <option value="Kültür">Kültür</option>
+            <option value="Birikim">Birikim</option>
+          </select>
+          <button type="button" class="btn" id="btnSortNear" onclick="toggleSortNear()">📈 Açmaya Yakınlar</button>
+          <div class="pill-group" id="rarityButtons"></div>
+        </div>
+        <div class="filter-row" style="margin-bottom:6px">
+          <div class="pill-group" id="statusButtons">
+            <button class="pill-btn active" data-status="all">Hepsi</button>
+            <button class="pill-btn" data-status="unlocked">Tamamlananlar</button>
+            <button class="pill-btn" data-status="locked">Kilitli</button>
+            <button class="pill-btn" data-status="milestone">Eşikli</button>
+          </div>
+        </div>
+        <div id="achContainer"></div>
+      </div>
+    </section>
+
+    <section id="tab-quests" class="hidden-tab">
+      <div class="card">
+        <div class="quests-toolbar">
+          <div>
+            <h3 style="margin:0">Hedef Merkezi</h3>
+            <div class="muted">Günlük, haftalık ve aylık hedeflerini yönet; bitmeyen günlük hedefleri yarına taşıyabilirsin.</div>
+          </div>
+          <button type="button" class="btn primary" onclick="openQuestModal()">+ Hedef Ekle</button>
+        </div>
+        <div class="grid-3">
+          <div class="card" style="margin:0"><h3 class="quest-head">Günlük Hedefler <span class="quest-badge" id="qDailyCount">0/0</span></h3><div id="qDaily"></div></div>
+          <div class="card" style="margin:0"><h3 class="quest-head">Haftalık Hedefler <span class="quest-badge" id="qWeeklyCount">0/0</span></h3><div id="qWeekly"></div></div>
+          <div class="card" style="margin:0"><h3 class="quest-head">Aylık Hedefler <span class="quest-badge" id="qMonthlyCount">0/0</span></h3><div id="qMonthly"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+          <div>
+            <h3 style="margin:0">⏳ Sayaçlar</h3>
+            <div class="muted">Hedeflerin altındaki geri sayımlar.</div>
+          </div>
+          <button type="button" class="btn primary" onclick="openCounterModal()">+ Sayaç Ekle</button>
+        </div>
+        <div id="questCountdownList" class="countdown-list"></div>
+        <div id="questSavingsBanner" class="savings-banner"></div>
+      </div>
+    </section>
+
+    <section id="tab-lists" class="hidden-tab">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+          <div>
+            <h3 style="margin:0">📚 Listelerim</h3>
+            <div class="muted">Filmler, kitaplar, sonradan izleyeceğin videolar ve %100 bitirdiğin oyunlar.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <select id="listShareFilter">
+              <option value="all">Tek & Ortak</option>
+              <option value="Tek">Tek</option>
+              <option value="Ortak">Ortak</option>
+            </select>
+            <select id="listStatusFilter">
+              <option value="all">Tüm Durumlar</option>
+              <option value="Tamamlandı">Tamamlandı</option>
+              <option value="Devam Ediyor">Devam Ediyor</option>
+              <option value="Planlandı">Planlandı</option>
+            </select>
+            <input id="listSearch" placeholder="Listelerde ara..." style="min-width:190px" />
+          </div>
+        </div>
+        <div class="lists-form-grid">
+          <select id="listKind">
+            <option value="movies">🎬 Filmler</option>
+            <option value="books">📖 Kitaplar</option>
+            <option value="videos">▶️ Sonradan İzlenecekler</option>
+            <option value="games100">🎮 %100 Oyunlar</option>
+          </select>
+          <input id="listTitle" placeholder="Başlık, oyun adı veya video linki..." maxlength="120" />
+          <select id="listShare">
+            <option value="Tek">Tek</option>
+            <option value="Ortak">Ortak</option>
+          </select>
+          <select id="listStatus">
+            <option value="Tamamlandı">Tamamlandı</option>
+            <option value="Devam Ediyor">Devam Ediyor</option>
+            <option value="Planlandı">Planlandı</option>
+          </select>
+          <select id="listRating">
+            <option value="">Puan yok</option>
+            <option value="10">⭐ 10/10</option>
+            <option value="9">⭐ 9/10</option>
+            <option value="8">⭐ 8/10</option>
+            <option value="7">⭐ 7/10</option>
+            <option value="6">⭐ 6/10</option>
+            <option value="5">⭐ 5/10</option>
+            <option value="4">⭐ 4/10</option>
+            <option value="3">⭐ 3/10</option>
+            <option value="2">⭐ 2/10</option>
+            <option value="1">⭐ 1/10</option>
+          </select>
+          <input id="listMeta" placeholder="Yıl / Süre" maxlength="30" />
+          <button type="button" class="btn primary" onclick="addListItem()">+ Ekle</button>
+        </div>
+        <div class="form-grid" style="margin-top:8px">
+          <input id="listNote" placeholder="Kısa yorum veya not..." maxlength="200" />
+          <input id="listSharedNote" placeholder="Ortak izleme / paylaşım notu (opsiyonel)..." maxlength="200" />
+        </div>
+      </div>
+
+      <div class="lists-grid">
+        <div class="card" style="margin:0"><h3 class="quest-head">🎬 Filmler <span class="quest-badge" id="listMoviesCount">0</span></h3><div id="listMovies"></div></div>
+        <div class="card" style="margin:0"><h3 class="quest-head">📖 Kitaplar <span class="quest-badge" id="listBooksCount">0</span></h3><div id="listBooks"></div></div>
+        <div class="card" style="margin:0"><h3 class="quest-head">▶️ Kuyruk <span class="quest-badge" id="listVideosCount">0</span></h3><div id="listVideos"></div></div>
+        <div class="card" style="margin:0"><h3 class="quest-head">🎮 %100 Oyunlar <span class="quest-badge" id="listGames100Count">0</span></h3><div id="listGames100"></div></div>
+      </div>
+    </section>
+
+    <section id="tab-vault" class="hidden-tab">
+      <div class="vault-layout">
+        <div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+              <div>
+                <h3 style="margin:0">💰 Kasa — Ekonomi Takibi</h3>
+                <div class="muted">Gelir ve giderlerini kaydet, aylık özetini ve kategori dağılımını gör.</div>
+              </div>
+              <select id="vaultFilterType">
+                <option value="all">Tümü</option>
+                <option value="income">Gelirler</option>
+                <option value="expense">Giderler</option>
+              </select>
+            </div>
+            <div class="vault-kpis" id="vaultKpis"></div>
+            <div id="vaultCategoryBarBox" style="margin-bottom:14px"></div>
+            <div class="vault-form-grid">
+              <select id="vaultType">
+                <option value="expense">Gider (-)</option>
+                <option value="income">Gelir (+)</option>
+              </select>
+              <input id="vaultAmount" type="number" step="0.01" min="0" placeholder="Tutar (₺)" />
+              <select id="vaultCategory">
+                <option value="Yurt & Yemek">Yurt & Yemek</option>
+                <option value="İnternet / Fatura">İnternet / Fatura</option>
+                <option value="Ulaşım">Ulaşım</option>
+                <option value="Oyun / Abonelik">Oyun / Abonelik</option>
+                <option value="Burs / Harçlık">Burs / Harçlık</option>
+                <option value="Diğer">Diğer</option>
+              </select>
+              <input id="vaultNote" placeholder="Açıklama (opsiyonel)..." maxlength="120" />
+              <button type="button" class="btn primary" onclick="addVaultTx()">+ Kaydet</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center">
+              <span class="muted" style="font-size:11px;font-weight:700">Aylık Limitler (₺):</span>
+              <label class="muted" style="font-size:11px">Yurt/Yemek <input id="limYurt" type="number" style="width:82px" /></label>
+              <label class="muted" style="font-size:11px">İnternet <input id="limNet" type="number" style="width:82px" /></label>
+              <label class="muted" style="font-size:11px">Ulaşım <input id="limUlasim" type="number" style="width:82px" /></label>
+              <label class="muted" style="font-size:11px">Oyun <input id="limOyun" type="number" style="width:82px" /></label>
+            </div>
+            <div id="vaultList" style="margin-top:14px"></div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+              <div>
+                <h3 style="margin:0">🏦 Birikim</h3>
+                <div class="muted">Toplam birikimin (TL, Gram Altın, Çeyrek Altın) ve eşik başarımları.</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <label class="muted" style="font-size:12px">Gram ₺: <input id="rateGoldGram" type="number" step="1" style="width:92px" /></label>
+                <label class="muted" style="font-size:12px">Çeyrek ₺: <input id="rateGoldQuarter" type="number" step="1" style="width:98px" /></label>
+              </div>
+            </div>
+            <div class="savings-assets-grid" id="savingsAssetsKpis"></div>
+            <div class="savings-form-grid">
+              <select id="savAction">
+                <option value="add">Ekle (+)</option>
+                <option value="sub">Çıkar (-)</option>
+              </select>
+              <select id="savAsset">
+                <option value="cash">💵 TL Para</option>
+                <option value="gram">🪙 Gram Altın</option>
+                <option value="quarter">🏅 Çeyrek Altın</option>
+              </select>
+              <input id="savAmount" type="number" step="0.01" min="0" placeholder="Miktar" />
+              <input id="savNote" placeholder="Not (opsiyonel)..." maxlength="120" />
+              <button type="button" class="btn gold" onclick="addSavingsTx()">+ İşle</button>
+            </div>
+            <div id="savingsHistory" style="margin-top:12px"></div>
+          </div>
+        </div>
+
+        <aside class="card vault-side" style="margin:0">
+          <h3 style="margin:0 0 4px">🧾 Borç Tablosu</h3>
+          <div class="muted" style="margin-bottom:10px">Borçların ve alacakların.</div>
+          <div class="debt-summary-grid" id="debtSummary"></div>
+          <div class="debt-form-grid">
+            <select id="debtKind">
+              <option value="owe">Borcum (-)</option>
+              <option value="receivable">Alacağım (+)</option>
+            </select>
+            <input id="debtAmount" type="number" step="0.01" min="0" placeholder="Tutar (₺)" />
+            <input id="debtPerson" placeholder="Kişi / Yer..." maxlength="50" style="grid-column:1/-1" />
+            <input id="debtNote" placeholder="Not (opsiyonel)..." maxlength="80" style="grid-column:1/-1" />
+          </div>
+          <button type="button" class="btn primary" style="width:100%;margin-bottom:12px" onclick="addDebtItem()">+ Borç / Alacak Ekle</button>
+          <div id="debtList"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="tab-journal" class="hidden-tab">
+      <div class="journal-layout">
+        <aside class="mood-sidebar">
+          <h3 style="margin:0 0 4px">🎭 Mod Geçmişi</h3>
+          <div class="muted">Tarihlere göre ruh halin (dikey akış).</div>
+          <div id="moodMonthSummary" class="mood-summary-box"></div>
+          <div id="moodHistory" class="mood-history-vertical"></div>
+        </aside>
+        <div>
+          <div class="card">
+            <div class="journal-toolbar">
+              <input type="date" id="journalDate" />
+              <input id="journalTitle" placeholder="Başlık (opsiyonel)" style="min-width:190px;flex:1" maxlength="80" />
+              <select id="journalMoodSelect">
+                <option value="😊 Sakin">😊 Sakin</option>
+                <option value="🔥 Odaklı">🔥 Odaklı</option>
+                <option value="⚡ Enerjik">⚡ Enerjik</option>
+                <option value="🌧️ Yorgun">🌧️ Yorgun</option>
+                <option value="🌀 Kafam Dağınık">🌀 Kafam Dağınık</option>
+              </select>
+              <label class="muted" style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="journalPinned" /> Sabitle</label>
+              <button type="button" class="btn" onclick="insertJournalTemplate()">✨ Hızlı Şablon</button>
+              <button class="btn primary" onclick="saveJournal()">Günlüğü Kaydet</button>
+            </div>
+            <textarea id="journalText" placeholder="Bugün ne yaptın, neler hissettin?"></textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="muted" id="journalStats">0 kelime • 0 karakter</span></div>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+              <div><h3 style="margin:0 0 4px">📓 Kayıtlı Günler</h3><div class="muted">Moda göre filtrele, ara veya karta tıklayarak defter sayfası olarak oku.</div></div>
+              <input id="journalSearch" placeholder="Günlüklerde ara..." style="min-width:200px" />
+            </div>
+            <div id="journalTagFilter"></div>
+            <div id="journalHistory" class="journal-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-manage" class="hidden-tab">
+      <div class="card">
+        <div class="creator-head"><h2>Yönetici — Başarım Oluştur</h2><div class="muted">Kategori seç, istersen unvan bağla; otomatik eşikli başarımlar yönetici listesinde gösterilmez.</div></div>
+        <div class="creator-layout">
+          <div>
+            <div class="field"><label class="field-label" for="newAchTitle">Başarım Başlığı</label><input type="text" id="newAchTitle" placeholder="Örn: Haftada 5 gün spor yap" maxlength="60" /></div>
+            <div class="field"><label class="field-label" for="newAchCategory">Kategori</label><select id="newAchCategory"><option value="Genel">Genel</option><option value="Oyun">Oyun</option><option value="Kişisel">Kişisel</option><option value="Sağlık">Sağlık</option><option value="Sorumluluk">Sorumluluk</option><option value="Hayat">Hayat</option><option value="Ders">Ders</option><option value="Kültür">Kültür</option><option value="Birikim">Birikim</option></select></div>
+            <div class="field"><span class="field-label">İkon veya Özel Görsel</span><div class="media-row"><div class="media-preview" id="newAchMediaPreview">🏆</div><div class="media-controls"><div class="media-controls-row"><input type="text" id="newAchIcon" value="🏆" maxlength="4" style="width:74px;text-align:center;font-size:18px" /><button type="button" class="btn" onclick="document.getElementById('newAchImage').click()">Resim Seç</button><button type="button" class="btn danger" id="btnClearAchImage" style="display:none">Kaldır</button><input id="newAchImage" type="file" accept="image/*" hidden /></div><span id="newAchImageLabel" class="muted" style="font-size:12px">Dikey fotoğraflar vitrini tam doldurur.</span></div></div></div>
+            <div class="field"><span class="field-label">Nadirlik & XP</span><div class="pill-group" id="newAchRarityGroup"><button type="button" class="pill-btn active" data-rarity="common">Sıradan (+20)</button><button type="button" class="pill-btn" data-rarity="rare">Nadir (+50)</button><button type="button" class="pill-btn" data-rarity="epic">Epik (+100)</button><button type="button" class="pill-btn" data-rarity="legendary">Efsanevi (+200)</button><button type="button" class="pill-btn" data-rarity="mythic">Mitik (+500)</button></div></div>
+            <div class="field"><span class="field-label">Tamamlama Türü</span><div class="pill-group" id="newAchTypeGroup"><button type="button" class="pill-btn active" data-type="toggle">Tek Tıkla</button><button type="button" class="pill-btn" data-type="counter">Sayaçlı</button><button type="button" class="pill-btn" data-type="streak">Seri (Günlük)</button></div></div>
+            <div class="field" id="newAchTargetWrap" style="display:none"><label class="field-label" for="newAchTarget" id="newAchTargetLabel">Hedef Sayısı</label><input id="newAchTarget" type="number" min="1" value="3" /></div>
+            <label class="toggle-row" for="newAchGrantsTitle"><div><div style="font-weight:600;font-size:14px">Bu başarım unvan olacak mı?</div><div class="muted" style="font-size:12px">Açıldığında aşağıdaki unvanı koleksiyonuna ekler.</div></div><input type="checkbox" id="newAchGrantsTitle" /></label>
+            <div class="field" id="newAchTitleRewardWrap" style="display:none"><label class="field-label" for="newAchTitleReward">Verilecek Unvan Adı</label><input type="text" id="newAchTitleReward" placeholder="Örn: Demir İrade" maxlength="40" /></div>
+            <label class="toggle-row" for="newAchHidden"><div><div style="font-weight:600;font-size:14px">Gizli Başarım</div><div class="muted" style="font-size:12px">Adı görünür, ikonu/resmi açılana kadar gizli kalır.</div></div><input type="checkbox" id="newAchHidden" /></label>
+            <button class="btn primary" style="width:100%;padding:11px;font-size:14px" onclick="addAchievement()">+ Başarımı Ekle</button>
+          </div>
+          <div class="preview-panel"><h4>Canlı Kart Önizleme</h4><div id="newAchPreview"></div><div class="logo-preview-box"><div class="logo-preview-square" id="newAchLogoPreview">🏆</div><div><div style="font-weight:700;font-size:13px">Logo Önizleme</div><div class="muted" style="font-size:12px">Vitrin ve koleksiyonda görünecek kare logo.</div></div></div><div class="preview-tips"><strong>Kısayollar:</strong> Alt+1..7 sekme • / arama • Alt+F odak modu • ESC kapat.</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><h3 style="margin:0">🗑️ Başarım Silme</h3><div class="muted">İstediğin başarımı silebilirsin (eşikli başarımlar korumalıdır).</div></div><input id="manageDeleteSearch" placeholder="Silinecek başarım ara..." style="min-width:220px" /></div>
+        <div id="manageDeleteList" class="manage-delete-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="bottom-dock-left">
+    <button type="button" class="dock-btn" onclick="openClockMode()">🕰️ Mod Değişimi</button>
+    <button type="button" class="dock-btn" id="btnMuteToggle" onclick="toggleMute()">🔊 Ses Açık</button>
+    <button type="button" class="dock-btn" id="btnThemeToggle" onclick="toggleTheme()">☀️ Açık Tema</button>
+  </div>
+  <div class="bottom-dock-right">
+    <button type="button" class="dock-btn" id="btnExport">İndir</button>
+    <button type="button" class="dock-btn" onclick="openLogModal()">LOG</button>
+    <button type="button" class="dock-btn" onclick="document.getElementById('fileImport').click()">Yükle</button>
+    <button type="button" class="dock-btn danger" id="btnReset">Sıfırla</button>
+  </div>
+
+  <div id="logModal" class="modal-backdrop" onclick="if(event.target===this)closeLogModal()">
+    <div class="modal" style="max-width:720px">
+      <div class="modal-head">
+        <div><strong style="font-size:18px">LOG — Hareketlerim & Sistem Kayıtları</strong><div class="muted">Açılan başarımlar, günlükler, kasa ve profil değişiklikleri.</div></div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <select id="filterLogType">
+            <option value="all">Tüm Kayıtlar</option>
+            <option value="achievement">Başarımlar</option>
+            <option value="journal">Günlükler</option>
+            <option value="reward">Unvan & Çerçeve</option>
+            <option value="quest">Hedefler</option>
+            <option value="system">Profil & Sistem</option>
+          </select>
+          <button class="btn" onclick="clearActivityLogs()">Temizle</button>
+          <button class="btn" onclick="closeLogModal()">✕</button>
+        </div>
+      </div>
+      <div id="activityList"></div>
+    </div>
+  </div>
+
+  <div id="clockOverlay" class="clock-overlay" onclick="closeClockMode()">
+    <div id="clockDisplay" class="clock-time">00:00:00</div>
+    <div id="clockDateDisplay" class="clock-date">-- -- ----</div>
+    <div id="clockFocusSession" class="clock-sub">Bu oturum: 0 dk 0 sn</div>
+    <div class="clock-sub">Çıkmak için ekrana tıkla veya ESC bas</div>
+  </div>
+
+  <div id="showcasePickerModal" class="modal-backdrop" onclick="if(event.target===this)closeShowcasePicker()"><div class="modal" style="max-width:500px"><div class="modal-head"><div><strong style="font-size:18px" id="pickerTitle">Vitrin Slotu Seç</strong><div class="muted">Bir başarım aynı anda yalnızca bir slotta durabilir.</div></div><button class="btn" onclick="closeShowcasePicker()">✕</button></div><div id="showcasePickerList"></div><div class="modal-foot"><button type="button" class="btn danger" id="btnClearShowcaseSlot" onclick="clearShowcaseSlot()">Slottan Çıkar</button><button type="button" class="btn" onclick="closeShowcasePicker()">Kapat</button></div></div></div>
+
+  <div id="questModal" class="modal-backdrop" onclick="if(event.target===this)closeQuestModal()"><div class="modal" style="max-width:540px"><div class="modal-head"><strong style="font-size:18px">Detaylı Hedef Ekle</strong><button class="btn" onclick="closeQuestModal()">✕</button></div><div class="modal-field"><span class="muted">Hedef Başlığı</span><input id="qTitle" maxlength="80" /></div><div class="modal-field"><span class="muted">Açıklama</span><textarea id="qDesc" style="min-height:70px"></textarea></div><div class="form-grid"><div class="modal-field"><span class="muted">Dönem</span><select id="qPeriod"><option value="daily">Günlük</option><option value="weekly">Haftalık</option><option value="monthly">Aylık</option></select></div><div class="modal-field"><span class="muted">Kategori</span><select id="qCategory"><option value="Ders">Ders</option><option value="Kod">Kod</option><option value="Oyun">Oyun</option><option value="Sağlık">Sağlık</option><option value="Kişisel">Kişisel</option></select></div></div><div class="form-grid"><div class="modal-field"><span class="muted">XP Seçeneği</span><select id="qXp"><option value="20">20 XP (Sıradan)</option><option value="50" selected>50 XP (Nadir)</option><option value="100">100 XP (Epik)</option><option value="200">200 XP (Efsanevi)</option><option value="500">500 XP (Mitik)</option></select></div><div class="modal-field"><span class="muted">Öncelik</span><select id="qPriority"><option value="low">Düşük</option><option value="mid" selected>Orta</option><option value="high">Yüksek</option></select></div></div><div class="form-grid"><div class="modal-field"><span class="muted">Son Tarih</span><input id="qDue" type="datetime-local" /></div><div class="modal-field"><span class="muted">Tekrar</span><select id="qRepeat"><option value="none">Tek Seferlik</option><option value="streak">Seri Etkiler</option></select></div></div><div class="modal-foot"><button class="btn" onclick="closeQuestModal()">İptal</button><button class="btn primary" onclick="saveQuestModal()">Kaydet</button></div></div></div>
+
+  <div id="counterModal" class="modal-backdrop" onclick="if(event.target===this)closeCounterModal()"><div class="modal" style="max-width:460px"><div class="modal-head"><strong style="font-size:18px">Yeni Sayaç Ekle</strong><button class="btn" onclick="closeCounterModal()">✕</button></div><div class="modal-field"><span class="muted">Başlık</span><input id="cTitle" maxlength="50" /></div><div class="modal-field"><span class="muted">Logo</span><div class="media-row"><div class="media-preview" id="cLogoPreview" style="width:48px;height:48px;font-size:24px">⏳</div><div class="media-controls"><div class="media-controls-row"><input id="cIcon" value="⏳" maxlength="4" style="width:72px;text-align:center" oninput="updateCounterLogoPreview()" /><button type="button" class="btn" onclick="document.getElementById('cImage').click()">Resim Seç</button><button type="button" class="btn danger" id="btnClearCounterImg" style="display:none" onclick="clearCounterImage()">Kaldır</button><input id="cImage" type="file" accept="image/*" hidden /></div><span id="cImageLabel" class="muted" style="font-size:11px">Resim seçilmezse emoji kullanılır.</span></div></div></div><div class="modal-field"><span class="muted">Renk</span><div class="color-swatches" id="counterColorSwatches"></div></div><div class="modal-field"><span class="muted">Hedef Tarih</span><input id="cDate" type="date" /></div><div class="modal-foot"><button class="btn" onclick="closeCounterModal()">İptal</button><button class="btn primary" onclick="saveCounterModal()">Ekle</button></div></div></div>
+
+  <div id="journalModal" class="modal-backdrop" onclick="if(event.target===this)closeJournalModal()"><div class="notebook-modal"><div class="notebook-head"><div><div class="notebook-sub" id="jmSub">Günlük Defteri</div><div class="notebook-date" id="jmDate"></div></div><div style="display:flex;gap:6px"><button type="button" class="btn" id="jmPrevBtn" onclick="stepJournalModal(-1)">← Önceki Gün</button><button type="button" class="btn" id="jmNextBtn" onclick="stepJournalModal(1)">Sonraki Gün →</button><button class="btn" onclick="closeJournalModal()">✕</button></div></div><div class="notebook-content" id="jmBody"></div><div class="notebook-foot"><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="jmEditBtn">Düzenle</button><button type="button" class="btn gold" id="jmPinBtn">Sabitle</button><button type="button" class="btn danger" id="jmDeleteBtn">Sil</button></div><button type="button" class="btn" onclick="closeJournalModal()">Kapat</button></div></div></div>
+
+  <div id="profileModal" class="modal-backdrop" onclick="if(event.target===this)closeProfileModal()"><div class="modal" style="max-width:700px"><div class="modal-head"><strong style="font-size:18px">Profili Düzenle</strong><button class="btn" onclick="closeProfileModal()">✕</button></div><div class="modal-field"><span class="muted">Avatar</span><div class="avatar-presets" id="avatarPresets"></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input id="mAvatarText" placeholder="👤" style="max-width:150px" /><button type="button" class="btn" onclick="document.getElementById('mAvatarFile').click()">Resim Seç</button><button type="button" class="btn" onclick="clearAvatarToBust()">Silüet Yap (👤)</button><input id="mAvatarFile" type="file" accept="image/*" hidden /></div></div><div class="modal-field"><span class="muted">Kullanıcı Adı</span><input id="mUsername" maxlength="28" /></div><div class="modal-field"><span class="muted">Biyografi</span><textarea id="mBio" maxlength="180"></textarea></div><div class="form-grid"><div class="modal-field"><span class="muted">Unvan Seç</span><select id="mTitle"></select></div><div class="modal-field"><span class="muted">Özel Unvan Yaz</span><input id="mTitleCustom" maxlength="40" /></div></div><div class="modal-field"><span class="muted">Avatar Çerçeveleri</span><div id="mFramesGrid" class="frames-grid"></div></div><div class="modal-foot"><button class="btn" onclick="closeProfileModal()">İptal</button><button class="btn primary" onclick="saveProfileModal()">Kaydet</button></div></div></div>
+
+  <div id="toast" class="toast"><div id="toastIcon" class="toast-icon">🏆</div><div class="toast-body"><div id="toastTag" style="font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--legendary)">BAŞARIM AÇILDI</div><div id="toastTitle" class="toast-title"></div><div id="toastMeta" class="muted" style="margin-top:2px"></div></div></div>
+  <div id="mythicCenterToast" class="mythic-center-backdrop"><div class="mythic-center-card"><div style="font-size:12px;font-weight:900;letter-spacing:1.6px;color:#f9a8d4">✦ MİTİK BAŞARIM AÇILDI ✦</div><div id="mythicCenterIcon" class="mythic-center-icon">✦</div><div id="mythicCenterTitle" style="font-size:22px;font-weight:800"></div><div id="mythicCenterMeta" class="muted" style="color:#fbcfe8"></div></div></div>
+  <div id="collectorTooltip" class="collector-tooltip"></div>
+
+  <script>
+    const XP_MAP = { common: 20, rare: 50, epic: 100, legendary: 200, mythic: 500 };
+    const RARITY_LABELS = { common: "Sıradan", rare: "Nadir", epic: "Epik", legendary: "Efsanevi", mythic: "Mitik" };
+    const RARITY_RANK = { mythic: 5, legendary: 4, epic: 3, rare: 2, common: 1 };
+    const PRIO_LABELS = { low: "Düşük", mid: "Orta", high: "Yüksek" };
+    const ACH_CATEGORIES = ["Genel", "Oyun", "Kişisel", "Sağlık", "Sorumluluk", "Hayat", "Ders", "Kültür", "Birikim"];
+    const CATEGORY_MILESTONES = [10, 25, 50, 75, 100, 150, 200];
+    const TOTAL_ACH_MILESTONES = [10, 25, 50, 75, 100, 200, 300, 500, 750, 1000, 1500, 1800, 2000, 2500, 3000, 5000];
+    const LEVEL_MILESTONES = [5, 10, 25, 30, 50, 60, 70, 90, 100, 150, 250, 500, 750, 1000, 1250, 1500, 1750, 2000];
+    const FOCUS_MILESTONES = [
+      { sec: 600, label: "10 dk", rarity: "common" },
+      { sec: 1800, label: "30 dk", rarity: "common" },
+      { sec: 3600, label: "1 saat", rarity: "rare" },
+      { sec: 10800, label: "3 saat", rarity: "rare" },
+      { sec: 18000, label: "5 saat", rarity: "epic" },
+      { sec: 36000, label: "10 saat", rarity: "epic" },
+      { sec: 72000, label: "20 saat", rarity: "legendary" },
+      { sec: 180000, label: "50 saat", rarity: "legendary" },
+      { sec: 360000, label: "100 saat", rarity: "mythic" },
+      { sec: 900000, label: "250 saat", rarity: "mythic" },
+      { sec: 1800000, label: "500 saat", rarity: "mythic" },
+      { sec: 3600000, label: "1000 saat", rarity: "mythic" },
+      { sec: 5400000, label: "1500 saat", rarity: "mythic" },
+      { sec: 9000000, label: "2500 saat", rarity: "mythic" },
+      { sec: 18000000, label: "5000 saat", rarity: "mythic" }
+    ];
+    const SAVINGS_MILESTONES = [
+      { amount: 5000, rarity: "common", icon: "🌱" }, { amount: 10000, rarity: "common", icon: "🪙" }, { amount: 25000, rarity: "rare", icon: "🥈" },
+      { amount: 50000, rarity: "rare", icon: "🥇" }, { amount: 100000, rarity: "epic", icon: "💎" }, { amount: 250000, rarity: "epic", icon: "🏦" },
+      { amount: 500000, rarity: "legendary", icon: "👑" }, { amount: 750000, rarity: "legendary", icon: "🚀" }, { amount: 1000000, rarity: "mythic", icon: "♾️" }
+    ];
+    const RING_PALETTE = ["#38bdf8", "#22c55e", "#f59e0b", "#a855f7", "#ec4899", "#ef4444", "#14b8a6", "#eab308", "#6366f1", "#fb7185"];
+    const COUNTER_COLORS = ["#ec4899", "#f59e0b", "#38bdf8", "#10b981", "#a855f7", "#fb7185"];
+    const FRAME_XP_COLORS = { default: ["#38bdf8", "#60a5fa"], "frame-lvl-1": ["#94a3b8", "#cbd5e1"], "frame-lvl-20": ["#38bdf8", "#7dd3fc"], "frame-lvl-40": ["#10b981", "#6ee7b7"], "frame-lvl-60": ["#a855f7", "#d8b4fe"], "frame-lvl-80": ["#fb7185", "#fda4af"], "frame-lvl-100": ["#ec4899", "#67e8f9"] };
+    const STORAGE_KEY = "wishos_state_v1", BACKUP_KEY = "wishos_backup_snapshot_v1", THEME_KEY = "wishos_theme_v1", MUTE_KEY = "wishos_muted_v1", DEFAULT_AVATAR = "👤";
+    const AVATAR_PRESETS = ["👤", "🕹️", "⚡", "👑", "🔥", "🎯", "🧠", "🛡️", "👾"];
+    const JOURNAL_MOODS = ["Tümü", "😊 Sakin", "🔥 Odaklı", "⚡ Enerjik", "🌧️ Yorgun", "🌀 Kafam Dağınık"];
+    const DAY_MS = 86400000, SHOWCASE_SLOTS = 16;
+    const LEVEL_FRAMES = [
+      { id: "frame-lvl-1", reqLevel: 1, label: "1+ Seviye • Gümüş Sis" }, { id: "frame-lvl-20", reqLevel: 20, label: "20+ Seviye • Safir Parıltı" },
+      { id: "frame-lvl-40", reqLevel: 40, label: "40+ Seviye • Zümrüt Akım" }, { id: "frame-lvl-60", reqLevel: 60, label: "60+ Seviye • Ametist Aura" },
+      { id: "frame-lvl-80", reqLevel: 80, label: "80+ Seviye • Mercan Ateşi" }, { id: "frame-lvl-100", reqLevel: 100, label: "100+ Seviye • Prizma Mitik" }
+    ];
+    const FRAME_LABELS = { default: "Varsayılan", ...Object.fromEntries(LEVEL_FRAMES.map(f => [f.id, f.label])) };
+    const SOUND_MAP = { mythic: "./assets/mitik.mp3", legendary: "./assets/efsanevi.mp3", default: "./assets/achievement.mp3", progress: "./assets/progress.mp3", click: "./assets/uiclick.mp3" };
+    const todayStr = () => new Date().toISOString().slice(0, 10);
+    const isNightOwlNow = () => { const h = new Date().getHours(); return h >= 0 && h < 5; };
+
+    function milestoneRarity(n) { return n >= 150 ? "mythic" : n >= 100 ? "legendary" : n >= 50 ? "epic" : n >= 25 ? "rare" : "common"; }
+    function milestoneIcon(n) { return n >= 200 ? "♾️" : n >= 150 ? "💎" : n >= 100 ? "👑" : n >= 75 ? "🔥" : n >= 50 ? "🥇" : n >= 25 ? "🥈" : "🏅"; }
+
+    function buildMilestoneAchievements() {
+      const list = [];
+      for (const cat of ACH_CATEGORIES.filter(c => c !== "Birikim")) {
+        const slug = cat.toLowerCase().replace(/[^a-z0-9ğüşöçı]/gi, "");
+        for (const n of CATEGORY_MILESTONES) list.push({ id: `m_cat_${slug}_${n}`, icon: milestoneIcon(n), image: "", title: `Toplam ${n} ${cat} başarımı yaptın`, category: cat, rarity: milestoneRarity(n), type: "toggle", unlocked: false, hidden: true, milestoneStealth: true, isMilestone: true, milestoneCategory: cat, milestoneCount: n, grantsTitle: false, rewardTitle: "" });
+      }
+      for (const s of SAVINGS_MILESTONES) list.push({ id: `m_sav_${s.amount}`, icon: s.icon, image: "", title: `Toplam birikimin ${s.amount.toLocaleString("tr-TR")} ₺ oldu`, category: "Birikim", rarity: s.rarity, type: "toggle", unlocked: false, hidden: true, milestoneStealth: true, isMilestone: true, isSavingsMilestone: true, milestoneAmount: s.amount, grantsTitle: false, rewardTitle: "" });
+      for (const f of FOCUS_MILESTONES) list.push({ id: `m_focus_${f.sec}`, icon: "🎯", image: "", title: `Toplam ${f.label} odaklandın`, category: "Ders", rarity: f.rarity, type: "toggle", unlocked: false, hidden: true, milestoneStealth: true, isMilestone: true, isFocusMilestone: true, milestoneFocusSec: f.sec, grantsTitle: false, rewardTitle: "" });
+      for (const n of TOTAL_ACH_MILESTONES) list.push({ id: `m_total_${n}`, icon: "✦", image: "", title: `Toplam ${n} başarım açtın`, category: "Genel", rarity: "mythic", type: "toggle", unlocked: false, hidden: true, milestoneStealth: true, isMilestone: true, isTotalMilestone: true, milestoneTotalCount: n, grantsTitle: false, rewardTitle: "" });
+      for (const lv of LEVEL_MILESTONES) list.push({ id: `m_lvl_${lv}`, icon: "⚡", image: "", title: `Seviye ${lv} oldun`, category: "Kişisel", rarity: "mythic", type: "toggle", unlocked: false, hidden: true, milestoneStealth: true, isMilestone: true, isLevelMilestone: true, milestoneLevel: lv, grantsTitle: false, rewardTitle: "" });
+      return list;
+    }
+
+    const DEFAULT_STATE = {
+      profile: { username: "Umut", bio: "Kişisel başarım, günlük ve hedef sistemim.", avatar: DEFAULT_AVATAR, xp: 0, frame: "frame-lvl-1", title: "Çaylak", unlockedTitles: ["Çaylak"], showcase: Array(SHOWCASE_SLOTS).fill("") },
+      streak: { count: 0, freeze: 1, lastDate: "" }, xpHistory: [], focusSecondsByDate: {}, counters: [],
+      lists: { movies: [], books: [], videos: [], games100: [] }, vault: [], debts: [],
+      budgetLimits: { "Yurt & Yemek": 0, "İnternet / Fatura": 0, "Ulaşım": 0, "Oyun / Abonelik": 0 },
+      savings: { cash: 0, gram: 0, quarter: 0, rateGram: 3200, rateQuarter: 5250, history: [] },
+      achievements: [
+        { id: "a_shorts", icon: "🎬", image: "", title: "İlk Shorts videosunu yükle", category: "Kültür", rarity: "common", type: "toggle", unlocked: false, unlockedDate: "", hidden: false, grantsTitle: false, rewardTitle: "" },
+        { id: "a_nophone", icon: "📵", image: "", title: "Bir günü telefonsuz geçir", category: "Sağlık", rarity: "rare", type: "toggle", unlocked: false, unlockedDate: "", hidden: false, grantsTitle: false, rewardTitle: "" },
+        { id: "a_study", icon: "📚", image: "", title: "10 saat ders çalış", category: "Ders", rarity: "rare", type: "counter", current: 0, target: 10, unlockedDate: "", hidden: false, grantsTitle: false, rewardTitle: "" },
+        { id: "a_100", icon: "🎮", image: "", title: "5 oyun %100'le", category: "Oyun", rarity: "epic", type: "counter", current: 0, target: 5, unlockedDate: "", hidden: false, grantsTitle: false, rewardTitle: "" },
+        { id: "a_book_3d", icon: "📖", image: "", title: "Üst üste 3 gün kitap oku", category: "Kültür", rarity: "rare", type: "streak", current: 0, target: 3, lastDate: "", unlockedDate: "", hidden: false, grantsTitle: false, rewardTitle: "" },
+        { id: "a_legend", icon: "👑", image: "", title: "Efsanevi Seri", category: "Hayat", rarity: "legendary", type: "toggle", unlocked: false, unlockedDate: "", hidden: false, grantsTitle: false, rewardTitle: "" },
+        { id: "a_secret", icon: "🕵️", image: "", title: "Gece Kuşu", category: "Kişisel", rarity: "mythic", type: "toggle", unlocked: false, unlockedDate: "", hidden: true, grantsTitle: false, rewardTitle: "" },
+        ...buildMilestoneAchievements()
+      ],
+      quests: [
+        { id: "q1", period: "daily", title: "45 dk odaklanma", desc: "Bildirimleri kapatıp kesintisiz çalış.", category: "Ders", priority: "mid", repeat: "streak", due: "", xp: 20, done: false },
+        { id: "q2", period: "daily", title: "2L su iç", desc: "Gün içinde en az 8 bardak su.", category: "Sağlık", priority: "low", repeat: "none", due: "", xp: 20, done: false },
+        { id: "q3", period: "weekly", title: "3 içerik taslağı hazırla", desc: "Shorts veya liste videosu taslağı.", category: "Kod", priority: "mid", repeat: "none", due: "", xp: 50, done: false },
+        { id: "q4", period: "monthly", title: "1 oyunu %100 bitir", desc: "Kütüphanedeki bir oyunda tüm başarımları topla.", category: "Oyun", priority: "high", repeat: "none", due: "", xp: 100, done: false }
+      ],
+      journal: {}, activity: []
+    };
+
+    let state, activeTab = "profile", filterRarity = "all", filterStatus = "all", sortNear = false, activeJournalMood = "Tümü", openJournalDate = null;
+    let newAchRarity = "common", newAchType = "toggle", draftAvatar = DEFAULT_AVATAR, draftAchImage = "", draftCounterImage = "", draftCounterColor = "#38bdf8", draftModalFrame = "frame-lvl-1", activeShowcaseSlot = null;
+    let undoTimer = null, focusSessionStart = null, isMuted = false;
+
+    function ensureMilestonesInState(merged) {
+      merged.achievements = (merged.achievements || []).filter(a => !(a.isMilestone && !a.milestoneCategory && !a.isSavingsMilestone && !a.isFocusMilestone && !a.isTotalMilestone && !a.isLevelMilestone));
+      const existingIds = new Set(merged.achievements.map(a => a.id));
+      for (const m of buildMilestoneAchievements()) {
+        if (!existingIds.has(m.id)) merged.achievements.push(m);
+        else {
+          const item = merged.achievements.find(a => a.id === m.id);
+          item.isMilestone = true; item.milestoneStealth = true;
+          if (m.isSavingsMilestone) { item.isSavingsMilestone = true; item.milestoneAmount = m.milestoneAmount; }
+          else if (m.isFocusMilestone) { item.isFocusMilestone = true; item.milestoneFocusSec = m.milestoneFocusSec; }
+          else if (m.isTotalMilestone) { item.isTotalMilestone = true; item.milestoneTotalCount = m.milestoneTotalCount; }
+          else if (m.isLevelMilestone) { item.isLevelMilestone = true; item.milestoneLevel = m.milestoneLevel; }
+          else { item.milestoneCategory = m.milestoneCategory; item.milestoneCount = m.milestoneCount; }
+          item.category = m.category; item.title = m.title; item.rarity = m.rarity;
+          if (!item.unlocked) item.hidden = true;
+        }
+      }
+    }
+
+    function normalizeState(s) {
+      const base = structuredClone(DEFAULT_STATE);
+      const merged = { ...base, ...(s || {}), profile: { ...base.profile, ...(s?.profile || {}) }, streak: { ...base.streak, ...(s?.streak || {}) } };
+      const rawShowcase = Array.isArray(merged.profile.showcase) ? merged.profile.showcase : [], seen = new Set();
+      merged.profile.showcase = Array.from({ length: SHOWCASE_SLOTS }, (_, i) => { const id = rawShowcase[i] || ""; if (!id || seen.has(id)) return ""; seen.add(id); return id; });
+      const titles = Array.isArray(merged.profile.unlockedTitles) ? merged.profile.unlockedTitles : ["Çaylak"];
+      if (merged.profile.title && !titles.includes(merged.profile.title)) titles.unshift(merged.profile.title);
+      merged.profile.unlockedTitles = [...new Set(titles.filter(Boolean))];
+      merged.xpHistory = Array.isArray(merged.xpHistory) ? merged.xpHistory.slice(-7) : [];
+      merged.focusSecondsByDate = (s?.focusSecondsByDate && typeof s.focusSecondsByDate === "object") ? s.focusSecondsByDate : {};
+      merged.budgetLimits = { ...base.budgetLimits, ...(s?.budgetLimits || {}) };
+      merged.counters = Array.isArray(merged.counters) ? merged.counters.filter(c => c.id !== "c_irem_bday").map(c => ({ icon: "⏳", image: "", color: "#38bdf8", ...c })) : [];
+      merged.lists = {
+        movies: Array.isArray(s?.lists?.movies) ? s.lists.movies : [],
+        books: Array.isArray(s?.lists?.books) ? s.lists.books : [],
+        videos: Array.isArray(s?.lists?.videos) ? s.lists.videos : [],
+        games100: Array.isArray(s?.lists?.games100) ? s.lists.games100 : []
+      };
+      merged.vault = Array.isArray(s?.vault) ? s.vault : [];
+      merged.debts = Array.isArray(s?.debts) ? s.debts : [];
+      merged.savings = { cash: Number(s?.savings?.cash) || 0, gram: Number(s?.savings?.gram) || 0, quarter: Number(s?.savings?.quarter) || 0, rateGram: Number(s?.savings?.rateGram) || 3200, rateQuarter: Number(s?.savings?.rateQuarter) || 5250, history: Array.isArray(s?.savings?.history) ? s.savings.history : [] };
+      merged.achievements = Array.isArray(merged.achievements) ? merged.achievements.map(a => ({ category: ACH_CATEGORIES.includes(a.category) ? a.category : "Genel", unlockedDate: a.unlockedDate || "", ...a })) : structuredClone(base.achievements);
+      ensureMilestonesInState(merged);
+      merged.quests = Array.isArray(merged.quests) ? merged.quests.map(q => ({ desc: "", category: "Kişisel", priority: "mid", repeat: "none", due: "", ...q })) : structuredClone(base.quests);
+      merged.journal = merged.journal && typeof merged.journal === "object" ? merged.journal : {};
+      merged.activity = Array.isArray(merged.activity) ? merged.activity : [];
+      return merged;
+    }
+
+    function levelData(xp) { const step = 150; return { level: Math.floor(xp / step) + 1, into: xp % step, step, pct: ((xp % step) / step) * 100 }; }
+    function isUnlocked(a) { return a.type === "toggle" ? !!a.unlocked : a.current >= a.target; }
+    function normalizeAvatar(a) { return (typeof a === "string" && a.trim()) ? a : DEFAULT_AVATAR; }
+    function renderAvatarHTML(a) { const av = normalizeAvatar(a); return (av.startsWith("data:image") || av.startsWith("http")) ? `<img src="${av}" alt="Avatar" />` : av; }
+    function isValidImageSrc(v) { return typeof v === "string" && (v.startsWith("data:image/") || v.startsWith("http://") || v.startsWith("https://") || v.startsWith("./")); }
+    function renderAchLogoHTML(a, hideImage = false) { if (hideImage) return `<span class="ach-emoji">🔒</span>`; if (isValidImageSrc(a.image)) return `<img class="ach-img" src="${a.image}" alt="" />`; const ic = (a.icon || "🏆").trim(); return `<span class="ach-emoji">${escapeHTML(ic.length > 4 ? "🏆" : (ic || "🏆"))}</span>`; }
+    function renderCounterLogoHTML(c) { if (isValidImageSrc(c.image)) return `<img src="${c.image}" alt="" />`; const ic = (c.icon || "⏳").trim(); return escapeHTML(ic.length > 4 ? "⏳" : (ic || "⏳")); }
+    function escapeHTML(str) { return String(str || "").replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s])); }
+    function getUnlockedFrames(currentLevel) { return [...new Set(["default", ...LEVEL_FRAMES.filter(f => currentLevel >= f.reqLevel).map(f => f.id)])]; }
+    function applyFrameXpTheme(frameId) { const [c1, c2] = FRAME_XP_COLORS[frameId] || FRAME_XP_COLORS.default; document.documentElement.style.setProperty("--xp-c1", c1); document.documentElement.style.setProperty("--xp-c2", c2); }
+    function recordXpGain(xp) { state.profile.xp += xp; const key = todayStr(), row = state.xpHistory.find(x => x.date === key); if (row) row.xp += xp; else { state.xpHistory.push({ date: key, xp }); state.xpHistory = state.xpHistory.slice(-7); } }
+    function fmtTry(n) { return new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 2 }).format(Number(n) || 0); }
+    function getTotalSavingsTry() { const s = state.savings; return (Number(s.cash) || 0) + (Number(s.gram) || 0) * (Number(s.rateGram) || 0) + (Number(s.quarter) || 0) * (Number(s.rateQuarter) || 0); }
+    function getTotalFocusSeconds() {
+      const saved = Object.values(state.focusSecondsByDate || {}).reduce((acc, v) => acc + (Number(v) || 0), 0);
+      const live = focusSessionStart ? Math.floor((Date.now() - focusSessionStart) / 1000) : 0;
+      return saved + live;
+    }
+    function ringColorForLevel(lvl) {
+      const bucket = Math.floor((Math.max(1, lvl) - 1) / 5);
+      const seed = (bucket * 2654435761) >>> 0;
+      return RING_PALETTE[seed % RING_PALETTE.length];
+    }
+
+    function formatFocusDuration(totalSec) {
+      const sec = Math.max(0, Math.floor(totalSec));
+      const hours = Math.floor(sec / 3600), mins = Math.floor((sec % 3600) / 60);
+      return hours > 0 ? `${hours} saat ${mins} dk` : `${mins} dk`;
+    }
+
+    function renderFocusTodayCard() {
+      const elVal = document.getElementById("focusTodayVal"), elSub = document.getElementById("focusTodaySub");
+      if (!elVal || !elSub || !state) return;
+      const savedSec = Number(state.focusSecondsByDate?.[todayStr()]) || 0;
+      const liveSec = focusSessionStart ? Math.floor((Date.now() - focusSessionStart) / 1000) : 0;
+      const totalSec = savedSec + liveSec;
+      elVal.textContent = `Odak modunda: ${formatFocusDuration(totalSec)}`;
+      elSub.textContent = totalSec > 0 ? `Bugün toplam ${Math.floor(totalSec / 60)} dakika ${totalSec % 60} saniye.` : "Tam ekran saat modunda geçirdiğin süre otomatik sayılır.";
+    }
+
+    function applyMute(m) {
+      isMuted = !!m;
+      localStorage.setItem(MUTE_KEY, isMuted ? "1" : "0");
+      const btn = document.getElementById("btnMuteToggle");
+      if (btn) btn.textContent = isMuted ? "🔇 Sessiz" : "🔊 Ses Açık";
+    }
+    function toggleMute() { applyMute(!isMuted); }
+
+    function playAudioWithFallback(src, fallbackFreq = 520, volume = 0.76) {
+      if (isMuted) return;
+      const audio = new Audio(src); audio.volume = volume;
+      audio.play().catch(() => { try { const ctx = new (window.AudioContext || window.webkitAudioContext)(), o = ctx.createOscillator(), g = ctx.createGain(); o.type = "triangle"; o.frequency.setValueAtTime(fallbackFreq, ctx.currentTime); o.frequency.exponentialRampToValueAtTime(fallbackFreq * 1.55, ctx.currentTime + 0.14); g.gain.setValueAtTime(Math.max(0.01, volume * 0.1), ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28); o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.29); } catch {} });
+    }
+    function playSteamSound(r = "common") { playAudioWithFallback(SOUND_MAP[r] || SOUND_MAP.default, r === "mythic" ? 820 : r === "legendary" ? 660 : 520, 0.76); }
+    function playProgressSound() { playAudioWithFallback(SOUND_MAP.progress, 420, 0.55); }
+    function playUiClickSound() { playAudioWithFallback(SOUND_MAP.click, 380, 0.22); }
+
+    function applyTheme(t) { document.documentElement.setAttribute("data-theme", t); localStorage.setItem(THEME_KEY, t); const b = document.getElementById("btnThemeToggle"); if (b) b.textContent = t === "dark" ? "☀️ Açık Tema" : "🌙 Koyu Tema"; }
+    function toggleTheme() { applyTheme((document.documentElement.getAttribute("data-theme") || "dark") === "dark" ? "light" : "dark"); }
+
+    function updateClockOverlay() {
+      const now = new Date(), p = n => String(n).padStart(2, "0");
+      const timeStr = `${p(now.getHours())}:${p(now.getMinutes())}:${p(now.getSeconds())}`;
+      const dateStr = now.toLocaleDateString("tr-TR", { day: "2-digit", month: "long", year: "numeric", weekday: "long" });
+      const shortDate = now.toLocaleDateString("tr-TR", { day: "2-digit", month: "short", year: "numeric" });
+      const topTime = document.getElementById("topbarTime"); if (topTime) topTime.textContent = timeStr;
+      const topDate = document.getElementById("topbarDate"); if (topDate) topDate.textContent = shortDate;
+      const overlayClock = document.getElementById("clockDisplay"); if (overlayClock) overlayClock.textContent = timeStr;
+      const overlayDate = document.getElementById("clockDateDisplay"); if (overlayDate) overlayDate.textContent = dateStr;
+      if (focusSessionStart) {
+        const elapsed = Math.floor((Date.now() - focusSessionStart) / 1000);
+        const sessEl = document.getElementById("clockFocusSession");
+        if (sessEl) sessEl.textContent = `Bu oturum: ${Math.floor(elapsed / 60)} dk ${elapsed % 60} sn`;
+      }
+      renderFocusTodayCard();
+    }
+
+    function openClockMode() { if (!focusSessionStart) focusSessionStart = Date.now(); updateClockOverlay(); document.getElementById("clockOverlay").classList.add("open"); }
+    async function closeClockMode() {
+      const overlay = document.getElementById("clockOverlay");
+      if (!overlay.classList.contains("open")) return;
+      overlay.classList.remove("open");
+      if (focusSessionStart) {
+        const elapsed = Math.max(0, Math.floor((Date.now() - focusSessionStart) / 1000));
+        focusSessionStart = null;
+        if (elapsed > 0) { const key = todayStr(); state.focusSecondsByDate[key] = (Number(state.focusSecondsByDate[key]) || 0) + elapsed; checkMilestoneAchievements(); await storage.save(state); render(); }
+      }
+      renderFocusTodayCard();
+    }
+
+    function openLogModal() { renderLogs(); document.getElementById("logModal").classList.add("open"); }
+    function closeLogModal() { document.getElementById("logModal").classList.remove("open"); }
+
+    function getCategoryUnlockedCounts() {
+      const counts = Object.fromEntries(ACH_CATEGORIES.map(c => [c, 0]));
+      for (const a of state.achievements) { if (a.isMilestone || !isUnlocked(a)) continue; const cat = ACH_CATEGORIES.includes(a.category) ? a.category : "Genel"; counts[cat] = (counts[cat] || 0) + 1; }
+      return counts;
+    }
+
+    function checkMilestoneAchievements() {
+      const counts = getCategoryUnlockedCounts(), totalSavings = getTotalSavingsTry(), totalFocusSec = getTotalFocusSeconds();
+      const totalAchUnlocked = state.achievements.filter(a => !a.isMilestone && isUnlocked(a)).length;
+      const currentLevel = levelData(state.profile.xp).level;
+      let changed = false;
+      for (const a of state.achievements) {
+        if (!a.isMilestone || a.unlocked) continue;
+        let reached = false;
+        if (a.isSavingsMilestone) reached = totalSavings >= (a.milestoneAmount || 0);
+        else if (a.isFocusMilestone) reached = totalFocusSec >= (a.milestoneFocusSec || 0);
+        else if (a.isTotalMilestone) reached = totalAchUnlocked >= (a.milestoneTotalCount || 0);
+        else if (a.isLevelMilestone) reached = currentLevel >= (a.milestoneLevel || 0);
+        else reached = (counts[a.milestoneCategory || a.category || "Genel"] || 0) >= (a.milestoneCount || 0);
+        if (reached) {
+          a.unlocked = true; a.unlockedDate = todayStr(); a.hidden = false; changed = true;
+          const xp = XP_MAP[a.rarity] || 20; recordXpGain(xp);
+          pushActivity(`🏅 Eşik başarımı açıldı: "${a.title}" • +${xp} XP`, "achievement", "", a.rarity === "mythic" ? "mythic" : "");
+          showToast(a.image || a.icon, a.title, a.rarity, xp, "• Otomatik Eşik");
+        }
+      }
+      return changed;
+    }
+
+    function toggleSortNear() { sortNear = !sortNear; document.getElementById("btnSortNear").classList.toggle("active", sortNear); render(); }
+    function achProgressRatio(a) {
+      if (a.type === "counter" || a.type === "streak") return Math.min(1, (a.current || 0) / Math.max(1, a.target || 1));
+      return isUnlocked(a) ? 1 : 0;
+    }
+
+    function calcCountdown(targetIso) {
+      const now = new Date(); let target = new Date(targetIso);
+      if (Number.isNaN(target.getTime())) return { months: 0, days: 0, hours: 0, minutes: 0, seconds: 0 };
+      if (target <= now) { const next = new Date(target); while (next <= now) next.setFullYear(next.getFullYear() + 1); target = next; }
+      let months = (target.getFullYear() - now.getFullYear()) * 12 + (target.getMonth() - now.getMonth());
+      const anchor = new Date(now.getFullYear(), now.getMonth() + months, now.getDate(), now.getHours(), now.getMinutes(), now.getSeconds());
+      if (anchor > target) months -= 1;
+      const afterMonths = new Date(now.getFullYear(), now.getMonth() + Math.max(0, months), now.getDate(), now.getHours(), now.getMinutes(), now.getSeconds());
+      const totalSec = Math.floor(Math.max(0, target - afterMonths) / 1000);
+      return { months: Math.max(0, months), days: Math.floor(totalSec / 86400), hours: Math.floor((totalSec % 86400) / 3600), minutes: Math.floor((totalSec % 3600) / 60), seconds: totalSec % 60 };
+    }
+
+    function buildCountersHTML() {
+      if (!state.counters.length) return `<div class="muted">Henüz sayaç yok.</div>`;
+      return state.counters.map(c => {
+        const t = calcCountdown(c.targetIso), color = c.color || "#38bdf8";
+        return `<div class="countdown-card" data-cid="${c.id}" style="--c-accent:${escapeHTML(color)}"><div class="countdown-head"><div class="countdown-title-wrap"><div class="countdown-logo">${renderCounterLogoHTML(c)}</div><span class="countdown-title">${escapeHTML(c.title)}</span></div><button type="button" class="btn danger" style="padding:2px 8px;font-size:11px" onclick="removeCounter('${c.id}')">✕</button></div><div class="countdown-grid"><div class="countdown-box"><strong data-part="months">${t.months}</strong><span>Ay</span></div><div class="countdown-box"><strong data-part="days">${t.days}</strong><span>Gün</span></div><div class="countdown-box"><strong data-part="hours">${String(t.hours).padStart(2, "0")}</strong><span>Saat</span></div><div class="countdown-box"><strong data-part="minutes">${String(t.minutes).padStart(2, "0")}</strong><span>Dk</span></div><div class="countdown-box"><strong data-part="seconds">${String(t.seconds).padStart(2, "0")}</strong><span>Sn</span></div></div></div>`;
+      }).join("");
+    }
+
+    function renderCounters() {
+      const html = buildCountersHTML();
+      const el1 = document.getElementById("countdownList"); if (el1) el1.innerHTML = html;
+      const el2 = document.getElementById("questCountdownList"); if (el2) el2.innerHTML = html;
+      const s = state.savings, banner = document.getElementById("questSavingsBanner");
+      if (banner) banner.innerHTML = `<div><strong>🏦 Toplam Birikim:</strong> ${fmtTry(getTotalSavingsTry())}</div><div class="muted">💵 ${fmtTry(s.cash)} • 🪙 ${s.gram} gr • 🏅 ${s.quarter} çeyrek</div>`;
+    }
+
+    function tickCountersOnly() {
+      updateClockOverlay();
+      if (!state) return;
+      state.counters.forEach(c => {
+        const t = calcCountdown(c.targetIso);
+        document.querySelectorAll(`.countdown-card[data-cid="${c.id}"]`).forEach(card => {
+          card.querySelector('[data-part="months"]').textContent = t.months;
+          card.querySelector('[data-part="days"]').textContent = t.days;
+          card.querySelector('[data-part="hours"]').textContent = String(t.hours).padStart(2, "0");
+          card.querySelector('[data-part="minutes"]').textContent = String(t.minutes).padStart(2, "0");
+          card.querySelector('[data-part="seconds"]').textContent = String(t.seconds).padStart(2, "0");
+        });
+      });
+    }
+
+    function renderCounterColorSwatches() { document.getElementById("counterColorSwatches").innerHTML = COUNTER_COLORS.map(hex => `<button type="button" class="color-swatch ${draftCounterColor === hex ? "active" : ""}" style="background:${hex}" onclick="pickCounterColor('${hex}')"></button>`).join(""); }
+    function pickCounterColor(hex) { draftCounterColor = hex; renderCounterColorSwatches(); }
+    function updateCounterLogoPreview() { const prev = document.getElementById("cLogoPreview"), icon = (document.getElementById("cIcon").value || "⏳").trim(); prev.innerHTML = isValidImageSrc(draftCounterImage) ? `<img src="${draftCounterImage}" alt="" />` : escapeHTML(icon.length > 4 ? "⏳" : icon); document.getElementById("btnClearCounterImg").style.display = draftCounterImage ? "inline-flex" : "none"; }
+    function clearCounterImage() { draftCounterImage = ""; document.getElementById("cImage").value = ""; document.getElementById("cImageLabel").textContent = "Resim seçilmezse emoji kullanılır."; updateCounterLogoPreview(); }
+    function openCounterModal() { const defDate = new Date(Date.now() + 7 * DAY_MS).toISOString().slice(0, 10); draftCounterImage = ""; draftCounterColor = "#38bdf8"; document.getElementById("cTitle").value = ""; document.getElementById("cIcon").value = "⏳"; document.getElementById("cImage").value = ""; document.getElementById("cImageLabel").textContent = "Resim seçilmezse emoji kullanılır."; document.getElementById("cDate").value = defDate; renderCounterColorSwatches(); updateCounterLogoPreview(); document.getElementById("counterModal").classList.add("open"); }
+    function closeCounterModal() { document.getElementById("counterModal").classList.remove("open"); }
+    async function saveCounterModal() { const title = document.getElementById("cTitle").value.trim() || "Yeni Sayaç", val = document.getElementById("cDate").value; if (!val) return; state.counters.push({ id: "c_" + Date.now(), title, icon: (document.getElementById("cIcon").value || "⏳").trim(), image: draftCounterImage || "", color: draftCounterColor, targetIso: `${val}T00:00:00` }); pushActivity(`⏳ Yeni sayaç eklendi: "${title}"`, "system"); await storage.save(state); closeCounterModal(); renderCounters(); }
+    async function removeCounter(id) { state.counters = state.counters.filter(c => c.id !== id); await storage.save(state); renderCounters(); }
+
+    async function addListItem() {
+      const kind = document.getElementById("listKind").value, title = document.getElementById("listTitle").value.trim();
+      const share = document.getElementById("listShare").value, status = document.getElementById("listStatus").value;
+      const rating = document.getElementById("listRating").value, meta = document.getElementById("listMeta").value.trim();
+      const note = document.getElementById("listNote").value.trim(), sharedNote = document.getElementById("listSharedNote").value.trim();
+      if (!title) return document.getElementById("listTitle").focus();
+      state.lists[kind].unshift({ id: "l_" + Date.now(), title, share, status, rating, meta, note, sharedNote, date: todayStr() });
+      document.getElementById("listTitle").value = ""; document.getElementById("listMeta").value = ""; document.getElementById("listNote").value = ""; document.getElementById("listSharedNote").value = ""; document.getElementById("listRating").value = "";
+      pushActivity(`📚 Listeye eklendi: "${title}" (${share})`, "system"); await storage.save(state); renderLists();
+    }
+    async function moveListItem(kind, id, dir) {
+      const arr = state.lists[kind] || [], idx = arr.findIndex(x => x.id === id);
+      if (idx < 0) return; const next = idx + dir; if (next < 0 || next >= arr.length) return;
+      [arr[idx], arr[next]] = [arr[next], arr[idx]]; await storage.save(state); renderLists();
+    }
+    async function deleteListItem(kind, id) { const snapshot = structuredClone(state), item = (state.lists[kind] || []).find(x => x.id === id); if (!item) return; state.lists[kind] = state.lists[kind].filter(x => x.id !== id); await storage.save(state); showUndoToast(`"${item.title}" silindi`, snapshot); renderLists(); }
+
+    function renderLists() {
+      const q = (document.getElementById("listSearch")?.value || "").toLowerCase();
+      const st = document.getElementById("listStatusFilter")?.value || "all";
+      const sh = document.getElementById("listShareFilter")?.value || "all";
+      const draw = (kind, elId, countId) => {
+        const all = state.lists[kind] || [];
+        const items = all.filter(x => (st === "all" || (x.status || "Tamamlandı") === st) && (sh === "all" || (x.share || "Tek") === sh) && (!q || x.title.toLowerCase().includes(q) || (x.meta || "").toLowerCase().includes(q) || (x.note || "").toLowerCase().includes(q) || (x.sharedNote || "").toLowerCase().includes(q)));
+        document.getElementById(countId).textContent = String(all.length);
+        document.getElementById(elId).innerHTML = items.length ? items.map((x, i) => {
+          const isUrl = /^https?:\/\//i.test(x.title.trim());
+          const titleHTML = isUrl ? `<a href="${escapeHTML(x.title.trim())}" target="_blank" rel="noopener" style="color:var(--rare);text-decoration:none">${escapeHTML(x.title.trim())}</a>` : escapeHTML(x.title);
+          return `<div class="list-item-card"><div style="min-width:0;flex:1"><div class="list-item-title">${titleHTML}</div><div class="list-item-meta"><span class="list-share-pill">${escapeHTML(x.share || "Tek")}</span><span>${escapeHTML(x.status || "Tamamlandı")}</span>${x.rating ? `<span class="list-score-pill">⭐ ${escapeHTML(x.rating)}/10</span>` : ""}${x.meta ? `<span>• ${escapeHTML(x.meta)}</span>` : ""}</div>${x.note ? `<div class="list-item-note">${escapeHTML(x.note)}</div>` : ""}${x.sharedNote ? `<div class="muted" style="font-size:11px;margin-top:3px">💬 Ortak Not: ${escapeHTML(x.sharedNote)}</div>` : ""}</div><div style="display:flex;flex-direction:column;gap:3px">${kind === "videos" ? `<button type="button" class="btn" style="padding:2px 6px;font-size:10px" ${i === 0 ? "disabled" : ""} onclick="moveListItem('${kind}','${x.id}',-1)">↑</button><button type="button" class="btn" style="padding:2px 6px;font-size:10px" ${i === all.length - 1 ? "disabled" : ""} onclick="moveListItem('${kind}','${x.id}',1)">↓</button>` : ""}<button type="button" class="btn danger" style="padding:3px 7px;font-size:11px" onclick="deleteListItem('${kind}','${x.id}')">✕</button></div></div>`;
+        }).join("") : `<div class="muted">Henüz kayıt yok.</div>`;
+      };
+      draw("movies", "listMovies", "listMoviesCount"); draw("books", "listBooks", "listBooksCount"); draw("videos", "listVideos", "listVideosCount"); draw("games100", "listGames100", "listGames100Count");
+    }
+
+    async function addVaultTx() {
+      const type = document.getElementById("vaultType").value, amount = Number(document.getElementById("vaultAmount").value);
+      const category = document.getElementById("vaultCategory").value, note = document.getElementById("vaultNote").value.trim();
+      if (!Number.isFinite(amount) || amount <= 0) return document.getElementById("vaultAmount").focus();
+      state.vault.unshift({ id: "v_" + Date.now(), type, amount, category, note, date: todayStr() });
+      document.getElementById("vaultAmount").value = ""; document.getElementById("vaultNote").value = "";
+      pushActivity(`💰 Kasa: ${type === "income" ? "+" : "-"}${fmtTry(amount)} (${category})`, "system"); await storage.save(state); renderVault();
+    }
+    async function deleteVaultTx(id) { const snapshot = structuredClone(state), item = state.vault.find(x => x.id === id); if (!item) return; state.vault = state.vault.filter(x => x.id !== id); await storage.save(state); showUndoToast(`Kasa kaydı silindi (${fmtTry(item.amount)})`, snapshot); renderVault(); }
+
+    async function saveBudgetLimits() {
+      state.budgetLimits["Yurt & Yemek"] = Math.max(0, Number(document.getElementById("limYurt").value) || 0);
+      state.budgetLimits["İnternet / Fatura"] = Math.max(0, Number(document.getElementById("limNet").value) || 0);
+      state.budgetLimits["Ulaşım"] = Math.max(0, Number(document.getElementById("limUlasim").value) || 0);
+      state.budgetLimits["Oyun / Abonelik"] = Math.max(0, Number(document.getElementById("limOyun").value) || 0);
+      await storage.save(state); renderVault();
+    }
+
+    async function addDebtItem() {
+      const kind = document.getElementById("debtKind").value, amount = Number(document.getElementById("debtAmount").value);
+      const person = document.getElementById("debtPerson").value.trim(), note = document.getElementById("debtNote").value.trim();
+      if (!person) return document.getElementById("debtPerson").focus();
+      if (!Number.isFinite(amount) || amount <= 0) return document.getElementById("debtAmount").focus();
+      state.debts.unshift({ id: "d_" + Date.now(), kind, amount, person, note, settled: false, date: todayStr() });
+      document.getElementById("debtAmount").value = ""; document.getElementById("debtPerson").value = ""; document.getElementById("debtNote").value = "";
+      pushActivity(`🧾 Borç tablosu: ${kind === "owe" ? "Borç" : "Alacak"} ${fmtTry(amount)} (${person})`, "system"); await storage.save(state); renderVault();
+    }
+    async function toggleDebtSettled(id) { const d = state.debts.find(x => x.id === id); if (!d) return; d.settled = !d.settled; await storage.save(state); renderVault(); }
+    async function deleteDebtItem(id) { const snapshot = structuredClone(state), d = state.debts.find(x => x.id === id); if (!d) return; state.debts = state.debts.filter(x => x.id !== id); await storage.save(state); showUndoToast(`Borç kaydı silindi (${d.person})`, snapshot); renderVault(); }
+
+    async function addSavingsTx() {
+      const action = document.getElementById("savAction").value, asset = document.getElementById("savAsset").value;
+      const amt = Number(document.getElementById("savAmount").value), note = document.getElementById("savNote").value.trim();
+      if (!Number.isFinite(amt) || amt <= 0) return document.getElementById("savAmount").focus();
+      const sign = action === "add" ? 1 : -1;
+      state.savings[asset] = Math.max(0, (Number(state.savings[asset]) || 0) + sign * amt);
+      const labels = { cash: "TL Para", gram: "Gram Altın", quarter: "Çeyrek Altın" };
+      state.savings.history.unshift({ id: "s_" + Date.now(), action, asset, amount: amt, note, date: todayStr() });
+      document.getElementById("savAmount").value = ""; document.getElementById("savNote").value = "";
+      pushActivity(`🏦 Birikim: ${sign > 0 ? "+" : "-"}${amt} ${labels[asset]}`, "system");
+      checkMilestoneAchievements(); await storage.save(state); render();
+    }
+    async function updateGoldRates() {
+      state.savings.rateGram = Math.max(0, Number(document.getElementById("rateGoldGram").value) || 0);
+      state.savings.rateQuarter = Math.max(0, Number(document.getElementById("rateGoldQuarter").value) || 0);
+      checkMilestoneAchievements(); await storage.save(state); renderVault(); renderCounters();
+    }
+
+    function renderVault() {
+      const monthPrefix = todayStr().slice(0, 7);
+      let totalInc = 0, totalExp = 0, monthInc = 0, monthExp = 0;
+      const catTotals = {};
+      for (const tx of state.vault) {
+        const amt = Number(tx.amount) || 0;
+        if (tx.type === "income") { totalInc += amt; if ((tx.date || "").startsWith(monthPrefix)) monthInc += amt; }
+        else {
+          totalExp += amt;
+          if ((tx.date || "").startsWith(monthPrefix)) {
+            monthExp += amt;
+            const cat = tx.category || "Diğer";
+            catTotals[cat] = (catTotals[cat] || 0) + amt;
+          }
+        }
+      }
+      const balance = totalInc - totalExp, monthNet = monthInc - monthExp;
+      document.getElementById("vaultKpis").innerHTML = `
+        <div class="vault-kpi"><span class="muted">Toplam Bakiye</span><strong style="color:${balance >= 0 ? "var(--ok)" : "var(--danger)"}">${fmtTry(balance)}</strong></div>
+        <div class="vault-kpi"><span class="muted">Bu Ay Gelir</span><strong style="color:var(--ok)">+${fmtTry(monthInc)}</strong></div>
+        <div class="vault-kpi"><span class="muted">Bu Ay Gider</span><strong style="color:var(--danger)">-${fmtTry(monthExp)}</strong></div>
+        <div class="vault-kpi"><span class="muted">Bu Ay Net</span><strong style="color:${monthNet >= 0 ? "var(--rare)" : "var(--danger)"}">${monthNet >= 0 ? "+" : ""}${fmtTry(monthNet)}</strong></div>`;
+
+      const catColors = { "Yurt & Yemek": "#f59e0b", "İnternet / Fatura": "#38bdf8", "Ulaşım": "#22c55e", "Oyun / Abonelik": "#a855f7", "Burs / Harçlık": "#14b8a6", "Diğer": "#94a3b8" };
+      const entries = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+      const barBox = document.getElementById("vaultCategoryBarBox");
+      if (entries.length && monthExp > 0) {
+        barBox.innerHTML = `<div class="muted" style="font-size:11px;font-weight:700">Bu Ay Kategori Dağılımı</div><div class="vault-cat-bar">${entries.map(([k, v]) => `<div style="width:${(v / monthExp) * 100}%;background:${catColors[k] || "#38bdf8"}" title="${escapeHTML(k)}: ${fmtTry(v)}"></div>`).join("")}</div><div class="vault-cat-legend">${entries.map(([k, v]) => `<span><strong style="color:${catColors[k] || "#38bdf8"}">●</strong> ${escapeHTML(k)} ${fmtTry(v)}</span>`).join("")}</div>`;
+      } else {
+        barBox.innerHTML = `<div class="muted" style="font-size:11px">Bu ay henüz kategori gideri yok.</div>`;
+      }
+
+      const lim = state.budgetLimits || {};
+      document.getElementById("limYurt").value = lim["Yurt & Yemek"] || 0;
+      document.getElementById("limNet").value = lim["İnternet / Fatura"] || 0;
+      document.getElementById("limUlasim").value = lim["Ulaşım"] || 0;
+      document.getElementById("limOyun").value = lim["Oyun / Abonelik"] || 0;
+
+      const filter = document.getElementById("vaultFilterType")?.value || "all", rows = state.vault.filter(tx => filter === "all" || tx.type === filter);
+      document.getElementById("vaultList").innerHTML = rows.length ? rows.map(tx => {
+        const cat = tx.category || "Genel";
+        const isOver = tx.type === "expense" && (tx.date || "").startsWith(monthPrefix) && Number(lim[cat]) > 0 && (catTotals[cat] || 0) > Number(lim[cat]);
+        return `<div class="tx-row ${tx.type} ${isOver ? "over-budget" : ""}"><div style="min-width:0;flex:1"><strong>${escapeHTML(cat)}</strong>${isOver ? ` <span class="budget-over-pill">Limit Aşıldı</span>` : ""}<span class="muted" style="margin-left:8px">${escapeHTML(tx.date || "")}</span>${tx.note ? `<div class="muted" style="margin-top:2px">${escapeHTML(tx.note)}</div>` : ""}</div><div style="display:flex;align-items:center;gap:10px"><span class="tx-amt ${tx.type}">${tx.type === "income" ? "+" : "-"}${fmtTry(tx.amount)}</span><button type="button" class="btn danger" style="padding:3px 8px;font-size:11px" onclick="deleteVaultTx('${tx.id}')">✕</button></div></div>`;
+      }).join("") : `<div class="muted">Henüz kasa işlemi yok.</div>`;
+
+      const s = state.savings;
+      document.getElementById("rateGoldGram").value = s.rateGram; document.getElementById("rateGoldQuarter").value = s.rateQuarter;
+      document.getElementById("savingsAssetsKpis").innerHTML = `
+        <div class="vault-kpi"><span class="muted">Toplam Birikim (₺)</span><strong style="color:var(--legendary)">${fmtTry(getTotalSavingsTry())}</strong></div>
+        <div class="vault-kpi"><span class="muted">💵 TL Para</span><strong>${fmtTry(s.cash)}</strong></div>
+        <div class="vault-kpi"><span class="muted">🪙 Gram Altın</span><strong>${s.gram} gr</strong></div>
+        <div class="vault-kpi"><span class="muted">🏅 Çeyrek Altın</span><strong>${s.quarter} adet</strong></div>`;
+      const labels = { cash: "TL Para", gram: "Gram Altın", quarter: "Çeyrek Altın" };
+      document.getElementById("savingsHistory").innerHTML = (s.history || []).length ? s.history.slice(0, 20).map(h => `<div class="tx-row ${h.action === "add" ? "income" : "expense"}"><div><strong>${h.action === "add" ? "+" : "-"}${h.amount} ${labels[h.asset] || h.asset}</strong><span class="muted" style="margin-left:8px">${escapeHTML(h.date || "")}</span>${h.note ? `<div class="muted">${escapeHTML(h.note)}</div>` : ""}</div></div>`).join("") : `<div class="muted">Henüz birikim hareketi yok.</div>`;
+
+      const activeDebts = (state.debts || []).filter(d => !d.settled);
+      const totalOwe = activeDebts.filter(d => d.kind === "owe").reduce((acc, d) => acc + (Number(d.amount) || 0), 0);
+      const totalRec = activeDebts.filter(d => d.kind === "receivable").reduce((acc, d) => acc + (Number(d.amount) || 0), 0);
+      document.getElementById("debtSummary").innerHTML = `
+        <div class="vault-kpi" style="padding:10px"><span class="muted" style="font-size:11px">Borcum</span><strong style="font-size:16px;color:var(--danger)">${fmtTry(totalOwe)}</strong></div>
+        <div class="vault-kpi" style="padding:10px"><span class="muted" style="font-size:11px">Alacağım</span><strong style="font-size:16px;color:var(--ok)">${fmtTry(totalRec)}</strong></div>`;
+      document.getElementById("debtList").innerHTML = (state.debts || []).length ? state.debts.map(d => `
+        <div class="debt-row ${d.kind === "receivable" ? "receivable" : ""} ${d.settled ? "settled" : ""}">
+          <div style="min-width:0;flex:1">
+            <div style="font-weight:700;font-size:13px">${escapeHTML(d.person)} <span class="muted" style="font-weight:400">• ${d.kind === "owe" ? "Borç" : "Alacak"}</span></div>
+            <div style="font-size:13px;font-weight:800;color:${d.kind === "owe" ? "var(--danger)" : "var(--ok)"}">${fmtTry(d.amount)}</div>
+            ${d.note ? `<div class="muted" style="font-size:11px">${escapeHTML(d.note)}</div>` : ""}
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <button type="button" class="btn" style="padding:3px 7px;font-size:11px" onclick="toggleDebtSettled('${d.id}')">${d.settled ? "Geri Al" : "Ödendi"}</button>
+            <button type="button" class="btn danger" style="padding:3px 7px;font-size:11px" onclick="deleteDebtItem('${d.id}')">✕</button>
+          </div>
+        </div>`).join("") : `<div class="muted">Henüz borç veya alacak kaydı yok.</div>`;
+    }
+
+    function renderProfileMiniLog() {
+      const el = document.getElementById("profileMiniLog");
+      if (!el) return;
+      const items = state.activity.filter(x => x.type === "achievement" || x.type === "quest" || x.type === "reward" || x.badgeKind === "level").slice(0, 14);
+      const list = items.length ? items : state.activity.slice(0, 8);
+      el.innerHTML = list.length ? list.map(x => {
+        const cls = x.badgeKind === "mythic" ? "mythic" : (x.type === "achievement" ? "ach" : (x.type === "quest" ? "quest" : ""));
+        return `<div class="mini-log-item ${cls}"><div>${escapeHTML(x.text)}</div><div class="mini-log-time"><span>${escapeHTML(x.time)}</span>${x.nightOwl ? `<span class="night-pill">🦉 Gece Kuşu</span>` : ""}</div></div>`;
+      }).join("") : `<div class="muted">Henüz başarım veya hedef hareketi yok.</div>`;
+    }
+
+    function renderSetAndRarityBadges() {
+      const unlocked = state.achievements.filter(isUnlocked);
+      const rarePlus = unlocked.filter(a => a.rarity !== "common").length;
+      const doneQuests = state.quests.filter(q => q.done).length;
+      const journalCount = Object.keys(state.journal || {}).length;
+      const sets = [];
+      if (rarePlus >= 3) sets.push("✨ Nadir Koleksiyon Seti");
+      if (doneQuests >= 3) sets.push("⚡ Hedef Zinciri Seti");
+      if (journalCount >= 3) sets.push("📓 Kronik Günlük Seti");
+      document.getElementById("setBadgesRow").innerHTML = sets.map(s => `<span class="set-badge">${s}</span>`).join("");
+
+      const baseAchs = state.achievements.filter(a => !a.isMilestone);
+      const total = Math.max(1, baseAchs.length);
+      const keys = ["common", "rare", "epic", "legendary", "mythic"];
+      const colors = { common: "var(--common)", rare: "var(--rare)", epic: "var(--epic)", legendary: "var(--legendary)", mythic: "var(--mythic)" };
+      const segs = keys.map(k => `<div style="width:${(baseAchs.filter(a => a.rarity === k).length / total) * 100}%;background:${colors[k]}" title="${RARITY_LABELS[k]}: ${baseAchs.filter(a => a.rarity === k).length}"></div>`).join("");
+      const legend = keys.map(k => `<span><strong style="color:${colors[k]}">●</strong> ${RARITY_LABELS[k]} ${baseAchs.filter(a => a.rarity === k).length}</span>`).join("");
+      document.getElementById("rarityDistBox").innerHTML = `<div class="muted" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px">Nadirlik Dağılımı</div><div class="rarity-dist-bar">${segs}</div><div class="rarity-dist-legend">${legend}</div>`;
+    }
+
+    function renderLogs() {
+      const logFilter = document.getElementById("filterLogType").value, logs = state.activity.filter(x => logFilter === "all" || (x.type || "system") === logFilter);
+      document.getElementById("activityList").innerHTML = logs.length ? logs.map(x => { const isJournal = x.type === "journal" && x.journalDate; const cls = isJournal ? "log-item clickable" : (x.type === "reward" ? "log-item reward" : "log-item"); return `<div class="${cls}" ${isJournal ? `onclick="closeLogModal();openJournalReader('${x.journalDate}')"` : ""}><div>${renderActivityBadge(x)} ${x.nightOwl ? `<span class="night-pill">🦉 Gece Kuşu</span>` : ""}</div><span class="muted">${x.time}</span></div>`; }).join("") : `<div class="muted">Bu kategoride henüz log yok.</div>`;
+    }
+
+    function openShowcasePicker(slotIdx) {
+      const unlocked = state.achievements.filter(isUnlocked); if (!unlocked.length) return alert("Vitrine koymak için önce en az 1 başarım açmalısın.");
+      activeShowcaseSlot = slotIdx; const currentId = state.profile.showcase[slotIdx], usedElsewhere = new Set(state.profile.showcase.filter((id, i) => id && i !== slotIdx));
+      document.getElementById("pickerTitle").textContent = `Vitrin Slotu ${slotIdx + 1} — Başarım Seç`;
+      document.getElementById("btnClearShowcaseSlot").style.display = currentId ? "inline-flex" : "none";
+      document.getElementById("showcasePickerList").innerHTML = unlocked.map(a => { const isCurrent = a.id === currentId, isTaken = usedElsewhere.has(a.id); return `<div class="picker-row ${isTaken ? "disabled" : ""}"><div class="picker-left"><div class="picker-icon">${renderAchLogoHTML(a, false)}</div><div><div style="font-weight:700;font-size:13px">${escapeHTML(a.title)}</div><div class="muted" style="font-size:11px">${escapeHTML(a.category || "Genel")} • ${RARITY_LABELS[a.rarity]} • +${XP_MAP[a.rarity]} XP${isTaken ? " • Başka slotta" : ""}</div></div></div><button type="button" class="btn ${isCurrent ? "primary" : ""}" ${isTaken ? "disabled" : `onclick="assignShowcaseSlot('${a.id}')"`}>${isCurrent ? "Seçili" : (isTaken ? "Kullanımda" : "Koy")}</button></div>`; }).join("");
+      document.getElementById("showcasePickerModal").classList.add("open");
+    }
+    function closeShowcasePicker() { activeShowcaseSlot = null; document.getElementById("showcasePickerModal").classList.remove("open"); }
+    async function assignShowcaseSlot(achId) { const snapshot = structuredClone(state); if (activeShowcaseSlot === null || state.profile.showcase.some((id, i) => id === achId && i !== activeShowcaseSlot)) return; state.profile.showcase[activeShowcaseSlot] = achId; await storage.save(state); closeShowcasePicker(); showUndoToast("Vitrin güncellendi", snapshot); render(); }
+    async function clearShowcaseSlot() { const snapshot = structuredClone(state); if (activeShowcaseSlot === null) return; state.profile.showcase[activeShowcaseSlot] = ""; await storage.save(state); closeShowcasePicker(); showUndoToast("Slottan çıkarıldı", snapshot); render(); }
+
+    function openQuestModal() { document.getElementById("qTitle").value = ""; document.getElementById("qDesc").value = ""; document.getElementById("qPeriod").value = "daily"; document.getElementById("qCategory").value = "Ders"; document.getElementById("qXp").value = "50"; document.getElementById("qPriority").value = "mid"; document.getElementById("qDue").value = ""; document.getElementById("qRepeat").value = "none"; document.getElementById("questModal").classList.add("open"); }
+    function closeQuestModal() { document.getElementById("questModal").classList.remove("open"); }
+    async function saveQuestModal() { const title = document.getElementById("qTitle").value.trim(); if (!title) return document.getElementById("qTitle").focus(); const quest = { id: "q_" + Date.now(), title, desc: document.getElementById("qDesc").value.trim(), period: document.getElementById("qPeriod").value, category: document.getElementById("qCategory").value, xp: Number(document.getElementById("qXp").value) || 50, priority: document.getElementById("qPriority").value, due: document.getElementById("qDue").value, repeat: document.getElementById("qRepeat").value, done: false }; state.quests.unshift(quest); pushActivity(`📌 Yeni hedef eklendi: "${quest.title}"`, "quest"); await storage.save(state); closeQuestModal(); render(); }
+    async function postponeQuestToTomorrow(id) { const snapshot = structuredClone(state), q = state.quests.find(x => x.id === id); if (!q || q.done) return; const tomorrow = new Date(Date.now() + DAY_MS).toISOString().slice(0, 10); q.due = `${tomorrow}T21:00`; pushActivity(`⏭️ Hedef yarına taşındı: "${q.title}"`, "quest"); await storage.save(state); showUndoToast(`"${q.title}" yarına taşındı`, snapshot); render(); }
+    async function deleteQuest(id) { const snapshot = structuredClone(state), q = state.quests.find(x => x.id === id); if (!q) return; state.quests = state.quests.filter(x => x.id !== id); await storage.save(state); showUndoToast(`"${q.title}" silindi`, snapshot); render(); }
+
+    function showUndoToast(message, snapshot) { document.querySelector(".wishos-undo-toast")?.remove(); clearTimeout(undoTimer); const toast = document.createElement("div"); toast.className = "wishos-undo-toast"; toast.innerHTML = `<span>${escapeHTML(message)}</span><button type="button" class="btn" data-no-click="1">Geri Al</button>`; toast.querySelector("button").addEventListener("click", async () => { clearTimeout(undoTimer); toast.remove(); state = normalizeState(snapshot); await storage.save(state); render(); }); document.body.appendChild(toast); undoTimer = setTimeout(() => toast.remove(), 5000); }
+    function showToast(iconOrImage, title, rarity, xp, extra = "") {
+      playSteamSound(rarity);
+      if (rarity === "mythic") { const backdrop = document.getElementById("mythicCenterToast"), mIcon = document.getElementById("mythicCenterIcon"); mIcon.innerHTML = isValidImageSrc(iconOrImage) ? `<img src="${iconOrImage}" alt="" />` : escapeHTML((iconOrImage || "✦").trim().slice(0, 4) || "✦"); document.getElementById("mythicCenterTitle").textContent = title; document.getElementById("mythicCenterMeta").textContent = `+${xp} XP ${extra}`; backdrop.classList.remove("show"); void backdrop.offsetWidth; backdrop.classList.add("show"); clearTimeout(window._mythicTimer); window._mythicTimer = setTimeout(() => backdrop.classList.remove("show"), 4600); return; }
+      const el = document.getElementById("toast"); el.style.borderLeftColor = `var(--${rarity})`; const iconEl = document.getElementById("toastIcon"); iconEl.innerHTML = isValidImageSrc(iconOrImage) ? `<img src="${iconOrImage}" alt="" />` : escapeHTML((iconOrImage || "🏆").trim().slice(0, 4) || "🏆");
+      document.getElementById("toastTag").textContent = `${(RARITY_LABELS[rarity] || rarity).toUpperCase()} BAŞARIM AÇILDI`; document.getElementById("toastTitle").textContent = title; document.getElementById("toastMeta").textContent = `+${xp} XP ${extra}`;
+      el.classList.add("show"); clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => el.classList.remove("show"), 4000);
+    }
+
+    const storage = { async load() { if (window.wishosAPI?.loadState) return normalizeState(JSON.parse(await window.wishosAPI.loadState())); const raw = localStorage.getItem(STORAGE_KEY); return normalizeState(raw ? JSON.parse(raw) : DEFAULT_STATE); }, async save(s) { const txt = JSON.stringify(s, null, 2); if (window.wishosAPI?.saveState) return window.wishosAPI.saveState(txt); localStorage.setItem(STORAGE_KEY, txt); } };
+    function pushActivity(text, type = "system", journalDate = "", badgeKind = "") { state.activity.unshift({ id: "log_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), time: new Date().toLocaleString("tr-TR"), text, type, journalDate, badgeKind, nightOwl: isNightOwlNow() }); state.activity = state.activity.slice(0, 140); }
+
+    async function unlockAchievement(a, snapshot) {
+      a.unlockedDate = todayStr();
+      const prevLv = levelData(state.profile.xp).level, xp = XP_MAP[a.rarity] || 20; recordXpGain(xp);
+      const nextLv = levelData(state.profile.xp).level; let extra = "";
+      pushActivity(`🏆 Yeni bir başarım açıldı (${a.title}) • +${xp} XP`, "achievement", "", a.rarity === "mythic" ? "mythic" : "");
+      if (nextLv > prevLv) pushActivity(`⬆️ Seviye atladın: Seviye ${nextLv}`, "system", "", "level");
+      if (a.grantsTitle && a.rewardTitle) { if (!state.profile.unlockedTitles.includes(a.rewardTitle)) state.profile.unlockedTitles.push(a.rewardTitle); state.profile.title = a.rewardTitle; pushActivity(`🏅 Yeni unvan açıldı: "${a.rewardTitle}"`, "reward", "", a.rarity === "mythic" ? "mythic" : ""); extra = `• Unvan: "${a.rewardTitle}"`; }
+      showToast(a.image || a.icon, a.title, a.rarity, xp, extra); checkMilestoneAchievements(); await storage.save(state); showUndoToast(`"${a.title}" açıldı`, snapshot);
+    }
+
+    async function toggleAch(id) { const a = state.achievements.find(x => x.id === id); if (!a || a.isMilestone || a.unlocked) return; const snapshot = structuredClone(state); a.unlocked = true; await unlockAchievement(a, snapshot); render(); }
+    async function stepCounter(id, d) { const a = state.achievements.find(x => x.id === id); if (!a || a.isMilestone || a.type !== "counter") return; const snapshot = structuredClone(state), wasDone = isUnlocked(a), prev = a.current; a.current = Math.max(0, Math.min(a.target, a.current + d)); if (a.current > prev && !isUnlocked(a)) playProgressSound(); if (!wasDone && isUnlocked(a)) await unlockAchievement(a, snapshot); else { await storage.save(state); if (d > 0) showUndoToast(`${a.title}: ${a.current}/${a.target}`, snapshot); } render(); }
+    async function tickStreakAch(id) { const a = state.achievements.find(x => x.id === id); if (!a || a.isMilestone || a.type !== "streak" || isUnlocked(a)) return; const t = todayStr(); if (a.lastDate === t) return alert("Bugün zaten işaretlendi!"); const snapshot = structuredClone(state), yesterday = new Date(Date.now() - DAY_MS).toISOString().slice(0, 10); if (a.lastDate && a.lastDate !== yesterday) { if (state.streak.freeze > 0) { state.streak.freeze -= 1; pushActivity(`🧊 Seri Koruma kullanıldı (${a.title})`, "system"); } else a.current = 0; } a.current = Math.min(a.target, a.current + 1); a.lastDate = t; if (isUnlocked(a)) await unlockAchievement(a, snapshot); else { playProgressSound(); await storage.save(state); showUndoToast(`Seri işlendi (${a.current}/${a.target})`, snapshot); } render(); }
+    async function completeQuest(id) { const q = state.quests.find(x => x.id === id); if (!q || q.done) return; const snapshot = structuredClone(state), prevLv = levelData(state.profile.xp).level; q.done = true; recordXpGain(q.xp); const nextLv = levelData(state.profile.xp).level, t = todayStr(); if (q.repeat === "streak" || q.period === "daily") { if (state.streak.lastDate !== t) { state.streak.count += 1; state.streak.lastDate = t; } } pushActivity(`✅ Hedef tamamlandı: "${q.title}" (+${q.xp} XP)`, "quest"); if (nextLv > prevLv) pushActivity(`⬆️ Seviye atladın: Seviye ${nextLv}`, "system", "", "level"); showToast("✔️", q.title, "common", q.xp, "• Hedef Tamamlandı"); checkMilestoneAchievements(); await storage.save(state); showUndoToast(`"${q.title}" tamamlandı`, snapshot); render(); }
+    async function deleteAchievementById(id) { const a = state.achievements.find(x => x.id === id); if (!a || a.isMilestone) return; const snapshot = structuredClone(state); state.achievements = state.achievements.filter(x => x.id !== id); state.profile.showcase = state.profile.showcase.map(sid => sid === id ? "" : sid); pushActivity(`🗑️ Başarım silindi: "${a.title}"`, "system"); await storage.save(state); showUndoToast(`"${a.title}" silindi`, snapshot); render(); }
+
+    function renderManageDeleteList() {
+      const q = (document.getElementById("manageDeleteSearch").value || "").toLowerCase();
+      const list = state.achievements.filter(a => !a.isMilestone && (!q || a.title.toLowerCase().includes(q) || (a.category || "").toLowerCase().includes(q)));
+      document.getElementById("manageDeleteList").innerHTML = list.length ? list.map(a => { const iconHTML = isValidImageSrc(a.image) ? `<img src="${a.image}" alt="" />` : escapeHTML((a.icon || "🏆").trim().slice(0, 4)); return `<div class="manage-delete-row"><div class="manage-delete-left"><div class="manage-delete-icon">${iconHTML}</div><div><div style="font-weight:700;font-size:13px">${escapeHTML(a.title)}</div><div class="muted" style="font-size:11px">${escapeHTML(a.category || "Genel")} • ${RARITY_LABELS[a.rarity]}</div></div></div><button type="button" class="btn danger" data-no-click="1" onclick="deleteAchievementById('${a.id}')">Sil</button></div>`; }).join("") : `<div class="muted">Silinebilir başarım bulunamadı.</div>`;
+    }
+
+    function renderStatsShowcaseAndAudio() {
+      const unlockedCount = state.achievements.filter(isUnlocked).length, ratio = state.achievements.length ? Math.round((unlockedCount / state.achievements.length) * 100) : 0;
+      const last7 = Array.from({ length: 7 }, (_, i) => { const d = new Date(Date.now() - (6 - i) * DAY_MS).toISOString().slice(0, 10); const found = state.xpHistory.find(x => x.date === d); return { date: d, xp: found ? found.xp : 0 }; });
+      const maxXp = Math.max(1, ...last7.map(x => x.xp));
+      document.getElementById("wishosStatsShowcase").innerHTML = `
+        <div class="wishos-stats-strip"><div class="wishos-stat-card"><div class="muted">Toplam XP</div><div class="wishos-stat-val">${state.profile.xp}</div></div><div class="wishos-stat-card"><div class="muted">Açılan Oran</div><div class="wishos-stat-val">%${ratio}</div></div><div class="wishos-stat-card"><div class="muted">Görev Serisi</div><div class="wishos-stat-val">${state.streak.count} gün</div></div><div class="wishos-stat-card"><div class="muted">Son 7 Gün XP</div><div class="wishos-xp-bars">${last7.map(x => `<div class="wishos-xp-bar" title="${x.date}: ${x.xp} XP" style="height:${Math.max(8, Math.round((x.xp / maxXp) * 100))}%"></div>`).join("")}</div></div></div>
+        <div class="wishos-showcase-16">${Array.from({ length: SHOWCASE_SLOTS }, (_, idx) => { const ach = state.achievements.find(a => a.id === state.profile.showcase[idx]); if (!ach) return `<div class="showcase-tile" data-tip-title="Boş Vitrin Slotu ${idx + 1}" data-tip-sub="Seçmek için tıkla" onclick="openShowcasePicker(${idx})"><span class="showcase-plus">+</span></div>`; const done = isUnlocked(ach), hideImg = ach.hidden && !done; return `<div class="showcase-tile filled" data-rarity="${ach.rarity}" data-tip-title="${escapeHTML(ach.title)}" data-tip-sub="${escapeHTML(`${RARITY_LABELS[ach.rarity].toUpperCase()} • +${XP_MAP[ach.rarity]} XP`)}" onclick="openShowcasePicker(${idx})"><div class="ach-icon">${renderAchLogoHTML(ach, hideImg)}</div></div>`; }).join("")}</div>`;
+    }
+
+    function updateCreatorPreview() {
+      const titleInput = document.getElementById("newAchTitle").value.trim(), category = document.getElementById("newAchCategory").value || "Genel", iconInput = document.getElementById("newAchIcon").value.trim() || "🏆";
+      const hidden = document.getElementById("newAchHidden").checked, grantsTitle = document.getElementById("newAchGrantsTitle").checked, rewardTitle = document.getElementById("newAchTitleReward").value.trim();
+      document.getElementById("newAchTitleRewardWrap").style.display = grantsTitle ? "block" : "none";
+      const logoHTML = isValidImageSrc(draftAchImage) ? `<img src="${draftAchImage}" alt="" />` : escapeHTML(iconInput.length > 4 ? "🏆" : iconInput);
+      document.getElementById("newAchMediaPreview").innerHTML = logoHTML; document.getElementById("newAchLogoPreview").innerHTML = hidden ? "🔒" : logoHTML;
+      document.getElementById("btnClearAchImage").style.display = draftAchImage ? "inline-flex" : "none";
+      document.querySelectorAll("#newAchRarityGroup .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.rarity === newAchRarity));
+      document.querySelectorAll("#newAchTypeGroup .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.type === newAchType));
+      document.getElementById("newAchTargetWrap").style.display = newAchType === "toggle" ? "none" : "block";
+      document.getElementById("newAchTargetLabel").textContent = newAchType === "counter" ? "Hedef Sayısı (Sayaç)" : "Hedef Gün Sayısı (Seri)";
+      const sample = { icon: iconInput, image: draftAchImage || "", title: titleInput || "Yeni Başarım Adı", rarity: newAchRarity, hidden };
+      document.getElementById("newAchPreview").innerHTML = `<div class="ach-card locked" data-rarity="${sample.rarity}"><div class="ach-icon">${renderAchLogoHTML(sample, hidden)}</div><div class="ach-body"><div class="ach-title">${escapeHTML(sample.title)}</div><div class="ach-meta">${escapeHTML(category)} • ${RARITY_LABELS[sample.rarity].toUpperCase()} • +${XP_MAP[sample.rarity]} XP${hidden ? " • GİZLİ" : ""}${grantsTitle ? ` • Unvan: ${escapeHTML(rewardTitle || "Belirlenecek")}` : ""}</div></div></div>`;
+    }
+
+    async function addAchievement() {
+      const title = document.getElementById("newAchTitle").value.trim(); if (!title) return document.getElementById("newAchTitle").focus();
+      const category = document.getElementById("newAchCategory").value || "Genel", target = Math.max(1, Number(document.getElementById("newAchTarget").value) || 3);
+      const grantsTitle = document.getElementById("newAchGrantsTitle").checked, rewardTitle = grantsTitle ? (document.getElementById("newAchTitleReward").value.trim() || title + " Unvanı") : "";
+      state.achievements.unshift({ id: "a_" + Date.now(), icon: document.getElementById("newAchIcon").value.trim() || "🏆", image: draftAchImage || "", title, category, rarity: newAchRarity, type: newAchType, unlocked: false, unlockedDate: "", current: 0, target, lastDate: "", hidden: document.getElementById("newAchHidden").checked, grantsTitle, rewardTitle });
+      pushActivity(`➕ Yeni başarım eklendi: "${title}" (${category})`, "system");
+      document.getElementById("newAchTitle").value = ""; document.getElementById("newAchHidden").checked = false; document.getElementById("newAchGrantsTitle").checked = false; document.getElementById("newAchTitleReward").value = "";
+      draftAchImage = ""; document.getElementById("newAchImageLabel").textContent = "Dikey fotoğraflar vitrini tam doldurur."; document.getElementById("newAchImage").value = "";
+      updateCreatorPreview(); await storage.save(state); activeTab = "achievements"; render();
+    }
+
+    function getJournalEntry(d) { const raw = state.journal[d]; if (typeof raw === "string") return { title: "", text: raw, mood: "😊 Sakin", pinned: false }; return { title: raw?.title || "", text: raw?.text || "", mood: raw?.mood || raw?.tag || "😊 Sakin", pinned: !!raw?.pinned }; }
+    function updateJournalStats() { const txt = document.getElementById("journalText").value || "", words = txt.trim() ? txt.trim().split(/\s+/).length : 0; document.getElementById("journalStats").textContent = `${words} kelime • ${txt.length} karakter`; }
+    function insertJournalTemplate() { const ta = document.getElementById("journalText"); const tpl = "Bugün ne öğrendim:\n- \n\nBugün ne oynadım:\n- \n\nYarın ne yapacağım:\n- "; ta.value = ta.value.trim() ? `${ta.value.trim()}\n\n${tpl}` : tpl; updateJournalStats(); }
+    async function saveJournal() { const d = document.getElementById("journalDate").value || todayStr(), title = document.getElementById("journalTitle").value.trim(), mood = document.getElementById("journalMoodSelect").value || "😊 Sakin", pinned = document.getElementById("journalPinned").checked, text = document.getElementById("journalText").value; const existed = Object.prototype.hasOwnProperty.call(state.journal, d); state.journal[d] = { title, text, mood, pinned }; pushActivity(existed ? `📓 Günlük güncellendi (${d} • ${mood})` : `📓 Yeni günlük oluşturuldu (${d} • ${mood})`, "journal", d); await storage.save(state); render(); }
+    function openJournalReader(d) { openJournalDate = d; const e = getJournalEntry(d); const dates = Object.keys(state.journal).sort((a, b) => a.localeCompare(b)); const idx = dates.indexOf(d); document.getElementById("jmPrevBtn").disabled = idx <= 0; document.getElementById("jmNextBtn").disabled = idx < 0 || idx >= dates.length - 1; document.getElementById("jmSub").textContent = `Günlük Defteri • ${e.mood}${e.pinned ? " • Sabitli" : ""}`; document.getElementById("jmDate").textContent = e.title ? `${d} — ${e.title}` : d; document.getElementById("jmBody").textContent = e.text.trim() ? e.text : "(Bu güne henüz yazı eklenmemiş.)"; document.getElementById("jmPinBtn").textContent = e.pinned ? "Sabitlemeyi Kaldır" : "Sabitle"; document.getElementById("journalModal").classList.add("open"); }
+    function stepJournalModal(delta) { if (!openJournalDate) return; const dates = Object.keys(state.journal).sort((a, b) => a.localeCompare(b)); const idx = dates.indexOf(openJournalDate); const next = dates[idx + delta]; if (next) openJournalReader(next); }
+    function closeJournalModal() { openJournalDate = null; document.getElementById("journalModal").classList.remove("open"); }
+    document.getElementById("jmEditBtn").onclick = () => { if (!openJournalDate) return; const d = openJournalDate, e = getJournalEntry(d); activeTab = "journal"; document.getElementById("journalDate").value = d; document.getElementById("journalTitle").value = e.title; document.getElementById("journalMoodSelect").value = e.mood; document.getElementById("journalPinned").checked = e.pinned; document.getElementById("journalText").value = e.text; updateJournalStats(); closeJournalModal(); render(); };
+    document.getElementById("jmPinBtn").onclick = async () => { if (!openJournalDate) return; const e = getJournalEntry(openJournalDate); e.pinned = !e.pinned; state.journal[openJournalDate] = e; await storage.save(state); openJournalReader(openJournalDate); render(); };
+    document.getElementById("jmDeleteBtn").onclick = async () => { if (!openJournalDate) return; const d = openJournalDate, snapshot = structuredClone(state); delete state.journal[d]; pushActivity(`🗑️ Günlük silindi (${d})`, "journal"); await storage.save(state); closeJournalModal(); showUndoToast(`${d} günlüğü silindi`, snapshot); render(); };
+
+    async function clearActivityLogs() { if (!state.activity.length || !confirm("Tüm loglar silinsin mi?")) return; state.activity = []; await storage.save(state); renderLogs(); renderProfileMiniLog(); }
+    async function resetAllProgress() {
+      if (!confirm("Tüm ilerleme sıfırlansın mı? Otomatik bir anlık yedek alınacak.")) return;
+      if (!confirm("Son onay: Mevcut verilerin sıfırlanıp varsayılan state yüklensin mi?")) return;
+      localStorage.setItem(BACKUP_KEY, JSON.stringify({ savedAt: new Date().toISOString(), state }));
+      state = structuredClone(DEFAULT_STATE); localStorage.removeItem(STORAGE_KEY); await storage.save(state);
+      document.getElementById("journalDate").value = todayStr(); activeTab = "profile";
+      showUndoToast("Sıfırlandı (anlık yedek alındı)", JSON.parse(localStorage.getItem(BACKUP_KEY)).state);
+      render();
+    }
+
+    function openProfileModal() {
+      const p = state.profile, lv = levelData(p.xp).level, unlockedFrames = getUnlockedFrames(lv);
+      draftAvatar = normalizeAvatar(p.avatar); draftModalFrame = unlockedFrames.includes(p.frame) ? p.frame : (unlockedFrames[unlockedFrames.length - 1] || "default");
+      document.getElementById("mUsername").value = p.username || ""; document.getElementById("mBio").value = p.bio || "";
+      document.getElementById("mAvatarText").value = draftAvatar.startsWith("data:image") ? "[Özel Resim]" : draftAvatar;
+      const titles = [...new Set(["Çaylak", ...(p.unlockedTitles || []), p.title].filter(Boolean))];
+      document.getElementById("mTitle").innerHTML = titles.map(t => `<option value="${escapeHTML(t)}" ${p.title === t ? "selected" : ""}>${escapeHTML(t)}</option>`).join("");
+      document.getElementById("mTitleCustom").value = "";
+      document.getElementById("avatarPresets").innerHTML = AVATAR_PRESETS.map(ic => `<button type="button" class="${draftAvatar === ic ? "active" : ""}" onclick="pickPresetAvatar('${ic}')">${ic}</button>`).join("");
+      renderModalFramesGrid(lv); document.getElementById("profileModal").classList.add("open");
+    }
+    function renderModalFramesGrid(lv) { const catalog = [...LEVEL_FRAMES.map(f => ({ id: f.id, name: f.label, req: `Seviye ${f.reqLevel}`, isUnlocked: lv >= f.reqLevel })), { id: "default", name: FRAME_LABELS.default, req: "Açık", isUnlocked: true }]; document.getElementById("mFramesGrid").innerHTML = catalog.map(item => { const active = draftModalFrame === item.id; return `<div class="frame-card ${active ? "active" : ""} ${item.isUnlocked ? "" : "locked"}"><div class="avatar-wrap ${item.id}"><span>${renderAvatarHTML(draftAvatar)}</span></div><div style="font-weight:700;font-size:12px">${escapeHTML(item.name)}</div><span class="frame-tag ${item.isUnlocked ? "unlocked" : ""}">${item.isUnlocked ? "Açık" : item.req}</span><button type="button" class="btn ${active ? "primary" : ""}" ${item.isUnlocked ? `onclick="selectModalFrame('${item.id}')"` : "disabled"}>${active ? "Seçili" : (item.isUnlocked ? "Seç" : "Kilitli")}</button></div>`; }).join(""); }
+    function selectModalFrame(id) { draftModalFrame = id; renderModalFramesGrid(levelData(state.profile.xp).level); }
+    function pickPresetAvatar(ic) { draftAvatar = ic; document.getElementById("mAvatarText").value = ic; document.querySelectorAll("#avatarPresets button").forEach(b => b.classList.toggle("active", b.textContent === ic)); renderModalFramesGrid(levelData(state.profile.xp).level); }
+    function clearAvatarToBust() { pickPresetAvatar(DEFAULT_AVATAR); }
+    function closeProfileModal() { document.getElementById("profileModal").classList.remove("open"); }
+    async function saveProfileModal() {
+      const prev = state.profile, lv = levelData(prev.xp).level, unlockedFrames = getUnlockedFrames(lv);
+      const name = document.getElementById("mUsername").value.trim() || prev.username, bio = document.getElementById("mBio").value.trim();
+      const textAvatar = document.getElementById("mAvatarText").value.trim(); if (textAvatar && textAvatar !== "[Özel Resim]") draftAvatar = textAvatar; draftAvatar = normalizeAvatar(draftAvatar);
+      const newFrame = unlockedFrames.includes(draftModalFrame) ? draftModalFrame : (unlockedFrames[unlockedFrames.length - 1] || "default");
+      const customTitle = document.getElementById("mTitleCustom").value.trim(), newTitle = customTitle || document.getElementById("mTitle").value;
+      const unlockedTitles = [...new Set([...(prev.unlockedTitles || ["Çaylak"]), newTitle])];
+      state.profile = { ...prev, username: name, bio, avatar: draftAvatar, frame: newFrame, title: newTitle, unlockedTitles };
+      pushActivity(`👤 Profil güncellendi (${name})`, "system"); await storage.save(state); closeProfileModal(); render();
+    }
+
+    function collectorTileHTML(a) { const done = isUnlocked(a), hideImage = a.hidden && !done; return `<div class="collector-tile ${done ? "" : "locked"}" data-rarity="${a.rarity}" data-tip-title="${escapeHTML(a.title)}" data-tip-sub="${escapeHTML(`${RARITY_LABELS[a.rarity].toUpperCase()} • +${XP_MAP[a.rarity]} XP`)}"><div class="ach-icon">${renderAchLogoHTML(a, hideImage)}</div></div>`; }
+    function achCardHTML(a, categoryCounts, totalSavings, totalFocusSec) {
+      const done = isUnlocked(a), hideImage = a.hidden && !done; let ctrl = "", barHTML = "";
+      if (a.isTotalMilestone) { const target = Math.max(1, a.milestoneTotalCount || 1), cur = done ? target : Math.min(target, state.achievements.filter(x => !x.isMilestone && isUnlocked(x)).length); if (!done) barHTML = `<div class="mini-bar"><i style="width:${Math.round((cur / target) * 100)}%"></i></div>`; ctrl = `<span class="muted">${done ? "Otomatik Açıldı ✓" : `Toplam: ${cur} / ${target}`}</span>`; }
+      else if (a.isLevelMilestone) { const target = Math.max(1, a.milestoneLevel || 1), cur = done ? target : Math.min(target, levelData(state.profile.xp).level); if (!done) barHTML = `<div class="mini-bar"><i style="width:${Math.round((cur / target) * 100)}%"></i></div>`; ctrl = `<span class="muted">${done ? "Otomatik Açıldı ✓" : `Seviye: ${cur} / ${target}`}</span>`; }
+      else if (a.isFocusMilestone) { const target = Math.max(1, a.milestoneFocusSec || 1), cur = done ? target : Math.min(target, totalFocusSec); if (!done) barHTML = `<div class="mini-bar"><i style="width:${Math.round((cur / target) * 100)}%"></i></div>`; ctrl = `<span class="muted">${done ? "Otomatik Açıldı ✓" : `${formatFocusDuration(cur)} / ${formatFocusDuration(target)}`}</span>`; }
+      else if (a.isSavingsMilestone) { const target = Math.max(1, a.milestoneAmount || 1), cur = done ? target : Math.min(target, totalSavings); if (!done) barHTML = `<div class="mini-bar"><i style="width:${Math.round((cur / target) * 100)}%"></i></div>`; ctrl = `<span class="muted">${done ? "Otomatik Açıldı ✓" : `${fmtTry(cur)} / ${fmtTry(target)}`}</span>`; }
+      else if (a.isMilestone) { const cat = a.milestoneCategory || a.category || "Genel", target = Math.max(1, a.milestoneCount || 1), cur = done ? target : Math.min(target, categoryCounts[cat] || 0); if (!done) barHTML = `<div class="mini-bar"><i style="width:${Math.round((cur / target) * 100)}%"></i></div>`; ctrl = `<span class="muted">${done ? "Otomatik Açıldı ✓" : `${cat}: ${cur} / ${target}`}</span>`; }
+      else if (a.type === "toggle") ctrl = `<button class="btn" data-no-click="1" ${done ? "disabled" : ""} onclick="toggleAch('${a.id}')">${done ? "Açıldı ✓" : "Aç"}</button>`;
+      else if (a.type === "counter") { const pct = Math.max(0, Math.min(100, ((a.current || 0) / Math.max(1, a.target || 1)) * 100)); barHTML = `<div class="mini-bar"><i style="width:${pct}%"></i></div>`; ctrl = `<span class="muted">${a.current}/${a.target}</span><button class="btn" onclick="stepCounter('${a.id}', -1)">-1</button><button class="btn" data-no-click="1" ${done ? "disabled" : ""} onclick="stepCounter('${a.id}', 1)">+1</button>`; }
+      else ctrl = `<span class="muted">Seri: ${a.current}/${a.target}</span><button class="btn gold" data-no-click="1" ${done ? "disabled" : ""} onclick="tickStreakAch('${a.id}')">${done ? "Tamam ✓" : "Bugün İşle"}</button>`;
+      const titleTag = (a.grantsTitle && a.rewardTitle) ? ` • Unvan: ${a.rewardTitle}` : "";
+      const dateStamp = done && a.unlockedDate ? `<span class="unlock-stamp">✓ ${escapeHTML(a.unlockedDate)}</span>` : "";
+      return `<div class="ach-card ${a.isMilestone ? "milestone" : ""} ${done ? "" : "locked"}" data-rarity="${a.rarity}"><div class="ach-icon">${renderAchLogoHTML(a, hideImage)}</div><div class="ach-body"><div class="ach-title">${escapeHTML(a.title)}</div><div class="ach-meta"><span>${escapeHTML(a.category || "Genel")} • ${RARITY_LABELS[a.rarity].toUpperCase()} • +${XP_MAP[a.rarity]} XP${hideImage ? " • GİZLİ" : ""}${escapeHTML(titleTag)}</span>${dateStamp}</div>${barHTML}<div class="ach-actions">${ctrl}</div></div></div>`;
+    }
+
+    function renderRarityFilters() {
+      const nonMilestone = state.achievements.filter(a => !a.isMilestone);
+      const cats = [{ key: "all", label: "Tümü" }, { key: "mythic", label: "Mitik" }, { key: "legendary", label: "Efsanevi" }, { key: "epic", label: "Epik" }, { key: "rare", label: "Nadir" }, { key: "common", label: "Sıradan" }];
+      document.getElementById("rarityButtons").innerHTML = cats.map(c => `<button class="pill-btn ${filterRarity === c.key ? "active" : ""}" data-rarity="${c.key}">${c.label} (${c.key === "all" ? nonMilestone.length : nonMilestone.filter(a => a.rarity === c.key).length})</button>`).join("");
+      document.querySelectorAll("#rarityButtons .pill-btn").forEach(b => { b.onclick = () => { filterRarity = b.dataset.rarity; render(); }; });
+    }
+    function renderActivityBadge(item) { const kind = item.badgeKind || (item.type === "reward" ? "level" : (item.type === "system" ? "io" : "")); if (!kind) return escapeHTML(item.text); const label = kind === "mythic" ? "MİTİK" : kind === "level" ? "SEVİYE" : "LOG"; return `<span class="wishos-badge ${kind}">${label}</span><span>${escapeHTML(item.text)}</span>`; }
+
+    function render() {
+      document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === activeTab));
+      ["profile","achievements","quests","lists","vault","journal","manage"].forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden-tab", t !== activeTab));
+      document.querySelectorAll("#statusButtons .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.status === filterStatus));
+      renderRarityFilters();
+
+      const p = state.profile, lv = levelData(p.xp), unlockedFrames = getUnlockedFrames(lv.level);
+      const activeFrame = unlockedFrames.includes(p.frame) ? p.frame : (unlockedFrames[unlockedFrames.length - 1] || "default");
+      applyFrameXpTheme(activeFrame);
+      document.getElementById("pAvatar").innerHTML = renderAvatarHTML(p.avatar); document.getElementById("avatarFrame").className = "avatar-wrap " + activeFrame;
+      document.getElementById("pName").textContent = p.username; document.getElementById("pTitle").textContent = p.title;
+      const ring = document.getElementById("steamLevelRing"), ringCol = ringColorForLevel(lv.level);
+      ring.className = "steam-level-ring"; ring.style.setProperty("--ring-color", ringCol); ring.title = `${lv.step - lv.into} XP sonra Seviye ${lv.level + 1}`; ring.innerHTML = `<strong>${lv.level}</strong><span>LVL</span>`;
+      document.getElementById("xpFill").style.width = lv.pct + "%"; document.getElementById("xpText").textContent = `${lv.into} / ${lv.step} XP`; document.getElementById("pBio").textContent = p.bio;
+
+      const unlockedCount = state.achievements.filter(isUnlocked).length, categoryCounts = getCategoryUnlockedCounts(), totalSavings = getTotalSavingsTry(), totalFocusSec = getTotalFocusSeconds();
+      const mythicCount = state.achievements.filter(a => a.rarity === "mythic" && isUnlocked(a)).length;
+      document.getElementById("statsStrip").innerHTML = `<div class="stat"><span class="muted">Başarım</span><strong>${unlockedCount}/${state.achievements.length}</strong></div><div class="stat"><span class="muted">Günlük Seri</span><strong>${state.streak.count} Gün</strong></div><div class="stat"><span class="muted">Seri Koruma</span><strong>${state.streak.freeze} Hak</strong></div><div class="stat"><span class="muted">Mitik Koleksiyon</span><strong>${mythicCount}</strong></div>`;
+      renderSetAndRarityBadges(); renderStatsShowcaseAndAudio(); renderProfileMiniLog(); renderFocusTodayCard(); renderCounters(); renderLists(); renderVault(); renderLogs();
+
+      const collector = state.achievements.filter(a => a.rarity !== "common" && isUnlocked(a)).sort((a, b) => (RARITY_RANK[b.rarity] || 0) - (RARITY_RANK[a.rarity] || 0));
+      document.getElementById("collectorCount").textContent = `(${collector.length})`;
+      document.getElementById("collectorList").innerHTML = collector.length ? collector.map(collectorTileHTML).join("") : `<div class="muted">Henüz özel başarım açılmadı.</div>`;
+
+      const qText = (document.getElementById("searchAch").value || "").toLowerCase(), catFilter = document.getElementById("filterAchCategory").value;
+      const filtered = state.achievements.filter(a => {
+        const done = isUnlocked(a);
+        if (filterStatus === "milestone") { if (!a.isMilestone) return false; }
+        else if (filterStatus === "locked") { if (a.isMilestone || done) return false; }
+        else if (filterStatus === "unlocked") { if (!done) return false; }
+        else { if (a.isMilestone && !done) return false; }
+        if (filterRarity !== "all" && a.rarity !== filterRarity) return false;
+        if (catFilter !== "all" && (a.category || "Genel") !== catFilter) return false;
+        if (qText && !a.title.toLowerCase().includes(qText)) return false;
+        return true;
+      });
+      const unlockedList = filtered.filter(isUnlocked).sort((a, b) => (RARITY_RANK[b.rarity] || 0) - (RARITY_RANK[a.rarity] || 0));
+      const lockedList = filtered.filter(a => !isUnlocked(a)).sort((a, b) => {
+        if (sortNear) return achProgressRatio(b) - achProgressRatio(a);
+        return (a.milestoneAmount || a.milestoneFocusSec || a.milestoneTotalCount || a.milestoneLevel || a.milestoneCount || 9999999) - (b.milestoneAmount || b.milestoneFocusSec || b.milestoneTotalCount || b.milestoneLevel || b.milestoneCount || 9999999);
+      });
+      let achHTML = "";
+      if (unlockedList.length) achHTML += `<div class="ach-section-title">Tamamlanan Başarımlar (${unlockedList.length})</div><div class="ach-grid">${unlockedList.map(a => achCardHTML(a, categoryCounts, totalSavings, totalFocusSec)).join("")}</div>`;
+      if (lockedList.length) achHTML += `<div class="ach-section-title">Kilitli Başarımlar (${lockedList.length})</div><div class="ach-grid">${lockedList.map(a => achCardHTML(a, categoryCounts, totalSavings, totalFocusSec)).join("")}</div>`;
+      document.getElementById("achContainer").innerHTML = achHTML || `<div class="muted" style="margin-top:12px">Bu filtreye uyan başarım yok.</div>`;
+
+      const renderQ = (period, elId, countId) => {
+        const list = state.quests.filter(q => q.period === period);
+        document.getElementById(countId).textContent = `${list.filter(q => q.done).length}/${list.length}`;
+        document.getElementById(elId).innerHTML = list.length ? list.map(q => { const prioCls = q.priority === "high" ? "prio-high" : (q.priority === "mid" ? "prio-mid" : ""); const dueText = q.due ? new Date(q.due).toLocaleString("tr-TR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : ""; return `<div class="quest-item"><div style="min-width:0;flex:1"><strong>${escapeHTML(q.title)}</strong>${q.desc ? `<div class="muted" style="font-size:12px;margin-top:2px">${escapeHTML(q.desc)}</div>` : ""}<div class="quest-meta-row"><span class="quest-chip">+${q.xp} XP</span><span class="quest-chip">${escapeHTML(q.category || "Kişisel")}</span><span class="quest-chip ${prioCls}">${PRIO_LABELS[q.priority] || "Orta"}</span>${q.repeat === "streak" ? `<span class="quest-chip">Seri</span>` : ""}${dueText ? `<span class="quest-chip">${escapeHTML(dueText)}</span>` : ""}</div></div><div style="display:flex;flex-direction:column;gap:5px"><button class="btn" data-no-click="1" ${q.done ? "disabled" : ""} onclick="completeQuest('${q.id}')">${q.done ? "Tamamlandı" : "Tamamla"}</button>${period === "daily" && !q.done ? `<button class="btn" style="padding:4px 8px;font-size:11px" onclick="postponeQuestToTomorrow('${q.id}')">Yarın Taşı</button>` : ""}<button class="btn danger" style="padding:4px 8px;font-size:11px" onclick="deleteQuest('${q.id}')">Sil</button></div></div>`; }).join("") : `<div class="muted">Bu kategoride hedef yok.</div>`;
+      };
+      renderQ("daily", "qDaily", "qDailyCount"); renderQ("weekly", "qWeekly", "qWeeklyCount"); renderQ("monthly", "qMonthly", "qMonthlyCount");
+
+      const jd = document.getElementById("journalDate"); if (!jd.value) jd.value = todayStr();
+      const curE = getJournalEntry(jd.value); document.getElementById("journalTitle").value = curE.title; document.getElementById("journalText").value = curE.text; document.getElementById("journalMoodSelect").value = curE.mood; document.getElementById("journalPinned").checked = curE.pinned; updateJournalStats();
+      const allEntries = Object.keys(state.journal).sort((a, b) => b.localeCompare(a)).map(d => ({ date: d, ...getJournalEntry(d) }));
+      const monthPrefix = todayStr().slice(0, 7), monthEntries = allEntries.filter(e => e.date.startsWith(monthPrefix));
+      const moodCounts = {}; monthEntries.forEach(e => { moodCounts[e.mood] = (moodCounts[e.mood] || 0) + 1; });
+      const topMood = Object.entries(moodCounts).sort((a, b) => b[1] - a[1])[0];
+      document.getElementById("moodMonthSummary").innerHTML = topMood ? `<strong>Bu Ayın Modu:</strong> ${escapeHTML(topMood[0])} (${topMood[1]} gün)` : `<span class="muted">Bu ay henüz mod kaydı yok.</span>`;
+      document.getElementById("moodHistory").innerHTML = allEntries.length ? allEntries.map(e => `<div class="mood-history-item" onclick="openJournalReader('${e.date}')"><div class="mood-history-date">${e.date}</div><div class="mood-history-val">${escapeHTML(e.mood)}</div></div>`).join("") : `<div class="muted">Henüz mod kaydı yok.</div>`;
+      document.getElementById("journalTagFilter").innerHTML = `<div class="wishos-tag-row">${JOURNAL_MOODS.map(m => `<button type="button" class="wishos-tag-btn ${m === activeJournalMood ? "is-active" : ""}" onclick="setJournalMoodFilter('${m}')">${m}</button>`).join("")}</div>`;
+      const jSearch = (document.getElementById("journalSearch").value || "").toLowerCase();
+      const filteredEntries = allEntries.filter(e => activeJournalMood === "Tümü" || e.mood === activeJournalMood).filter(e => !jSearch || e.date.includes(jSearch) || e.title.toLowerCase().includes(jSearch) || e.text.toLowerCase().includes(jSearch)).sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.date.localeCompare(a.date));
+      document.getElementById("journalHistory").innerHTML = filteredEntries.length ? filteredEntries.map(e => `<div class="journal-card ${e.pinned ? "pinned" : ""}" onclick="openJournalReader('${e.date}')"><div class="journal-card-head"><span class="journal-card-date">${e.date}</span><span>${e.pinned ? "📌" : ""}</span></div><span class="journal-tag-pill">${escapeHTML(e.mood)}</span>${e.title ? `<div class="journal-card-title">${escapeHTML(e.title)}</div>` : ""}<div class="journal-card-body">${escapeHTML(e.text || "(Boş not)")}</div><div class="journal-card-foot"><span>${(e.text || "").trim() ? (e.text || "").trim().split(/\s+/).length : 0} kelime</span><span>Aç →</span></div></div>`).join("") : `<div class="muted" style="grid-column:1/-1;margin-top:6px">Bu filtrede günlük kaydı yok.</div>`;
+      updateCreatorPreview(); renderManageDeleteList();
+    }
+
+    function setJournalMoodFilter(mood) { activeJournalMood = mood; render(); }
+
+    document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { activeTab = b.dataset.tab; render(); });
+    document.querySelectorAll("#statusButtons .pill-btn").forEach(b => { b.onclick = () => { filterStatus = b.dataset.status; render(); }; });
+    document.querySelectorAll("#newAchRarityGroup .pill-btn").forEach(b => { b.onclick = () => { newAchRarity = b.dataset.rarity; updateCreatorPreview(); }; });
+    document.querySelectorAll("#newAchTypeGroup .pill-btn").forEach(b => { b.onclick = () => { newAchType = b.dataset.type; updateCreatorPreview(); }; });
+    ["newAchTitle", "newAchIcon", "newAchTarget", "newAchTitleReward"].forEach(id => document.getElementById(id).addEventListener("input", updateCreatorPreview));
+    ["newAchCategory", "newAchHidden", "newAchGrantsTitle"].forEach(id => document.getElementById(id).addEventListener("change", updateCreatorPreview));
+    document.getElementById("btnClearAchImage").onclick = () => { draftAchImage = ""; document.getElementById("newAchImage").value = ""; document.getElementById("newAchImageLabel").textContent = "Dikey fotoğraflar vitrini tam doldurur."; updateCreatorPreview(); };
+    document.getElementById("searchAch").oninput = render; document.getElementById("filterAchCategory").onchange = render; document.getElementById("manageDeleteSearch").oninput = renderManageDeleteList;
+    document.getElementById("listSearch").oninput = renderLists; document.getElementById("listStatusFilter").onchange = renderLists; document.getElementById("listShareFilter").onchange = renderLists;
+    document.getElementById("listTitle").addEventListener("keydown", (e) => { if (e.key === "Enter") addListItem(); });
+    document.getElementById("vaultFilterType").onchange = renderVault; document.getElementById("vaultAmount").addEventListener("keydown", (e) => { if (e.key === "Enter") addVaultTx(); });
+    ["limYurt", "limNet", "limUlasim", "limOyun"].forEach(id => document.getElementById(id).onchange = saveBudgetLimits);
+    document.getElementById("debtAmount").addEventListener("keydown", (e) => { if (e.key === "Enter") addDebtItem(); });
+    document.getElementById("rateGoldGram").onchange = updateGoldRates; document.getElementById("rateGoldQuarter").onchange = updateGoldRates;
+    document.getElementById("savAmount").addEventListener("keydown", (e) => { if (e.key === "Enter") addSavingsTx(); });
+    document.getElementById("filterLogType").onchange = renderLogs; document.getElementById("journalDate").onchange = render; document.getElementById("journalSearch").oninput = render; document.getElementById("journalText").addEventListener("input", updateJournalStats); document.getElementById("btnReset").onclick = resetAllProgress;
+
+    document.getElementById("newAchImage").onchange = (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { draftAchImage = r.result; document.getElementById("newAchImageLabel").textContent = f.name; updateCreatorPreview(); }; r.readAsDataURL(f); };
+    document.getElementById("cImage").onchange = (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { draftCounterImage = r.result; document.getElementById("cImageLabel").textContent = f.name; updateCounterLogoPreview(); }; r.readAsDataURL(f); };
+    document.getElementById("mAvatarFile").onchange = (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { draftAvatar = r.result; document.getElementById("mAvatarText").value = "[Özel Resim]"; document.querySelectorAll("#avatarPresets button").forEach(b => b.classList.remove("active")); renderModalFramesGrid(levelData(state.profile.xp).level); }; r.readAsDataURL(f); };
+    document.getElementById("btnExport").onclick = () => { const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob); Object.assign(document.createElement("a"), { href: url, download: "state.json" }).click(); URL.revokeObjectURL(url); };
+    document.getElementById("fileImport").onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { localStorage.setItem(BACKUP_KEY, JSON.stringify({ savedAt: new Date().toISOString(), state })); state = normalizeState(JSON.parse(await f.text())); checkMilestoneAchievements(); await storage.save(state); render(); } catch { alert("Geçersiz JSON dosyası."); } };
+
+    const collectorTooltip = document.getElementById("collectorTooltip");
+    document.addEventListener("mouseover", (e) => { const tile = e.target.closest(".collector-tile, .showcase-tile"); if (!tile || !tile.dataset.tipTitle) return; const rect = tile.getBoundingClientRect(); collectorTooltip.innerHTML = `<strong>${tile.dataset.tipTitle}</strong><small>${tile.dataset.tipSub || ""}</small>`; collectorTooltip.style.left = `${rect.left + rect.width / 2}px`; collectorTooltip.style.top = `${rect.top}px`; collectorTooltip.classList.add("show"); });
+    document.addEventListener("mouseout", (e) => { if (e.target.closest(".collector-tile, .showcase-tile")) collectorTooltip.classList.remove("show"); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { closeClockMode(); closeJournalModal(); closeProfileModal(); closeCounterModal(); closeQuestModal(); closeShowcasePicker(); closeLogModal(); return; }
+      const tag = document.activeElement?.tagName;
+      if (e.altKey && !e.ctrlKey && !e.metaKey) {
+        const tabMap = { "1": "profile", "2": "achievements", "3": "quests", "4": "lists", "5": "vault", "6": "journal", "7": "manage" };
+        if (tabMap[e.key]) { e.preventDefault(); activeTab = tabMap[e.key]; render(); return; }
+        if (e.key.toLowerCase() === "f") { e.preventDefault(); openClockMode(); return; }
+      }
+      if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA") {
+        e.preventDefault();
+        if (activeTab === "achievements") document.getElementById("searchAch")?.focus();
+        else if (activeTab === "lists") document.getElementById("listSearch")?.focus();
+        else if (activeTab === "journal") document.getElementById("journalSearch")?.focus();
+      }
+    });
+    document.addEventListener("click", (e) => { const target = e.target.closest("button, .nav button, .log-item.clickable, .avatar-presets button, .journal-card"); if (!target || target.disabled || target.dataset.noClick === "1") return; playUiClickSound(); }, true);
+
+    setInterval(tickCountersOnly, 1000);
+    (async () => {
+      applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+      applyMute(localStorage.getItem(MUTE_KEY) === "1");
+      state = await storage.load();
+      if (checkMilestoneAchievements()) await storage.save(state);
+      updateClockOverlay(); render();
+      setTimeout(() => document.getElementById("splashScreen")?.classList.add("hide"), 750);
+    })();
+  </script>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
