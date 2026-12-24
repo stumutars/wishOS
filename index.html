@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="tr" data-theme="dark">
 <head>
-<meta name="theme-color" content="#0c1118">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="WishOS">
-<link rel="manifest" href="./manifest.json">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c1118" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="WishOS" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
   <title>WishOS v3.5 — Kişisel Başarım & Profil</title>
   <style>
     :root, [data-theme="dark"] {
@@ -26,9 +26,9 @@
       --topbar-bg: rgba(255, 255, 255, 0.92);
       --body-grad: radial-gradient(circle at top, #dbeafe 0%, var(--bg) 60%);
     }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--body-grad); color: var(--text); min-height: 100vh; transition: background .2s ease, color .2s ease; }
-    .topbar { position: sticky; top: 0; z-index: 20; background: var(--topbar-bg); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .topbar { position: sticky; top: 0; z-index: 20; background: var(--topbar-bg); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: calc(10px + env(safe-area-inset-top)) 16px 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
     .brand span { color: var(--rare); }
     .nav { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
@@ -77,7 +77,7 @@
     .pill-btn[data-rarity="legendary"].active { background: rgba(245,158,11,.2); border-color: var(--legendary); }
     .pill-btn[data-rarity="mythic"].active { background: rgba(236,72,153,.22); border-color: var(--mythic); }
 
-    .container { max-width: 1320px; margin: 22px auto; padding: 0 16px 96px; }
+    .container { max-width: 1320px; margin: 22px auto; padding: 0 16px calc(48px + env(safe-area-inset-bottom)); }
     .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
     .muted { color: var(--muted); font-size: 13px; }
 
@@ -147,7 +147,7 @@
     .wishos-badge.mythic { background: rgba(236,72,153,.25); color: #f9a8d4; }
     .wishos-badge.level { background: rgba(59,130,246,.25); color: #93c5fd; }
     .wishos-badge.io { background: rgba(34,197,94,.22); color: #86efac; }
-    .wishos-undo-toast { position: fixed; left: 20px; bottom: 72px; z-index: 260; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border); color: var(--text); box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+    .wishos-undo-toast { position: fixed; left: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 260; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border); color: var(--text); box-shadow: 0 12px 30px rgba(0,0,0,.35); }
 
     .creator-layout { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 22px; align-items: start; }
     .creator-head { margin-bottom: 18px; }
@@ -314,7 +314,7 @@
     .log-item.clickable { cursor: pointer; border-left-color: var(--ok); }
     .log-item.reward { border-left-color: var(--legendary); }
 
-    .modal-backdrop { position: fixed; inset: 0; z-index: 120; background: rgba(6,10,15,.72); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 120; background: rgba(6,10,15,.72); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom)); }
     .modal-backdrop.open { display: flex; }
     .modal { width: 100%; max-width: 640px; max-height: 88vh; overflow-y: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
@@ -325,6 +325,12 @@
     .modal-field input, .modal-field select, .modal-field textarea { width: 100%; }
     .modal-field textarea { min-height: 82px; }
     .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+    .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .settings-action-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--border); color: var(--text); text-align: left; cursor: pointer; font-weight: 700; }
+    .settings-action-btn:hover { border-color: var(--rare); }
+    .settings-action-btn small { font-size: 11px; font-weight: 500; color: var(--muted); }
+    .settings-action-btn.danger { grid-column: 1 / -1; border-color: var(--danger); color: #fca5a5; background: rgba(239,68,68,.12); }
 
     .picker-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--border); margin-bottom: 8px; }
     .picker-row.disabled { opacity: .5; }
@@ -339,7 +345,7 @@
     .frame-tag { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
     .frame-tag.unlocked { border-color: rgba(34,197,94,.5); color: var(--ok); }
 
-    .toast { position: fixed; right: 20px; bottom: 72px; width: 350px; z-index: 99; display: flex; gap: 12px; align-items: center; background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--legendary); border-radius: 12px; padding: 12px; transform: translateX(135%); transition: transform .3s ease; }
+    .toast { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); width: 350px; max-width: calc(100vw - 32px); z-index: 99; display: flex; gap: 12px; align-items: center; background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--legendary); border-radius: 12px; padding: 12px; transform: translateX(135%); transition: transform .3s ease; }
     .toast.show { transform: translateX(0); }
     .toast-icon { width: 52px; height: 52px; flex: 0 0 52px; border-radius: 8px; background: var(--bg-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 28px; overflow: hidden; }
     .toast-icon img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
@@ -353,13 +359,6 @@
     .mythic-center-icon img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
     @keyframes mythicPop { 0% { opacity: 0; transform: scale(.65) translateY(18px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
 
-    .bottom-dock-left { position: fixed; left: 16px; bottom: 16px; z-index: 95; display: flex; gap: 8px; align-items: center; }
-    .bottom-dock-right { position: fixed; right: 16px; bottom: 16px; z-index: 95; display: flex; gap: 8px; align-items: center; }
-    .dock-btn { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 9px 14px; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.28); }
-    .dock-btn:hover { border-color: var(--rare); }
-    .dock-btn.danger { border-color: var(--danger); color: #dc2626; }
-    [data-theme="dark"] .dock-btn.danger { color: #fca5a5; }
-
     .clock-overlay { position: fixed; inset: 0; z-index: 500; background: #000000; color: #ffffff; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; cursor: pointer; user-select: none; }
     .clock-overlay.open { display: flex; }
     .clock-time { font-size: clamp(54px, 14vw, 148px); font-weight: 800; letter-spacing: 6px; font-variant-numeric: tabular-nums; }
@@ -369,7 +368,23 @@
     .hidden-tab { display: none; }
     @media (max-width: 1020px) { .wishos-showcase-16 { grid-template-columns: repeat(8, minmax(0, 1fr)); } .lists-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 960px) { .profile-shell, .vault-layout { grid-template-columns: 1fr; } .profile-sidebar, .vault-side { position: static; } }
-    @media (max-width: 860px) { .profile-top-grid, .grid-2, .grid-3, .lists-grid, .lists-form-grid, .vault-kpis, .vault-form-grid, .savings-assets-grid, .savings-form-grid, .creator-layout, .wishos-stats-strip, .journal-layout { grid-template-columns: 1fr; } .mood-sidebar { position: static; } .stats-strip { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 860px) {
+      .profile-top-grid, .grid-2, .grid-3, .lists-grid, .lists-form-grid, .vault-kpis, .vault-form-grid, .savings-assets-grid, .savings-form-grid, .creator-layout, .wishos-stats-strip, .journal-layout { grid-template-columns: 1fr; }
+      .mood-sidebar { position: static; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .topbar { padding: calc(8px + env(safe-area-inset-top)) 10px 8px; gap: 8px; }
+      .nav { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; scrollbar-width: none; }
+      .nav::-webkit-scrollbar { display: none; }
+      .nav button { flex: 0 0 auto; white-space: nowrap; }
+      .topbar-datetime { min-width: auto; padding: 5px 9px; gap: 6px; }
+      .topbar-clock-logo { display: none; }
+      .topbar-time { font-size: 13px; }
+      .topbar-date { display: none; }
+      .container { padding: 0 12px calc(32px + env(safe-area-inset-bottom)); margin-top: 14px; }
+      .settings-grid { grid-template-columns: 1fr; }
+      .settings-action-btn.danger { grid-column: auto; }
+      .toast, .wishos-undo-toast { left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); width: auto; max-width: none; }
+    }
   </style>
 </head>
 <body>
@@ -388,6 +403,7 @@
       <button data-tab="vault">Kasa</button>
       <button data-tab="journal">Günlüğüm</button>
       <button data-tab="manage">Yönetici</button>
+      <button type="button" data-open-settings="1">Ayarlar</button>
     </nav>
     <div class="nav">
       <div id="topbarDateTime" class="topbar-datetime" title="Odak moduna geçmek için tıkla (Alt+F)" onclick="openClockMode()">
@@ -429,7 +445,7 @@
                 <div class="profile-header-row">
                   <div id="avatarFrame" class="avatar-wrap frame-lvl-1"><span id="pAvatar">👤</span></div>
                   <div style="min-width:0">
-                    <div style="font-size:26px;font-weight:800" id="pName">Umut</div>
+                    <div style="font-size:26px;font-weight:800" id="pName">İsimsiz</div>
                     <div id="pTitle" style="color:var(--legendary);font-weight:700;font-size:14px;margin-top:2px">Çaylak</div>
                   </div>
                   <div id="steamLevelRing" class="steam-level-ring" title=""><strong>1</strong><span>LVL</span></div>
@@ -619,22 +635,26 @@
               </select>
               <input id="vaultAmount" type="number" step="0.01" min="0" placeholder="Tutar (₺)" />
               <select id="vaultCategory">
-                <option value="Yurt & Yemek">Yurt & Yemek</option>
-                <option value="İnternet / Fatura">İnternet / Fatura</option>
+                <option value="Yemek">Yemek</option>
+                <option value="Oyun">Oyun</option>
+                <option value="Alışveriş">Alışveriş</option>
+                <option value="Abonelik">Abonelik</option>
                 <option value="Ulaşım">Ulaşım</option>
-                <option value="Oyun / Abonelik">Oyun / Abonelik</option>
-                <option value="Burs / Harçlık">Burs / Harçlık</option>
+                <option value="Harçlık">Harçlık</option>
                 <option value="Diğer">Diğer</option>
+                <option value="Fatura">Fatura</option>
               </select>
               <input id="vaultNote" placeholder="Açıklama (opsiyonel)..." maxlength="120" />
               <button type="button" class="btn primary" onclick="addVaultTx()">+ Kaydet</button>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center">
               <span class="muted" style="font-size:11px;font-weight:700">Aylık Limitler (₺):</span>
-              <label class="muted" style="font-size:11px">Yurt/Yemek <input id="limYurt" type="number" style="width:82px" /></label>
-              <label class="muted" style="font-size:11px">İnternet <input id="limNet" type="number" style="width:82px" /></label>
-              <label class="muted" style="font-size:11px">Ulaşım <input id="limUlasim" type="number" style="width:82px" /></label>
+              <label class="muted" style="font-size:11px">Yemek <input id="limYemek" type="number" style="width:82px" /></label>
               <label class="muted" style="font-size:11px">Oyun <input id="limOyun" type="number" style="width:82px" /></label>
+              <label class="muted" style="font-size:11px">Alışveriş <input id="limAlisveris" type="number" style="width:82px" /></label>
+              <label class="muted" style="font-size:11px">Abonelik <input id="limAbonelik" type="number" style="width:82px" /></label>
+              <label class="muted" style="font-size:11px">Ulaşım <input id="limUlasim" type="number" style="width:82px" /></label>
+              <label class="muted" style="font-size:11px">Fatura <input id="limFatura" type="number" style="width:82px" /></label>
             </div>
             <div id="vaultList" style="margin-top:14px"></div>
           </div>
@@ -753,16 +773,22 @@
     </section>
   </main>
 
-  <div class="bottom-dock-left">
-    <button type="button" class="dock-btn" onclick="openClockMode()">🕰️ Mod Değişimi</button>
-    <button type="button" class="dock-btn" id="btnMuteToggle" onclick="toggleMute()">🔊 Ses Açık</button>
-    <button type="button" class="dock-btn" id="btnThemeToggle" onclick="toggleTheme()">☀️ Açık Tema</button>
-  </div>
-  <div class="bottom-dock-right">
-    <button type="button" class="dock-btn" id="btnExport">İndir</button>
-    <button type="button" class="dock-btn" onclick="openLogModal()">LOG</button>
-    <button type="button" class="dock-btn" onclick="document.getElementById('fileImport').click()">Yükle</button>
-    <button type="button" class="dock-btn danger" id="btnReset">Sıfırla</button>
+  <div id="settingsModal" class="modal-backdrop" onclick="if(event.target===this)closeSettingsModal()">
+    <div class="modal" style="max-width:480px">
+      <div class="modal-head">
+        <div><strong style="font-size:18px">⚙️ Ayarlar</strong><div class="muted">Mod, ses, tema, LOG ve yedek işlemleri.</div></div>
+        <button type="button" class="btn" onclick="closeSettingsModal()">✕</button>
+      </div>
+      <div class="settings-grid">
+        <button type="button" class="settings-action-btn" onclick="closeSettingsModal();openClockMode()">🕰️ Mod Değişimi<small>Tam ekran odak saatini aç</small></button>
+        <button type="button" class="settings-action-btn" id="settingsMuteBtn" onclick="toggleMute()">🔊 Ses Açık<small>Bildirim ve tıklama sesleri</small></button>
+        <button type="button" class="settings-action-btn" id="settingsThemeBtn" onclick="toggleTheme()">☀️ Açık Tema<small>Koyu / açık görünüm</small></button>
+        <button type="button" class="settings-action-btn" onclick="closeSettingsModal();openLogModal()">📜 LOG<small>Hareketlerim ve sistem kayıtları</small></button>
+        <button type="button" class="settings-action-btn" onclick="closeSettingsModal();document.getElementById('btnExport').click()">⬇️ İndir<small>state.json yedeğini indir</small></button>
+        <button type="button" class="settings-action-btn" onclick="closeSettingsModal();document.getElementById('fileImport').click()">⬆️ Yükle<small>JSON yedeğini geri yükle</small></button>
+        <button type="button" class="settings-action-btn danger" onclick="closeSettingsModal();resetAllProgress()">🗑️ Sıfırla<small>Önce otomatik anlık yedek alınır</small></button>
+      </div>
+    </div>
   </div>
 
   <div id="logModal" class="modal-backdrop" onclick="if(event.target===this)closeLogModal()">
@@ -813,6 +839,7 @@
     const RARITY_RANK = { mythic: 5, legendary: 4, epic: 3, rare: 2, common: 1 };
     const PRIO_LABELS = { low: "Düşük", mid: "Orta", high: "Yüksek" };
     const ACH_CATEGORIES = ["Genel", "Oyun", "Kişisel", "Sağlık", "Sorumluluk", "Hayat", "Ders", "Kültür", "Birikim"];
+    const VAULT_CATEGORIES = ["Yemek", "Oyun", "Alışveriş", "Abonelik", "Ulaşım", "Harçlık", "Diğer", "Fatura"];
     const CATEGORY_MILESTONES = [10, 25, 50, 75, 100, 150, 200];
     const TOTAL_ACH_MILESTONES = [10, 25, 50, 75, 100, 200, 300, 500, 750, 1000, 1500, 1800, 2000, 2500, 3000, 5000];
     const LEVEL_MILESTONES = [5, 10, 25, 30, 50, 60, 70, 90, 100, 150, 250, 500, 750, 1000, 1250, 1500, 1750, 2000];
@@ -872,27 +899,13 @@
     }
 
     const DEFAULT_STATE = {
-      profile: { username: "Umut", bio: "Kişisel başarım, günlük ve hedef sistemim.", avatar: DEFAULT_AVATAR, xp: 0, frame: "frame-lvl-1", title: "Çaylak", unlockedTitles: ["Çaylak"], showcase: Array(SHOWCASE_SLOTS).fill("") },
+      profile: { username: "İsimsiz", bio: "Kişisel başarım, günlük ve hedef sistemim.", avatar: DEFAULT_AVATAR, xp: 0, frame: "frame-lvl-1", title: "Çaylak", unlockedTitles: ["Çaylak"], showcase: Array(SHOWCASE_SLOTS).fill("") },
       streak: { count: 0, freeze: 1, lastDate: "" }, xpHistory: [], focusSecondsByDate: {}, counters: [],
       lists: { movies: [], books: [], videos: [], games100: [] }, vault: [], debts: [],
-      budgetLimits: { "Yurt & Yemek": 0, "İnternet / Fatura": 0, "Ulaşım": 0, "Oyun / Abonelik": 0 },
+      budgetLimits: Object.fromEntries(VAULT_CATEGORIES.map(c => [c, 0])),
       savings: { cash: 0, gram: 0, quarter: 0, rateGram: 3200, rateQuarter: 5250, history: [] },
-      achievements: [
-        { id: "a_shorts", icon: "🎬", image: "", title: "İlk Shorts videosunu yükle", category: "Kültür", rarity: "common", type: "toggle", unlocked: false, unlockedDate: "", hidden: false, grantsTitle: false, rewardTitle: "" },
-        { id: "a_nophone", icon: "📵", image: "", title: "Bir günü telefonsuz geçir", category: "Sağlık", rarity: "rare", type: "toggle", unlocked: false, unlockedDate: "", hidden: false, grantsTitle: false, rewardTitle: "" },
-        { id: "a_study", icon: "📚", image: "", title: "10 saat ders çalış", category: "Ders", rarity: "rare", type: "counter", current: 0, target: 10, unlockedDate: "", hidden: false, grantsTitle: false, rewardTitle: "" },
-        { id: "a_100", icon: "🎮", image: "", title: "5 oyun %100'le", category: "Oyun", rarity: "epic", type: "counter", current: 0, target: 5, unlockedDate: "", hidden: false, grantsTitle: false, rewardTitle: "" },
-        { id: "a_book_3d", icon: "📖", image: "", title: "Üst üste 3 gün kitap oku", category: "Kültür", rarity: "rare", type: "streak", current: 0, target: 3, lastDate: "", unlockedDate: "", hidden: false, grantsTitle: false, rewardTitle: "" },
-        { id: "a_legend", icon: "👑", image: "", title: "Efsanevi Seri", category: "Hayat", rarity: "legendary", type: "toggle", unlocked: false, unlockedDate: "", hidden: false, grantsTitle: false, rewardTitle: "" },
-        { id: "a_secret", icon: "🕵️", image: "", title: "Gece Kuşu", category: "Kişisel", rarity: "mythic", type: "toggle", unlocked: false, unlockedDate: "", hidden: true, grantsTitle: false, rewardTitle: "" },
-        ...buildMilestoneAchievements()
-      ],
-      quests: [
-        { id: "q1", period: "daily", title: "45 dk odaklanma", desc: "Bildirimleri kapatıp kesintisiz çalış.", category: "Ders", priority: "mid", repeat: "streak", due: "", xp: 20, done: false },
-        { id: "q2", period: "daily", title: "2L su iç", desc: "Gün içinde en az 8 bardak su.", category: "Sağlık", priority: "low", repeat: "none", due: "", xp: 20, done: false },
-        { id: "q3", period: "weekly", title: "3 içerik taslağı hazırla", desc: "Shorts veya liste videosu taslağı.", category: "Kod", priority: "mid", repeat: "none", due: "", xp: 50, done: false },
-        { id: "q4", period: "monthly", title: "1 oyunu %100 bitir", desc: "Kütüphanedeki bir oyunda tüm başarımları topla.", category: "Oyun", priority: "high", repeat: "none", due: "", xp: 100, done: false }
-      ],
+      achievements: [...buildMilestoneAchievements()],
+      quests: [],
       journal: {}, activity: []
     };
 
@@ -930,7 +943,7 @@
       merged.xpHistory = Array.isArray(merged.xpHistory) ? merged.xpHistory.slice(-7) : [];
       merged.focusSecondsByDate = (s?.focusSecondsByDate && typeof s.focusSecondsByDate === "object") ? s.focusSecondsByDate : {};
       merged.budgetLimits = { ...base.budgetLimits, ...(s?.budgetLimits || {}) };
-      merged.counters = Array.isArray(merged.counters) ? merged.counters.filter(c => c.id !== "c_irem_bday").map(c => ({ icon: "⏳", image: "", color: "#38bdf8", ...c })) : [];
+      merged.counters = Array.isArray(merged.counters) ? merged.counters.map(c => ({ icon: "⏳", image: "", color: "#38bdf8", ...c })) : [];
       merged.lists = {
         movies: Array.isArray(s?.lists?.movies) ? s.lists.movies : [],
         books: Array.isArray(s?.lists?.books) ? s.lists.books : [],
@@ -940,9 +953,9 @@
       merged.vault = Array.isArray(s?.vault) ? s.vault : [];
       merged.debts = Array.isArray(s?.debts) ? s.debts : [];
       merged.savings = { cash: Number(s?.savings?.cash) || 0, gram: Number(s?.savings?.gram) || 0, quarter: Number(s?.savings?.quarter) || 0, rateGram: Number(s?.savings?.rateGram) || 3200, rateQuarter: Number(s?.savings?.rateQuarter) || 5250, history: Array.isArray(s?.savings?.history) ? s.savings.history : [] };
-      merged.achievements = Array.isArray(merged.achievements) ? merged.achievements.map(a => ({ category: ACH_CATEGORIES.includes(a.category) ? a.category : "Genel", unlockedDate: a.unlockedDate || "", ...a })) : structuredClone(base.achievements);
+      merged.achievements = Array.isArray(merged.achievements) ? merged.achievements.map(a => ({ category: ACH_CATEGORIES.includes(a.category) ? a.category : "Genel", unlockedDate: a.unlockedDate || "", ...a })) : [];
       ensureMilestonesInState(merged);
-      merged.quests = Array.isArray(merged.quests) ? merged.quests.map(q => ({ desc: "", category: "Kişisel", priority: "mid", repeat: "none", due: "", ...q })) : structuredClone(base.quests);
+      merged.quests = Array.isArray(merged.quests) ? merged.quests.map(q => ({ desc: "", category: "Kişisel", priority: "mid", repeat: "none", due: "", ...q })) : [];
       merged.journal = merged.journal && typeof merged.journal === "object" ? merged.journal : {};
       merged.activity = Array.isArray(merged.activity) ? merged.activity : [];
       return merged;
@@ -988,11 +1001,18 @@
       elSub.textContent = totalSec > 0 ? `Bugün toplam ${Math.floor(totalSec / 60)} dakika ${totalSec % 60} saniye.` : "Tam ekran saat modunda geçirdiğin süre otomatik sayılır.";
     }
 
+    function syncSettingsLabels() {
+      const t = document.documentElement.getAttribute("data-theme") || "dark";
+      const smBtn = document.getElementById("settingsMuteBtn");
+      const stBtn = document.getElementById("settingsThemeBtn");
+      if (smBtn) smBtn.firstChild.textContent = isMuted ? "🔇 Sessiz" : "🔊 Ses Açık";
+      if (stBtn) stBtn.firstChild.textContent = t === "dark" ? "☀️ Açık Tema" : "🌙 Koyu Tema";
+    }
+
     function applyMute(m) {
       isMuted = !!m;
       localStorage.setItem(MUTE_KEY, isMuted ? "1" : "0");
-      const btn = document.getElementById("btnMuteToggle");
-      if (btn) btn.textContent = isMuted ? "🔇 Sessiz" : "🔊 Ses Açık";
+      syncSettingsLabels();
     }
     function toggleMute() { applyMute(!isMuted); }
 
@@ -1005,8 +1025,15 @@
     function playProgressSound() { playAudioWithFallback(SOUND_MAP.progress, 420, 0.55); }
     function playUiClickSound() { playAudioWithFallback(SOUND_MAP.click, 380, 0.22); }
 
-    function applyTheme(t) { document.documentElement.setAttribute("data-theme", t); localStorage.setItem(THEME_KEY, t); const b = document.getElementById("btnThemeToggle"); if (b) b.textContent = t === "dark" ? "☀️ Açık Tema" : "🌙 Koyu Tema"; }
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+      syncSettingsLabels();
+    }
     function toggleTheme() { applyTheme((document.documentElement.getAttribute("data-theme") || "dark") === "dark" ? "light" : "dark"); }
+
+    function openSettingsModal() { syncSettingsLabels(); document.getElementById("settingsModal").classList.add("open"); }
+    function closeSettingsModal() { document.getElementById("settingsModal").classList.remove("open"); }
 
     function updateClockOverlay() {
       const now = new Date(), p = n => String(n).padStart(2, "0");
@@ -1172,11 +1199,11 @@
     }
     async function deleteVaultTx(id) { const snapshot = structuredClone(state), item = state.vault.find(x => x.id === id); if (!item) return; state.vault = state.vault.filter(x => x.id !== id); await storage.save(state); showUndoToast(`Kasa kaydı silindi (${fmtTry(item.amount)})`, snapshot); renderVault(); }
 
+    const LIMIT_INPUT_MAP = { "Yemek": "limYemek", "Oyun": "limOyun", "Alışveriş": "limAlisveris", "Abonelik": "limAbonelik", "Ulaşım": "limUlasim", "Fatura": "limFatura" };
     async function saveBudgetLimits() {
-      state.budgetLimits["Yurt & Yemek"] = Math.max(0, Number(document.getElementById("limYurt").value) || 0);
-      state.budgetLimits["İnternet / Fatura"] = Math.max(0, Number(document.getElementById("limNet").value) || 0);
-      state.budgetLimits["Ulaşım"] = Math.max(0, Number(document.getElementById("limUlasim").value) || 0);
-      state.budgetLimits["Oyun / Abonelik"] = Math.max(0, Number(document.getElementById("limOyun").value) || 0);
+      for (const [cat, inputId] of Object.entries(LIMIT_INPUT_MAP)) {
+        state.budgetLimits[cat] = Math.max(0, Number(document.getElementById(inputId)?.value) || 0);
+      }
       await storage.save(state); renderVault();
     }
 
@@ -1233,7 +1260,7 @@
         <div class="vault-kpi"><span class="muted">Bu Ay Gider</span><strong style="color:var(--danger)">-${fmtTry(monthExp)}</strong></div>
         <div class="vault-kpi"><span class="muted">Bu Ay Net</span><strong style="color:${monthNet >= 0 ? "var(--rare)" : "var(--danger)"}">${monthNet >= 0 ? "+" : ""}${fmtTry(monthNet)}</strong></div>`;
 
-      const catColors = { "Yurt & Yemek": "#f59e0b", "İnternet / Fatura": "#38bdf8", "Ulaşım": "#22c55e", "Oyun / Abonelik": "#a855f7", "Burs / Harçlık": "#14b8a6", "Diğer": "#94a3b8" };
+      const catColors = { "Yemek": "#f59e0b", "Oyun": "#a855f7", "Alışveriş": "#ec4899", "Abonelik": "#6366f1", "Ulaşım": "#22c55e", "Harçlık": "#14b8a6", "Diğer": "#94a3b8", "Fatura": "#38bdf8" };
       const entries = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
       const barBox = document.getElementById("vaultCategoryBarBox");
       if (entries.length && monthExp > 0) {
@@ -1243,14 +1270,14 @@
       }
 
       const lim = state.budgetLimits || {};
-      document.getElementById("limYurt").value = lim["Yurt & Yemek"] || 0;
-      document.getElementById("limNet").value = lim["İnternet / Fatura"] || 0;
-      document.getElementById("limUlasim").value = lim["Ulaşım"] || 0;
-      document.getElementById("limOyun").value = lim["Oyun / Abonelik"] || 0;
+      for (const [cat, inputId] of Object.entries(LIMIT_INPUT_MAP)) {
+        const el = document.getElementById(inputId);
+        if (el) el.value = lim[cat] || 0;
+      }
 
       const filter = document.getElementById("vaultFilterType")?.value || "all", rows = state.vault.filter(tx => filter === "all" || tx.type === filter);
       document.getElementById("vaultList").innerHTML = rows.length ? rows.map(tx => {
-        const cat = tx.category || "Genel";
+        const cat = tx.category || "Diğer";
         const isOver = tx.type === "expense" && (tx.date || "").startsWith(monthPrefix) && Number(lim[cat]) > 0 && (catTotals[cat] || 0) > Number(lim[cat]);
         return `<div class="tx-row ${tx.type} ${isOver ? "over-budget" : ""}"><div style="min-width:0;flex:1"><strong>${escapeHTML(cat)}</strong>${isOver ? ` <span class="budget-over-pill">Limit Aşıldı</span>` : ""}<span class="muted" style="margin-left:8px">${escapeHTML(tx.date || "")}</span>${tx.note ? `<div class="muted" style="margin-top:2px">${escapeHTML(tx.note)}</div>` : ""}</div><div style="display:flex;align-items:center;gap:10px"><span class="tx-amt ${tx.type}">${tx.type === "income" ? "+" : "-"}${fmtTry(tx.amount)}</span><button type="button" class="btn danger" style="padding:3px 8px;font-size:11px" onclick="deleteVaultTx('${tx.id}')">✕</button></div></div>`;
       }).join("") : `<div class="muted">Henüz kasa işlemi yok.</div>`;
@@ -1482,10 +1509,11 @@
     function renderActivityBadge(item) { const kind = item.badgeKind || (item.type === "reward" ? "level" : (item.type === "system" ? "io" : "")); if (!kind) return escapeHTML(item.text); const label = kind === "mythic" ? "MİTİK" : kind === "level" ? "SEVİYE" : "LOG"; return `<span class="wishos-badge ${kind}">${label}</span><span>${escapeHTML(item.text)}</span>`; }
 
     function render() {
-      document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === activeTab));
+      document.querySelectorAll("#tabs button[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === activeTab));
       ["profile","achievements","quests","lists","vault","journal","manage"].forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden-tab", t !== activeTab));
       document.querySelectorAll("#statusButtons .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.status === filterStatus));
       renderRarityFilters();
+      syncSettingsLabels();
 
       const p = state.profile, lv = levelData(p.xp), unlockedFrames = getUnlockedFrames(lv.level);
       const activeFrame = unlockedFrames.includes(p.frame) ? p.frame : (unlockedFrames[unlockedFrames.length - 1] || "default");
@@ -1551,34 +1579,38 @@
 
     function setJournalMoodFilter(mood) { activeJournalMood = mood; render(); }
 
-    document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { activeTab = b.dataset.tab; render(); });
+    const bindClick = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
+
+    document.querySelectorAll("#tabs button[data-tab]").forEach(b => b.onclick = () => { activeTab = b.dataset.tab; render(); });
+    document.querySelectorAll('#tabs button[data-open-settings="1"]').forEach(b => b.onclick = openSettingsModal);
     document.querySelectorAll("#statusButtons .pill-btn").forEach(b => { b.onclick = () => { filterStatus = b.dataset.status; render(); }; });
     document.querySelectorAll("#newAchRarityGroup .pill-btn").forEach(b => { b.onclick = () => { newAchRarity = b.dataset.rarity; updateCreatorPreview(); }; });
     document.querySelectorAll("#newAchTypeGroup .pill-btn").forEach(b => { b.onclick = () => { newAchType = b.dataset.type; updateCreatorPreview(); }; });
-    ["newAchTitle", "newAchIcon", "newAchTarget", "newAchTitleReward"].forEach(id => document.getElementById(id).addEventListener("input", updateCreatorPreview));
-    ["newAchCategory", "newAchHidden", "newAchGrantsTitle"].forEach(id => document.getElementById(id).addEventListener("change", updateCreatorPreview));
-    document.getElementById("btnClearAchImage").onclick = () => { draftAchImage = ""; document.getElementById("newAchImage").value = ""; document.getElementById("newAchImageLabel").textContent = "Dikey fotoğraflar vitrini tam doldurur."; updateCreatorPreview(); };
+    ["newAchTitle", "newAchIcon", "newAchTarget", "newAchTitleReward"].forEach(id => document.getElementById(id)?.addEventListener("input", updateCreatorPreview));
+    ["newAchCategory", "newAchHidden", "newAchGrantsTitle"].forEach(id => document.getElementById(id)?.addEventListener("change", updateCreatorPreview));
+    bindClick("btnClearAchImage", () => { draftAchImage = ""; document.getElementById("newAchImage").value = ""; document.getElementById("newAchImageLabel").textContent = "Dikey fotoğraflar vitrini tam doldurur."; updateCreatorPreview(); });
     document.getElementById("searchAch").oninput = render; document.getElementById("filterAchCategory").onchange = render; document.getElementById("manageDeleteSearch").oninput = renderManageDeleteList;
     document.getElementById("listSearch").oninput = renderLists; document.getElementById("listStatusFilter").onchange = renderLists; document.getElementById("listShareFilter").onchange = renderLists;
     document.getElementById("listTitle").addEventListener("keydown", (e) => { if (e.key === "Enter") addListItem(); });
     document.getElementById("vaultFilterType").onchange = renderVault; document.getElementById("vaultAmount").addEventListener("keydown", (e) => { if (e.key === "Enter") addVaultTx(); });
-    ["limYurt", "limNet", "limUlasim", "limOyun"].forEach(id => document.getElementById(id).onchange = saveBudgetLimits);
+    Object.values(LIMIT_INPUT_MAP).forEach(id => { const el = document.getElementById(id); if (el) el.onchange = saveBudgetLimits; });
     document.getElementById("debtAmount").addEventListener("keydown", (e) => { if (e.key === "Enter") addDebtItem(); });
     document.getElementById("rateGoldGram").onchange = updateGoldRates; document.getElementById("rateGoldQuarter").onchange = updateGoldRates;
     document.getElementById("savAmount").addEventListener("keydown", (e) => { if (e.key === "Enter") addSavingsTx(); });
-    document.getElementById("filterLogType").onchange = renderLogs; document.getElementById("journalDate").onchange = render; document.getElementById("journalSearch").oninput = render; document.getElementById("journalText").addEventListener("input", updateJournalStats); document.getElementById("btnReset").onclick = resetAllProgress;
+    document.getElementById("filterLogType").onchange = renderLogs; document.getElementById("journalDate").onchange = render; document.getElementById("journalSearch").oninput = render; document.getElementById("journalText").addEventListener("input", updateJournalStats);
+    bindClick("btnReset", resetAllProgress);
 
     document.getElementById("newAchImage").onchange = (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { draftAchImage = r.result; document.getElementById("newAchImageLabel").textContent = f.name; updateCreatorPreview(); }; r.readAsDataURL(f); };
     document.getElementById("cImage").onchange = (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { draftCounterImage = r.result; document.getElementById("cImageLabel").textContent = f.name; updateCounterLogoPreview(); }; r.readAsDataURL(f); };
     document.getElementById("mAvatarFile").onchange = (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { draftAvatar = r.result; document.getElementById("mAvatarText").value = "[Özel Resim]"; document.querySelectorAll("#avatarPresets button").forEach(b => b.classList.remove("active")); renderModalFramesGrid(levelData(state.profile.xp).level); }; r.readAsDataURL(f); };
-    document.getElementById("btnExport").onclick = () => { const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob); Object.assign(document.createElement("a"), { href: url, download: "state.json" }).click(); URL.revokeObjectURL(url); };
+    bindClick("btnExport", () => { const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob); Object.assign(document.createElement("a"), { href: url, download: "state.json" }).click(); URL.revokeObjectURL(url); });
     document.getElementById("fileImport").onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { localStorage.setItem(BACKUP_KEY, JSON.stringify({ savedAt: new Date().toISOString(), state })); state = normalizeState(JSON.parse(await f.text())); checkMilestoneAchievements(); await storage.save(state); render(); } catch { alert("Geçersiz JSON dosyası."); } };
 
     const collectorTooltip = document.getElementById("collectorTooltip");
     document.addEventListener("mouseover", (e) => { const tile = e.target.closest(".collector-tile, .showcase-tile"); if (!tile || !tile.dataset.tipTitle) return; const rect = tile.getBoundingClientRect(); collectorTooltip.innerHTML = `<strong>${tile.dataset.tipTitle}</strong><small>${tile.dataset.tipSub || ""}</small>`; collectorTooltip.style.left = `${rect.left + rect.width / 2}px`; collectorTooltip.style.top = `${rect.top}px`; collectorTooltip.classList.add("show"); });
     document.addEventListener("mouseout", (e) => { if (e.target.closest(".collector-tile, .showcase-tile")) collectorTooltip.classList.remove("show"); });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { closeClockMode(); closeJournalModal(); closeProfileModal(); closeCounterModal(); closeQuestModal(); closeShowcasePicker(); closeLogModal(); return; }
+      if (e.key === "Escape") { closeSettingsModal(); closeClockMode(); closeJournalModal(); closeProfileModal(); closeCounterModal(); closeQuestModal(); closeShowcasePicker(); closeLogModal(); return; }
       const tag = document.activeElement?.tagName;
       if (e.altKey && !e.ctrlKey && !e.metaKey) {
         const tabMap = { "1": "profile", "2": "achievements", "3": "quests", "4": "lists", "5": "vault", "6": "journal", "7": "manage" };
@@ -1596,214 +1628,23 @@
 
     setInterval(tickCountersOnly, 1000);
     (async () => {
-      applyTheme(localStorage.getItem(THEME_KEY) || "dark");
-      applyMute(localStorage.getItem(MUTE_KEY) === "1");
-      state = await storage.load();
-      if (checkMilestoneAchievements()) await storage.save(state);
-      updateClockOverlay(); render();
-      setTimeout(() => document.getElementById("splashScreen")?.classList.add("hide"), 750);
+      try {
+        applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+        applyMute(localStorage.getItem(MUTE_KEY) === "1");
+        state = await storage.load();
+        if (checkMilestoneAchievements()) await storage.save(state);
+        updateClockOverlay(); render();
+      } finally {
+        setTimeout(() => document.getElementById("splashScreen")?.classList.add("hide"), 750);
+      }
     })();
   </script>
   <script>
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./service-worker.js").catch(() => {});
-    });
-  }
-</script>
-<!-- WISHOS AYARLAR PANELI (MOBIL + MASAUSTU) -->
-<style id="wishos-settings-style">
-  .wishos-settings-btn {
-    padding: 6px 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border, #2a3b50);
-    background: var(--panel-2, #1c2838);
-    color: var(--text, #e6edf5);
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .wishos-settings-btn:hover {
-    filter: brightness(1.1);
-  }
-
-  #wishosSettingsModal {
-    position: fixed;
-    inset: 0;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
-    background: rgba(6, 10, 15, 0.72);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    z-index: 99999;
-  }
-  #wishosSettingsModal.open {
-    display: flex;
-  }
-
-  .wishos-settings-box {
-    width: min(460px, 100%);
-    max-height: 85dvh;
-    overflow-y: auto;
-    background: var(--panel, #16202d);
-    color: var(--text, #e6edf5);
-    border: 1px solid var(--border, #2a3b50);
-    border-radius: 16px;
-    padding: 18px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-  }
-  .wishos-settings-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 14px;
-  }
-  .wishos-settings-close {
-    padding: 6px 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border, #2a3b50);
-    background: transparent;
-    color: var(--text, #e6edf5);
-    cursor: pointer;
-  }
-  .wishos-settings-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .wishos-settings-item {
-    padding: 12px;
-    border-radius: 12px;
-    border: 1px solid var(--border, #2a3b50);
-    background: var(--panel-2, #1c2838);
-    color: var(--text, #e6edf5);
-    font-weight: 600;
-    cursor: pointer;
-    text-align: center;
-  }
-  .wishos-settings-item.danger {
-    grid-column: 1 / -1;
-    border-color: rgba(239, 68, 68, 0.55);
-    color: #fca5a5;
-  }
-
-  @media (max-width: 768px) {
-    .bottom-dock,
-    .dock-bar,
-    .footer-dock,
-    .footer-actions,
-    [class*="dock"] {
-      display: none !important;
-    }
-    header,
-    .top-nav,
-    .nav-tabs,
-    nav {
-      max-width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-  }
-</style>
-
-<div id="wishosSettingsModal" aria-hidden="true">
-  <div class="wishos-settings-box">
-    <div class="wishos-settings-head">
-      <strong>Ayarlar</strong>
-      <button type="button" class="wishos-settings-close" id="wishosCloseSettings">Kapat</button>
-    </div>
-    <div class="wishos-settings-grid">
-      <button type="button" class="wishos-settings-item" data-wishos-action="mode">Mod Değişimi</button>
-      <button type="button" class="wishos-settings-item" data-wishos-action="mute">Ses Aç / Kapat</button>
-      <button type="button" class="wishos-settings-item" data-wishos-action="theme">Açık / Koyu Tema</button>
-      <button type="button" class="wishos-settings-item" data-wishos-action="log">LOG</button>
-      <button type="button" class="wishos-settings-item" data-wishos-action="export">İndir</button>
-      <button type="button" class="wishos-settings-item" data-wishos-action="import">Yükle</button>
-      <button type="button" class="wishos-settings-item danger" data-wishos-action="reset">Sıfırla</button>
-    </div>
-  </div>
-</div>
-
-<script id="wishos-settings-script">
-  (function () {
-    const modal = document.getElementById("wishosSettingsModal");
-    const closeBtn = document.getElementById("wishosCloseSettings");
-
-    function openModal() {
-      modal?.classList.add("open");
-      modal?.setAttribute("aria-hidden", "false");
-    }
-    function closeModal() {
-      modal?.classList.remove("open");
-      modal?.setAttribute("aria-hidden", "true");
-    }
-
-    function ensureNavButton() {
-      if (document.getElementById("wishosOpenSettings")) return;
-      const targets = [
-        document.querySelector("header .nav"),
-        document.querySelector("header nav"),
-        document.querySelector(".nav-tabs"),
-        document.querySelector(".top-nav"),
-        document.querySelector("header")
-      ];
-      const host = targets.find(Boolean);
-      if (!host) return;
-
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.id = "wishosOpenSettings";
-      btn.className = "wishos-settings-btn";
-      btn.textContent = "Ayarlar";
-      btn.addEventListener("click", openModal);
-      host.appendChild(btn);
-    }
-
-    function findMatchingButton(keywords) {
-      const buttons = Array.from(document.querySelectorAll("button, [role='button']"));
-      return buttons.find((btn) => {
-        if (modal?.contains(btn) || btn.id === "wishosOpenSettings") return false;
-        const txt = (btn.textContent || "").trim().toLowerCase();
-        const id = (btn.id || "").toLowerCase();
-        return keywords.some((k) => txt.includes(k) || id.includes(k));
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch(() => {});
       });
     }
-
-    const actionMap = {
-      mode: ["mod değişimi", "mod", "mode"],
-      mute: ["ses açık", "ses kapalı", "ses", "mute"],
-      theme: ["açık tema", "koyu tema", "tema", "theme"],
-      log: ["log", "hareket"],
-      export: ["indir", "export", "yedek"],
-      import: ["yükle", "import"],
-      reset: ["sıfırla", "reset"]
-    };
-
-    modal?.querySelectorAll("[data-wishos-action]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const key = btn.getAttribute("data-wishos-action");
-        const target = findMatchingButton(actionMap[key] || []);
-        if (target) {
-          target.click();
-        }
-        closeModal();
-      });
-    });
-
-    closeBtn?.addEventListener("click", closeModal);
-    modal?.addEventListener("click", (e) => {
-      if (e.target === modal) closeModal();
-    });
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", ensureNavButton);
-    } else {
-      ensureNavButton();
-    }
-  })();
-</script>
+  </script>
 </body>
 </html>
