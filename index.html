@@ -158,6 +158,42 @@
     .wishos-xp-bar { flex: 1; background: linear-gradient(180deg, var(--xp-c1), var(--xp-c2)); border-radius: 5px 5px 2px 2px; min-height: 4px; }
 
     .wishos-showcase-16 { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+    .current-goal-badge-slot {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--legendary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.current-goal-badge-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.current-goal-badge-icon {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 10px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 24px;
+}
+.current-goal-badge-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
     .showcase-tile { position: relative; aspect-ratio: 1 / 1; width: 100%; border-radius: 9px; background: var(--bg-2); border: 1px dashed rgba(143,162,184,.38); display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; transition: transform .15s ease, border-color .16s ease; }
     .showcase-tile:hover { transform: translateY(-2px); border-color: var(--rare); }
     .showcase-tile.filled { border-style: solid; border-color: var(--border); }
@@ -185,6 +221,14 @@
     .countdown-box span { font-size: 10px; color: var(--muted); text-transform: uppercase; }
 
     .savings-banner { margin-top: 12px; background: var(--bg-2); border: 1px solid var(--border); border-left: 4px solid var(--legendary); border-radius: 13px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+   .quest-stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .quest-stat-card { background: var(--bg-2); border: 1px solid var(--border); border-left: 4px solid var(--rare); border-radius: 13px; padding: 13px 14px; }
+    .quest-stat-card.ok { border-left-color: var(--ok); }
+    .quest-stat-card.gold { border-left-color: var(--legendary); }
+    .quest-stat-card.purple { border-left-color: var(--epic); }
+    .quest-stat-val { font-size: 20px; font-weight: 800; margin-top: 4px; }
+    .quest-stat-sub { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.35; }
+    @media (max-width: 860px) { .quest-stats-grid, .quest-period-bars { grid-template-columns: 1fr; } }
 
     .tracker-form-grid { display: grid; grid-template-columns: 135px 78px 78px minmax(0, 1fr) auto; gap: 7px; align-items: center; margin-bottom: 10px; }
     .screen-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
@@ -224,7 +268,6 @@
     .wishos-badge.mythic { background: rgba(236,72,153,.25); color: #f9a8d4; }
     .wishos-badge.special { background: #0c0f16; color: #f8fafc; border: 1px solid rgba(248,250,252,.45); }
     .wishos-badge.level { background: rgba(59,130,246,.25); color: #93c5fd; }
-    .wishos-badge.io { background: rgba(34,197,94,.22); color: #86efac; }
     .wishos-undo-toast { position: fixed; left: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 260; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border); color: var(--text); box-shadow: 0 12px 30px rgba(0,0,0,.35); }
 
     .creator-layout { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 22px; align-items: start; }
@@ -291,6 +334,27 @@
     .stat.energy-slot-btn { width: 100%; font: inherit; color: var(--text); cursor: pointer; transition: border-color .15s ease, transform .12s ease; }
     .stat.energy-slot-btn:hover { border-color: var(--ok); transform: translateY(-1px); }
 
+    .lists-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 2px 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lists-top-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .4px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .lists-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
     .lists-form-grid { display: grid; grid-template-columns: 165px minmax(0, 1fr) 120px 120px 115px auto; gap: 8px; align-items: center; }
     .lists-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     .list-item-card { background: var(--bg-2); border: 1px solid var(--border); border-radius: 11px; padding: 11px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
@@ -411,6 +475,16 @@
 
     .quests-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
     .quest-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; margin-bottom: 8px; }
+    .quest-item.done-grace {
+  border-color: rgba(34, 197, 94, 0.55);
+  background: rgba(34, 197, 94, 0.08);
+  opacity: 0.9;
+  transition: opacity .35s ease, transform .35s ease;
+}
+.quest-chip.done-chip {
+  border-color: rgba(34, 197, 94, 0.6);
+  color: #4ade80;
+}
     .quest-remaining { font-size: 10px; font-weight: 700; color: #7dd3fc; margin-bottom: 3px; }
     .quest-meta-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
     .quest-chip { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--panel); border: 1px solid var(--border); color: var(--muted); }
@@ -435,11 +509,18 @@
     .modal-field textarea { min-height: 82px; }
     .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 
-    .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .settings-action-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--border); color: var(--text); text-align: left; cursor: pointer; font-weight: 700; transition: border-color .15s ease, transform .14s ease; }
-    .settings-action-btn:hover { border-color: var(--rare); transform: translateY(-1px); }
-    .settings-action-btn small { font-size: 11px; font-weight: 500; color: var(--muted); }
-    .settings-action-btn.danger { grid-column: 1 / -1; border-color: var(--danger); color: #fca5a5; background: rgba(239,68,68,.12); }
+   .settings-cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .settings-cat-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 6px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--border); color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .settings-cat-btn.active { background: #1e354d; border-color: var(--rare); color: #fff; }
+    .settings-panel { display: none; flex-direction: column; gap: 8px; }
+    .settings-panel.active { display: flex; }
+    .settings-row-btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 12px 14px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--border); color: var(--text); text-align: left; cursor: pointer; font-weight: 700; font-size: 14px; -webkit-tap-highlight-color: transparent; }
+    .settings-row-btn small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+    .settings-row-btn.danger { border-color: var(--danger); color: #fca5a5; background: rgba(239,68,68,.12); }
+    .settings-switch { font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); flex: 0 0 auto; }
+    .settings-switch.on { border-color: rgba(34,197,94,.55); color: #86efac; background: rgba(34,197,94,.14); }
+    .settings-locked-tag { font-size: 10px; font-weight: 700; color: var(--muted); opacity: .8; }
+    @media (max-width: 520px) { .settings-cats { grid-template-columns: 1fr; } }
 
     .picker-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--border); margin-bottom: 8px; }
     .picker-row.disabled { opacity: .5; }
@@ -477,6 +558,14 @@
     .clock-time { font-size: clamp(54px, 14vw, 148px); font-weight: 800; letter-spacing: 6px; font-variant-numeric: tabular-nums; }
     .clock-date { font-size: clamp(18px, 3vw, 30px); font-weight: 600; color: #cbd5e1; }
     .clock-sub { color: #94a3b8; font-size: 14px; }
+    .stopwatch-overlay { position: fixed; inset: 0; z-index: 510; background: #000000; color: #ffffff; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px; user-select: none; overflow: hidden; padding: 24px; }
+    .stopwatch-overlay.open { display: flex; }
+    #stopwatch-stars-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .stopwatch-overlay > :not(#stopwatch-stars-canvas) { position: relative; z-index: 1; }
+    .stopwatch-time { font-size: clamp(54px, 13vw, 136px); font-weight: 800; letter-spacing: 5px; font-variant-numeric: tabular-nums; }
+    .stopwatch-controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .stopwatch-laps { width: min(460px, 92vw); max-height: 28vh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+    .stopwatch-lap-row { display: flex; justify-content: space-between; padding: 8px 12px; border-radius: 10px; background: rgba(22, 32, 45, 0.78); border: 1px solid rgba(148, 163, 184, 0.25); font-size: 13px; font-variant-numeric: tabular-nums; }
 
     .hidden-tab { display: none; }
     @media (max-width: 1020px) { .wishos-showcase-16 { grid-template-columns: repeat(8, minmax(0, 1fr)); } .lists-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .savings-assets-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -497,10 +586,13 @@
       .topbar-time { font-size: 13px; }
       .topbar-date { display: none; }
       .container { padding: 0 12px calc(32px + env(safe-area-inset-bottom)); margin-top: 14px; }
-      .settings-grid { grid-template-columns: 1fr; }
-      .settings-action-btn.danger { grid-column: auto; }
       .toast, .wishos-undo-toast { left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); width: auto; max-width: none; }
     }
+
+    .custom-cat-emoji-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; max-height: 190px; overflow-y: auto; padding: 6px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; }
+    .custom-cat-emoji-btn { height: 34px; border-radius: 8px; border: 1px solid transparent; background: var(--panel); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .custom-cat-emoji-btn.active, .custom-cat-emoji-btn:hover { border-color: var(--rare); transform: scale(1.05); }
+
   </style>
 </head>
 <body>
@@ -558,15 +650,15 @@
     <canvas id="topbar-stars-canvas"></canvas>
     <div class="brand">🦋 Wish<span>OS</span> <span class="muted" style="font-weight:500">BETA</span></div>
     <nav class="nav" id="tabs">
-      <button data-tab="profile" class="active">Profilim</button>
-      <button data-tab="achievements">Başarımlar</button>
-      <button data-tab="quests">Hedefler</button>
-      <button data-tab="lists">Listelerim</button>
-      <button data-tab="vault">Kasa</button>
-      <button data-tab="health">Sağlık</button>
-      <button data-tab="journal">Günlüğüm</button>
-      <button data-tab="manage">Yönetici</button>
-      <button type="button" data-open-settings="1">Ayarlar</button>
+      <button data-tab="profile" class="active">👤</button>
+      <button data-tab="achievements">🏆</button>
+      <button data-tab="quests">🎯</button>
+      <button data-tab="lists">🗂️</button>
+      <button data-tab="vault">💰</button>
+      <button data-tab="health">🫀</button>
+      <button data-tab="journal">📓</button>
+      <button data-tab="manage">🛡️</button>
+      <button type="button" data-open-settings="1">⚙️</button>
     </nav>
     <div class="nav">
       <div id="topbarDateTime" class="topbar-datetime" title="Odak moduna geçmek için tıkla (Alt+F)" onclick="openClockMode()">
@@ -635,7 +727,7 @@
           <div class="grid-2">
             <div class="card">
               <h3 style="margin:0 0 10px">Başarım Koleksiyoncusu <span id="collectorCount" class="muted">(0)</span></h3>
-              <div class="muted" style="margin-bottom:10px">Kazandığın tüm başarımlar burada gözükür (50+ başarım varsa ilk 49 logo gösterilir).</div>
+              <div class="muted" style="margin-bottom:10px">Kazandığın tüm başarımlar burada gözükür.</div>
               <div id="collectorList"></div>
             </div>
             <div class="card">
@@ -694,35 +786,38 @@
         </div>
       </div>
 
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+     <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
           <div>
-            <h3 style="margin:0">⏳ Sayaçlar</h3>
-            <div class="muted">Aktif Sayaçların:</div>
+            <h3 style="margin:0">📊 Hedef İstatistikleri</h3>
+            <div class="muted"></div>
           </div>
-          <button type="button" class="btn primary" onclick="openCounterModal()">+ Sayaç Ekle</button>
+          <span class="quest-badge" id="questStatsSummaryBadge">0 / 0</span>
         </div>
-        <div id="questCountdownList" class="countdown-list"></div>
-        <div id="questSavingsBanner" class="savings-banner"></div>
+        <div class="quest-stats-grid" id="questStatsGrid"></div>
+      </div>
+
+  <div class="card" style="margin-top:16px">
+        <div id="currentGoalBadgeSlot"></div>
       </div>
     </section>
+    
 
-    <section id="tab-lists" class="hidden-tab">
+<section id="tab-lists" class="hidden-tab">
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-          <div>
-            <h3 style="margin:0">📚 Listelerim</h3>
-            <div class="muted">Filmler, kitaplar, sonradan izleyeceğin videolar ve %100 bitirdiğin oyunlar.</div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div class="lists-top-bar">
+          <div class="lists-top-title">📌 Koleksiyon &amp; Filtre</div>
+          <div class="lists-top-actions">
+            <input id="listSearch" placeholder="Listelerde ara..." style="min-width:190px" />
             <select id="listStatusFilter">
               <option value="Tamamlandı">Tamamlandı</option>
               <option value="Devam Ediyor">Devam Ediyor</option>
               <option value="Planlandı">Planlandı</option>
             </select>
-            <input id="listSearch" placeholder="Listelerde ara..." style="min-width:190px" />
+            <button type="button" id="openCreateCategoryBtn" class="btn primary" onclick="openCreateCategoryModal()">+ Kategori Oluştur</button>
           </div>
         </div>
+
         <div class="lists-form-grid">
           <select id="listKind">
             <option value="movies">🎬 Filmler</option>
@@ -760,19 +855,13 @@
           <input id="listSharedNote" placeholder="Ortak izleme / paylaşım notu..." maxlength="200" style="display:none" />
         </div>
       </div>
-
-      <div class="lists-grid">
-        <div class="card" style="margin:0"><h3 class="quest-head">🎬 Filmler <span class="quest-badge" id="listMoviesCount">0</span></h3><div id="listMovies"></div></div>
-        <div class="card" style="margin:0"><h3 class="quest-head">📖 Kitaplar <span class="quest-badge" id="listBooksCount">0</span></h3><div id="listBooks"></div></div>
-        <div class="card" style="margin:0"><h3 class="quest-head">▶️ Videolar <span class="quest-badge" id="listVideosCount">0</span></h3><div id="listVideos"></div></div>
-        <div class="card" style="margin:0"><h3 class="quest-head">🎮 Oyunlar <span class="quest-badge" id="listGames100Count">0</span></h3><div id="listGames100"></div></div>
-      </div>
+<div class="lists-grid" id="listsGridContainer"></div>
     </section>
 
     <section id="tab-vault" class="hidden-tab">
       <div class="card" style="padding:12px 16px;margin-bottom:16px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-          <div class="muted">Verilerinizin gösterileceği ayı seçin. (Kasa, Birikim & Borç Tablosu aylık özet):</div>
+          <div class="muted">Verilerinizin gösterileceği ayı seçin.</div>
           <input type="month" id="vaultMonthFilter" />
         </div>
       </div>
@@ -782,7 +871,7 @@
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
               <div>
                 <h3 style="margin:0">💰 Ekonomi Takibi</h3>
-                <div class="muted">Gelir ve giderlerini kaydet, aylık özetini ve kategori dağılımını gör.</div>
+                <div class="muted"></div>
               </div>
               <select id="vaultFilterType">
                 <option value="all">Tümü</option>
@@ -818,7 +907,7 @@
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
               <div>
                 <h3 style="margin:0">🏦 Birikim</h3>
-                <div class="muted">Toplam birikimini buraya kayıt edebilirsin.. (Son 5 işlem tutulur)</div>
+                <div class="muted"></div>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
                 <label class="muted" style="font-size:12px">Gram ₺: <input id="rateGoldGram" type="number" step="1" style="width:92px" /></label>
@@ -853,7 +942,7 @@
 
         <aside class="card vault-side" style="margin:0">
           <h3 style="margin:0 0 4px">🧾 Borç Tablosu</h3>
-          <div class="muted" style="margin-bottom:10px">Borçların ve alacakların.</div>
+          <div class="muted" style="margin-bottom:10px"></div>
           <div class="debt-summary-grid" id="debtSummary"></div>
           <div class="debt-form-grid">
             <select id="debtKind">
@@ -873,7 +962,7 @@
     <section id="tab-health" class="hidden-tab">
       <div class="card" style="padding:12px 16px;margin-bottom:16px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-          <div class="muted">Verilerinizin gösterileceği ayı seçin. (Ekran & Uyku Süresi aylık özet):</div>
+          <div class="muted">Verilerinizin gösterileceği ayı seçin.</div>
           <input type="month" id="trackerMonthPick" />
         </div>
       </div>
@@ -881,7 +970,7 @@
       <div class="health-grid-2">
         <div class="card" style="margin:0">
           <h3 style="margin:0 0 4px">🥗 Öğünlerim</h3>
-          <div class="muted" style="margin-bottom:10px">Günde ne yediğini ve kalorisini menü olarak listele.</div>
+          <div class="muted" style="margin-bottom:10px"></div>
           <div id="mealSummaryBar" class="meal-summary-bar"></div>
           <div class="meal-form-grid">
             <input type="date" id="mealDate" />
@@ -905,7 +994,7 @@
         <div style="display:flex;flex-direction:column;gap:16px">
           <div class="card" style="margin:0">
             <h3 style="margin:0 0 4px">📱 Ekran Süresi</h3>
-            <div class="muted" style="margin-bottom:10px">Günlük ekran süreni not et (maks. 24 sa 59 dk, son 5 kayıt tutulur).</div>
+            <div class="muted" style="margin-bottom:10px"></div>
             <div class="tracker-form-grid">
               <input type="date" id="screenDate" />
               <input type="number" id="screenPhoneHours" min="0" max="24" placeholder="Saat" oninput="clampMaxInput(this, 24)" />
@@ -919,7 +1008,7 @@
 
           <div class="card" style="margin:0">
             <h3 style="margin:0 0 4px">🌙 Uyku Süresi</h3>
-            <div class="muted" style="margin-bottom:10px">Günlük uyku süreni not et (maks. 24 sa 59 dk, son 5 kayıt tutulur).</div>
+            <div class="muted" style="margin-bottom:10px"></div>
             <div class="tracker-form-grid">
               <input type="date" id="sleepDate" />
               <input type="number" id="sleepHours" min="0" max="24" placeholder="Saat" oninput="clampMaxInput(this, 24)" />
@@ -978,7 +1067,7 @@
           </div>
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-              <div><h3 style="margin:0 0 4px">📓 Günlüğüm</h3><div class="muted">Moda göre filtrele, ara veya karta tıklayarak defter sayfası şeklinde oku.</div></div>
+              <div><h3 style="margin:0 0 4px">📓 Günlüğüm</h3><div class="muted"></div></div>
               <input id="journalSearch" placeholder="Günlüklerde ara..." style="min-width:200px" />
             </div>
             <div id="journalTagFilter"></div>
@@ -988,7 +1077,7 @@
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
               <div>
                 <h3 style="margin:0">📝 Not Defteri</h3>
-                <div class="muted">Hızlı notlar, fikirler ve karalamalar (otomatik kaydedilir).</div>
+                <div class="muted"></div>
               </div>
               <span class="muted" id="scratchpadStatus" style="font-size:12px">Kaydedildi</span>
             </div>
@@ -1006,7 +1095,7 @@
             <div class="field"><label class="field-label" for="newAchTitle">Başarım Başlığı</label><input type="text" id="newAchTitle" placeholder="Örn: Balıkları besle" maxlength="60" /></div>
             <div class="field"><label class="field-label" for="newAchCategory">Kategori</label><select id="newAchCategory"><option value="Genel">Genel</option><option value="Oyun">Oyun</option><option value="Kişisel">Kişisel</option><option value="Sağlık">Sağlık</option><option value="Sorumluluk">Sorumluluk</option><option value="Hayat">Hayat</option><option value="Ders">Ders</option><option value="Kültür">Kültür</option><option value="Birikim">Birikim</option></select></div>
             <div class="field" id="emojiFieldWrap">
-              <span class="field-label">Çok fazla fotoğraf kullanmak, uygulamayı dondurabilir!</span>
+              <span class="field-label">İcon Seç</span>
               <div class="media-row">
                 <div class="media-preview" id="newAchMediaPreview">🏆</div>
                 <div class="media-controls">
@@ -1026,8 +1115,8 @@
                 <div class="emoji-grid" id="emojiGrid"></div>
               </div>
             </div>
-            <div class="field"><span class="field-label">Nadirlik & XP</span><div class="pill-group" id="newAchRarityGroup"><button type="button" class="pill-btn active" data-rarity="common">Sıradan (+20)</button><button type="button" class="pill-btn" data-rarity="rare">Nadir (+50)</button><button type="button" class="pill-btn" data-rarity="epic">Epik (+100)</button><button type="button" class="pill-btn" data-rarity="legendary">Efsanevi (+200)</button><button type="button" class="pill-btn" data-rarity="mythic">Mitik (+300)</button></div></div>
-            <div class="field"><span class="field-label">Tamamlama Türü</span><div class="pill-group" id="newAchTypeGroup"><button type="button" class="pill-btn active" data-type="toggle">Tek Tıkla</button><button type="button" class="pill-btn" data-type="daily">Devamlı</button><button type="button" class="pill-btn" data-type="counter">Sayaçlı</button><button type="button" class="pill-btn" data-type="streak">Seri (Günlük)</button><button type="button" class="pill-btn" data-type="chain">Zincirleme</button></div></div>
+            <div class="field"><span class="field-label">Nadirlik</span><div class="pill-group" id="newAchRarityGroup"><button type="button" class="pill-btn active" data-rarity="common">Sıradan</button><button type="button" class="pill-btn" data-rarity="rare">Nadir</button><button type="button" class="pill-btn" data-rarity="epic">Epik</button><button type="button" class="pill-btn" data-rarity="legendary">Efsanevi</button><button type="button" class="pill-btn" data-rarity="mythic">Mitik</button></div></div>
+            <div class="field"><span class="field-label">Tamamlama Türü</span><div class="pill-group" id="newAchTypeGroup"><button type="button" class="pill-btn active" data-type="toggle">Tek Tıkla</button><button type="button" class="pill-btn" data-type="daily">Devamlı</button><button type="button" class="pill-btn" data-type="counter">Sayaçlı</button><button type="button" class="pill-btn" data-type="streak">Seri</button><button type="button" class="pill-btn" data-type="chain">Zincirleme</button></div></div>
             <div class="field" id="newAchTargetWrap" style="display:none"><label class="field-label" for="newAchTarget" id="newAchTargetLabel">Hedef Sayısı</label><input type="number" id="newAchTarget" min="1" value="3" /></div>
             <div class="field" id="newAchPrereqWrap" style="display:none"><label class="field-label" for="newAchPrereq">Önkoşul Başarım (Açılana kadar gizli kalır)</label><select id="newAchPrereq"></select></div>
             <label class="toggle-row" for="newAchGrantsTitle"><div><div style="font-weight:600;font-size:14px">Bu başarımda unvan olacak mı?</div><div class="muted" style="font-size:12px">Açıldığında aşağıdaki unvanı koleksiyonuna ekler.</div></div><input type="checkbox" id="newAchGrantsTitle" /></label>
@@ -1035,7 +1124,7 @@
             <label class="toggle-row" for="newAchHidden"><div><div style="font-weight:600;font-size:14px">Bu başarım gizli başarım mı?</div><div class="muted" style="font-size:12px">Adı görünür, ikonu/resmi açılana kadar gizli kalır.</div></div><input type="checkbox" id="newAchHidden" /></label>
             <button class="btn primary" style="width:100%;padding:11px;font-size:14px" onclick="addAchievement()">+ Başarımı Ekle</button>
           </div>
-          <div class="preview-panel"><h4>Canlı Kart Önizleme</h4><div id="newAchPreview"></div><div class="logo-preview-box"><div class="logo-preview-square" id="newAchLogoPreview">🏆</div><div><div style="font-weight:700;font-size:13px">Logo Önizleme</div><div class="muted" style="font-size:12px">Vitrin ve koleksiyonda görünecek kare logo.</div></div></div><div class="preview-tips"><strong>Kısayollar:</strong> Alt+1..8 sekme • / arama • Alt+F odak modu • ESC kapat.</div></div>
+          <div class="preview-panel"><h4>Canlı Kart Önizleme</h4><div id="newAchPreview"></div><div class="logo-preview-box"><div class="logo-preview-square" id="newAchLogoPreview">🏆</div><div><div style="font-weight:700;font-size:13px">Logo Önizleme</div><div class="muted" style="font-size:12px">Vitrin ve koleksiyonda görünecek kare logo.</div></div></div><div class="preview-tips"><strong></strong></div></div>
         </div>
       </div>
       <div class="card">
@@ -1074,24 +1163,100 @@
     </div>
   </div>
 
-  <div id="settingsModal" class="modal-backdrop" onclick="if(event.target===this)closeSettingsModal()">
+ <div id="settingsModal" class="modal-backdrop" onclick="if(event.target===this)closeSettingsModal()">
     <div class="modal" style="max-width:480px">
       <div class="modal-head">
         <div><strong style="font-size:18px">⚙️ Ayarlar</strong><div class="muted"></div></div>
         <button type="button" class="btn" onclick="closeSettingsModal()">✕</button>
       </div>
-      <div class="settings-grid">
-        <button type="button" class="settings-action-btn" style="grid-column:1/-1;border-color:var(--rare)" onclick="closeSettingsModal();openProfileModal()">👤 Profili Düzenle<small>Kişisel bilgilerini ve avatar ayarları.</small></button>
-        <button type="button" class="settings-action-btn" onclick="closeSettingsModal();openClockMode()">🕰️ Mod Değişimi<small>Tam ekran odak saatini açar.</small></button>
-        <button type="button" class="settings-action-btn" id="settingsStreakEmojiBtn" onclick="changeStreakEmoji()">🔥 Seri Emojisi<small>Seri sayacının yanındaki ikonu değiştirir</small></button>
-        <button type="button" class="settings-action-btn" id="settingsClockBtn" onclick="toggleTopClock()">🕒 Üst Saat Açık<small>Sağ üst köşedeki saati göster/gizle</small></button>
-        <button type="button" class="settings-action-btn" id="settingsSidebarBtn" onclick="toggleProfileSidebar()">📊 Sol Panel Açık<small>Son hareketler ve odak modunu göster/gizle</small></button>
-        <button type="button" class="settings-action-btn" id="settingsMuteBtn" onclick="toggleMute()">🔊 Ses Açık<small>Bildirim ve tıklama sesleri</small></button>
-        <button type="button" class="settings-action-btn" id="settingsThemeBtn" onclick="toggleTheme()">☀️ Açık Tema<small>Koyu / açık görünüm</small></button>
-        <button type="button" class="settings-action-btn" onclick="closeSettingsModal();openLogModal()">📜 LOG<small>Hareketlerim ve sistem kayıtları</small></button>
-        <button type="button" class="settings-action-btn" onclick="closeSettingsModal();exportStateJson()">⬇️ İndir<small>state.json yedeğini indir</small></button>
-        <button type="button" class="settings-action-btn" onclick="closeSettingsModal();document.getElementById('fileImport').click()">⬆️ Yükle<small>JSON yedeğini geri yükle</small></button>
-        <button type="button" class="settings-action-btn danger" onclick="closeSettingsModal();resetAllProgress()">🗑️ Sıfırla<small>Önce otomatik anlık yedek alınır</small></button>
+
+ <div class="settings-cats" role="tablist" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <button type="button" class="settings-cat-btn active" data-settings-cat="general" onclick="switchSettingsCat('general')">⚙️<span>Genel</span></button>
+        <button type="button" class="settings-cat-btn" data-settings-cat="appearance" onclick="switchSettingsCat('appearance')">🎨<span>Görünüm</span></button>
+        <button type="button" class="settings-cat-btn" data-settings-cat="tabs" onclick="switchSettingsCat('tabs')">🗂️<span>Sekmeler</span></button>
+        <button type="button" class="settings-cat-btn" data-settings-cat="data" onclick="switchSettingsCat('data')">💾<span>Veri & Sistem</span></button>
+      </div>
+
+      <div id="settings-cat-general" class="settings-panel active">
+        <button type="button" class="settings-row-btn" style="border-color:var(--rare)" onclick="closeSettingsModal();openProfileModal()">
+          <div>👤 Profili Düzenle<small>Kişisel bilgilerini ve avatar ayarları</small></div>
+          <span class="settings-switch">Aç</span>
+        </button>
+              <button type="button" class="settings-row-btn" id="settingsStreakEmojiBtn" onclick="changeStreakEmoji()">
+          <div>🔥 Seri Emojisi<small>Seri sayacının yanındaki ikonu değiştirir</small></div>
+          <span class="settings-switch" id="settingsStreakEmojiBadge">🔥</span>
+        </button>
+        <button type="button" class="settings-row-btn" onclick="closeSettingsModal();openClockMode()">
+          <div>🕰️ Odak Modu<small>Tam ekran saat modunu açar</small></div>
+          <span class="settings-switch">Aç</span>
+        </button>
+        <button type="button" class="settings-row-btn" onclick="closeSettingsModal();openStopwatchMode()">
+          <div>⏱️ Kronometre<small>Tam ekran kronometre modunu açar</small></div>
+          <span class="settings-switch">Aç</span>
+        </button>
+      </div>
+
+      <div id="settings-cat-appearance" class="settings-panel">
+        <button type="button" class="settings-row-btn" id="settingsClockBtn" onclick="toggleTopClock()">
+          <div>🕒 Üst Saat<small>Sağ üst köşedeki saati göster/gizle</small></div>
+          <span class="settings-switch on" id="settingsClockBadge">Açık</span>
+        </button>
+        <button type="button" class="settings-row-btn" id="settingsSidebarBtn" onclick="toggleProfileSidebar()">
+          <div>📊 Sol Panel<small>Son hareketler ve odak modunu göster/gizle</small></div>
+          <span class="settings-switch on" id="settingsSidebarBadge">Açık</span>
+        </button>
+        <button type="button" class="settings-row-btn" id="settingsMuteBtn" onclick="toggleMute()">
+          <div>🔊 Ses<small>Bildirim ve tıklama sesleri</small></div>
+          <span class="settings-switch on" id="settingsMuteBadge">Açık</span>
+        </button>
+        <button type="button" class="settings-row-btn" id="settingsThemeBtn" onclick="toggleTheme()">
+          <div>🌓 Tema<small>Koyu / açık görünüm</small></div>
+          <span class="settings-switch" id="settingsThemeBadge">Koyu</span>
+        </button>
+      </div>
+
+      <div id="settings-cat-tabs" class="settings-panel">
+        <button type="button" class="settings-row-btn" onclick="toggleTabVisibility('quests')">
+          <div>🎯 Hedefler Sekmesi<small>Üst menüde göster/gizle</small></div>
+          <span class="settings-switch on" id="tabSwitch-quests">Açık</span>
+        </button>
+        <button type="button" class="settings-row-btn" onclick="toggleTabVisibility('lists')">
+          <div>📚 Listelerim Sekmesi<small>Üst menüde göster/gizle</small></div>
+          <span class="settings-switch on" id="tabSwitch-lists">Açık</span>
+        </button>
+        <button type="button" class="settings-row-btn" onclick="toggleTabVisibility('vault')">
+          <div>💰 Kasa Sekmesi<small>Üst menüde göster/gizle</small></div>
+          <span class="settings-switch on" id="tabSwitch-vault">Açık</span>
+        </button>
+        <button type="button" class="settings-row-btn" onclick="toggleTabVisibility('health')">
+          <div>🩺 Sağlık Sekmesi<small>Üst menüde göster/gizle</small></div>
+          <span class="settings-switch on" id="tabSwitch-health">Açık</span>
+        </button>
+        <button type="button" class="settings-row-btn" onclick="toggleTabVisibility('journal')">
+          <div>📓 Günlüğüm Sekmesi<small>Üst menüde göster/gizle</small></div>
+          <span class="settings-switch on" id="tabSwitch-journal">Açık</span>
+        </button>
+        <div class="muted" style="font-size:11px;padding:4px 2px">
+        </div>
+      </div>
+
+      <div id="settings-cat-data" class="settings-panel">
+        <button type="button" class="settings-row-btn" onclick="closeSettingsModal();openLogModal()">
+          <div>📜 Hareket Kayıtları (LOG)<small>Tüm geçmişi açar</small></div>
+          <span class="settings-switch">Aç</span>
+        </button>
+        <button type="button" class="settings-row-btn" onclick="exportStateJson()">
+          <div>📤 Yedek Al (JSON)<small>İlerlemeni dosya olarak indirir</small></div>
+          <span class="settings-switch">İndir</span>
+        </button>
+        <button type="button" class="settings-row-btn" onclick="document.getElementById('fileImport').click()">
+          <div>📥 Yedek Yükle (JSON)<small>Kayıtlı JSON dosyasını geri yükler</small></div>
+          <span class="settings-switch">Seç</span>
+        </button>
+        <button type="button" class="settings-row-btn danger" onclick="closeSettingsModal();resetAllProgress()">
+          <div>🗑️ Tüm İlerlemeyi Sıfırla<small>Önce otomatik anlık yedek alınır</small></div>
+          <span class="settings-switch">Sıfırla</span>
+        </button>
       </div>
     </div>
   </div>
@@ -1125,6 +1290,20 @@
     <div class="clock-sub">Çıkmak için ekrana dokun.</div>
   </div>
 
+  <div id="stopwatchOverlay" class="stopwatch-overlay">
+    <canvas id="stopwatch-stars-canvas"></canvas>
+    <div class="clock-sub">⏱️ KRONOMETRE</div>
+    <div id="stopwatchDisplay" class="stopwatch-time">00:00:00.0</div>
+    <div class="stopwatch-controls">
+      <button type="button" id="swStartBtn" class="btn primary" onclick="toggleStopwatchRun()">Başlat</button>
+      <button type="button" class="btn gold" onclick="lapStopwatch()">Tur</button>
+      <button type="button" class="btn" onclick="resetStopwatch()">Sıfırla</button>
+      <button type="button" class="btn danger" onclick="closeStopwatchMode()">Kapat</button>
+    </div>
+    <div id="stopwatchLaps" class="stopwatch-laps"></div>
+    <div class="clock-sub"></div>
+  </div>
+
   <div id="showcasePickerModal" class="modal-backdrop" onclick="if(event.target===this)closeShowcasePicker()"><div class="modal" style="max-width:500px"><div class="modal-head"><div><strong style="font-size:18px" id="pickerTitle">Vitrin Slotu Seç</strong><div class="muted">Bir başarım aynı anda yalnızca bir slotta durabilir.</div></div><button class="btn" onclick="closeShowcasePicker()">✕</button></div><div id="showcasePickerList"></div><div class="modal-foot"><button type="button" class="btn danger" id="btnClearShowcaseSlot" onclick="clearShowcaseSlot()">Slottan Çıkar</button><button type="button" class="btn" onclick="closeShowcasePicker()">Kapat</button></div></div></div>
 
   <div id="questModal" class="modal-backdrop" onclick="if(event.target===this)closeQuestModal()">
@@ -1151,6 +1330,34 @@
   <div id="toast" class="toast"><div id="toastIcon" class="toast-icon">🏆</div><div class="toast-body"><div id="toastTag" style="font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--legendary)">BAŞARIM AÇILDI</div><div id="toastTitle" class="toast-title"></div><div id="toastMeta" class="muted" style="margin-top:2px"></div></div></div>
   <div id="mythicCenterToast" class="mythic-center-backdrop"><div id="mythicCenterDuo" class="mythic-center-duo"></div></div>
   <div id="collectorTooltip" class="collector-tooltip"></div>
+
+  <div id="createCategoryModal" class="modal-backdrop" onclick="if(event.target===this)closeCreateCategoryModal()">
+    <div class="modal" style="max-width:520px">
+      <div class="modal-head">
+        <div>
+          <strong style="font-size:18px">Yeni Kategori Oluştur</strong>
+          <div class="muted" id="customCategoryLimitHint">0 / 8 özel kategori kullanılıyor</div>
+        </div>
+        <button type="button" class="btn" onclick="closeCreateCategoryModal()">✕</button>
+      </div>
+      <div class="modal-field">
+        <span class="muted">Kategori Adı</span>
+        <input id="newCategoryName" maxlength="32" placeholder="Örn: Diziler, Animeler, Manga" />
+      </div>
+      <div class="modal-field">
+        <span class="muted">Emoji</span>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input id="newCategoryEmoji" value="📌" maxlength="4" style="width:74px;text-align:center;font-size:18px" />
+          <button type="button" class="btn pink" onclick="pickRandomCategoryEmoji()">🎲 Rastgele</button>
+        </div>
+        <div id="customCategoryEmojiGrid" class="custom-cat-emoji-grid"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" onclick="closeCreateCategoryModal()">İptal</button>
+        <button type="button" class="btn primary" id="saveCreateCategoryBtn" onclick="saveCustomCategory()">Oluştur</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const XP_MAP = { common: 20, rare: 50, epic: 100, legendary: 200, mythic: 300, special: 150 };
@@ -1218,17 +1425,20 @@
 ];
     const FRAME_XP_COLORS = { default: ["#38bdf8", "#60a5fa"], "frame-lvl-1": ["#94a3b8", "#cbd5e1"], "frame-lvl-20": ["#38bdf8", "#7dd3fc"], "frame-lvl-40": ["#10b981", "#6ee7b7"], "frame-lvl-60": ["#a855f7", "#d8b4fe"], "frame-lvl-80": ["#fb7185", "#fda4af"], "frame-lvl-100": ["#ec4899", "#67e8f9"] };
     const STORAGE_KEY = "wishos_state_v1", BACKUP_KEY = "wishos_backup_snapshot_v1", THEME_KEY = "wishos_theme_v1", MUTE_KEY = "wishos_muted_v1", CLOCK_KEY = "wishos_show_clock_v1", SIDEBAR_KEY = "wishos_show_sidebar_v1", DEFAULT_AVATAR = "👤";
+    const HIDDEN_TABS_KEY = "wishos_hidden_tabs_v1";
+    const LOCKED_TABS = new Set(["profile", "achievements", "manage"]);
+    const TOGGLEABLE_TABS = ["quests", "lists", "vault", "health", "journal"];
     const AVATAR_PRESETS = ["👤", "🕹️", "⚡", "👑", "🔥", "🎯", "🧠", "🛡️", "👾"];
     const JOURNAL_MOODS = ["Tümü", "😊 Sakin", "🔥 Odaklı", "⚡ Enerjik", "🌧️ Yorgun", "🌀 Dağınık"];
     const MAX_COUNTERS = 3;
+    const MAX_CUSTOM_CATEGORIES = 8;
     const DAY_MS = 86400000, SHOWCASE_SLOTS = 16, MAX_HISTORY_RECORDS = 5, COLLECTOR_MAX_VISIBLE = 49, MAX_STORED_DAYS = 180, MAX_STORED_CYCLES = 24;
     const LEVEL_FRAMES = [
       { id: "frame-lvl-1", reqLevel: 1, label: "1+ Seviye • Gümüş Sis" }, { id: "frame-lvl-20", reqLevel: 20, label: "20+ Seviye • Safir Parıltı" },
       { id: "frame-lvl-40", reqLevel: 40, label: "40+ Seviye • Zümrüt Akım" }, { id: "frame-lvl-60", reqLevel: 60, label: "60+ Seviye • Ametist Aura" },
       { id: "frame-lvl-80", reqLevel: 80, label: "80+ Seviye • Mercan Ateşi" }, { id: "frame-lvl-100", reqLevel: 100, label: "100+ Seviye • Prizma Mitik" }
     ];
-    const SOUND_MAP = { mythic: "./assets/mitik.mp3", legendary: "./assets/efsanevi.mp3", special: "./assets/efsanevi.mp3", default: "./assets/achievement.mp3", progress: "./assets/progress.mp3", click: "./assets/uiclick.mp3" };
-    const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+   const SOUND_MAP = { mythic: "./assets/mitik.mp3", special: "./assets/mitik.mp3", common: "./assets/sıradan-nadir.mp3", rare: "./assets/sıradan-nadir.mp3", legendary: "./assets/efsanevi.mp3", epic: "./assets/achievement.mp3", default: "./assets/achievement.mp3", progress: "./assets/progress.mp3", click: "./assets/uiclick.mp3" }; const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
     const yesterdayStr = () => { const d = new Date(Date.now() - DAY_MS); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
     const isNightOwlNow = () => { const h = new Date().getHours(); return h >= 0 && h < 5; };
 
@@ -1319,8 +1529,8 @@ function trimCycleHistory(list, maxCount = MAX_STORED_CYCLES) {
     }
 
    const DEFAULT_STATE = {
-      profile: { username: "İsimsiz", bio: "Kişisel başarım, günlük ve hedef sistemim.", avatar: DEFAULT_AVATAR, gender: "male", age: "", birthDate: "", joinedAt: "", onboardingDone: false, xp: 0, frame: "frame-lvl-1", title: "Çaylak", unlockedTitles: ["Çaylak"], showcase: Array(SHOWCASE_SLOTS).fill("") },
-      streak: { count: 0, icon: "🔥", lastDate: "", lastAchDate: "" }, xpHistory: [], focusSecondsByDate: {}, counters: [],
+      profile: { username: "İsimsiz", bio: "Biyografi ayarlamak için ayarlara bakabilirsin.", avatar: DEFAULT_AVATAR, gender: "male", age: "", birthDate: "", joinedAt: "", onboardingDone: false, xp: 0, frame: "frame-lvl-1", title: "Çaylak", unlockedTitles: ["Çaylak"], showcase: Array(SHOWCASE_SLOTS).fill("") },
+      streak: { count: 0, icon: "🕯️", lastDate: "", lastAchDate: "" }, xpHistory: [], focusSecondsByDate: {}, counters: [],
       screenTime: { byDate: {} }, sleepTime: { byDate: {} }, health: { cycles: [], meals: [], waterByDate: {} },
       lists: { movies: [], books: [], videos: [], games100: [] }, vault: [], debts: [],
       savings: { cash: 0, gram: 0, quarter: 0, extra: 0, extraLabel: "USD", rateGram: 3200, rateQuarter: 5250, rateExtra: 0, history: [] },
@@ -1331,8 +1541,23 @@ function trimCycleHistory(list, maxCount = MAX_STORED_CYCLES) {
     let newAchRarity = "common", newAchType = "toggle", draftAvatar = DEFAULT_AVATAR, draftAchImage = "", draftEditAchImage = "", draftCounterImage = "", draftCounterColor = "#38bdf8", draftModalFrame = "frame-lvl-1", activeShowcaseSlot = null;
     let obGender = "male", obAvatar = DEFAULT_AVATAR, draftEnergy = 3;
     let undoTimer = null, focusSessionStart = null, isMuted = false, showTopClock = true, showProfileSidebar = true;
+    const QUEST_GRACE_MS = 8000;
+const questDoneGraceUntil = new Map();
+
+function pruneQuestGrace(now = Date.now()) {
+  let removed = false;
+  for (const [id, until] of questDoneGraceUntil.entries()) {
+    if (until <= now) {
+      questDoneGraceUntil.delete(id);
+      removed = true;
+    }
+  }
+  return removed;
+}
     let mythicDuoItems = [], activeEmojiCategory = Object.keys(EMOJI_CATALOG)[0];
     let focusStarsAnimId = null, focusStarsResizeHandler = null, topbarStarsAnimId = null, onboardingStarsAnimId = null, onboardingStarsResizeHandler = null, bgStarsAnimId = null;
+    let swStarsAnimId = null, swStarsResizeHandler = null;
+let swRunning = false, swStartPerf = 0, swElapsedMs = 0, swRafId = null, swLaps = [];
 
     const wishosNotifyQueue = [];
     let wishosNotifyBusy = false;
@@ -1477,6 +1702,42 @@ function trimCycleHistory(list, maxCount = MAX_STORED_CYCLES) {
       if (focusStarsResizeHandler) { window.removeEventListener("resize", focusStarsResizeHandler); focusStarsResizeHandler = null; }
     }
 
+    function startStopwatchStars() {
+  const canvas = document.getElementById("stopwatch-stars-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+  resize();
+  if (swStarsResizeHandler) window.removeEventListener("resize", swStarsResizeHandler);
+  swStarsResizeHandler = resize;
+  window.addEventListener("resize", swStarsResizeHandler);
+  const stars = Array.from({ length: 85 }, () => ({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 1.4 + 0.35, phase: Math.random() * Math.PI * 2, speed: Math.random() * 0.02 + 0.006 }));
+  const meteors = [];
+  function spawnMeteor() { meteors.push({ x: Math.random() * canvas.width * 0.85, y: Math.random() * canvas.height * 0.35, len: Math.random() * 95 + 55, vx: Math.random() * 6 + 5, vy: Math.random() * 3.2 + 2.4, alpha: 1 }); }
+  stopStopwatchStars();
+  function frame() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const s of stars) { s.phase += s.speed; const alpha = 0.22 + Math.abs(Math.sin(s.phase)) * 0.65; ctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(3)})`; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill(); }
+    if (Math.random() < 0.018 && meteors.length < 3) spawnMeteor();
+    for (let i = meteors.length - 1; i >= 0; i--) {
+      const m = meteors[i];
+      const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.len, m.y - m.len * 0.52);
+      grad.addColorStop(0, `rgba(255,255,255,${m.alpha.toFixed(3)})`); grad.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.strokeStyle = grad; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.len, m.y - m.len * 0.52); ctx.stroke();
+      m.x += m.vx; m.y += m.vy; m.alpha -= 0.014;
+      if (m.alpha <= 0 || m.x > canvas.width + 140 || m.y > canvas.height + 140) meteors.splice(i, 1);
+    }
+    swStarsAnimId = requestAnimationFrame(frame);
+  }
+  swStarsAnimId = requestAnimationFrame(frame);
+}
+
+function stopStopwatchStars() {
+  if (swStarsAnimId) { cancelAnimationFrame(swStarsAnimId); swStarsAnimId = null; }
+  if (swStarsResizeHandler) { window.removeEventListener("resize", swStarsResizeHandler); swStarsResizeHandler = null; }
+}
+
     function enqueueWishosNotify(fn, waitMs = 3600) { wishosNotifyQueue.push({ fn, waitMs }); if (!wishosNotifyBusy) flushWishosNotifyQueue(); }
     async function flushWishosNotifyQueue() { wishosNotifyBusy = true; while (wishosNotifyQueue.length) { const job = wishosNotifyQueue.shift(); try { job.fn(); } catch {} await new Promise((r) => setTimeout(r, job.waitMs)); } wishosNotifyBusy = false; }
     function normalizeAchTitle(t) { return String(t || "").trim().toLocaleLowerCase("tr-TR").replace(/\s+/g, " "); }
@@ -1537,8 +1798,16 @@ function trimCycleHistory(list, maxCount = MAX_STORED_CYCLES) {
   waterByDate: (s?.health?.waterByDate && typeof s.health.waterByDate === "object") ? s.health.waterByDate : {}
 };
       merged.counters = Array.isArray(s?.counters) ? s.counters.slice(0, MAX_COUNTERS).map(c => ({ icon: "⏳", image: "", color: "#38bdf8", ...c })) : [];
-      merged.lists = { movies: Array.isArray(s?.lists?.movies) ? s.lists.movies : [], books: Array.isArray(s?.lists?.books) ? s.lists.books : [], videos: Array.isArray(s?.lists?.videos) ? s.lists.videos : [], games100: Array.isArray(s?.lists?.games100) ? s.lists.games100 : [] };
-      merged.vault = Array.isArray(s?.vault) ? s.vault : [];
+     merged.customListCategories = Array.isArray(merged.customListCategories) ? merged.customListCategories.slice(0, MAX_CUSTOM_CATEGORIES) : [];
+merged.lists = { movies: Array.isArray(s?.lists?.movies) ? s.lists.movies : [], books: Array.isArray(s?.lists?.books) ? s.lists.books : [], videos: Array.isArray(s?.lists?.videos) ? s.lists.videos : [], games100: Array.isArray(s?.lists?.games100) ? s.lists.games100 : [] };
+if (s?.lists && typeof s.lists === "object") {
+  for (const [k, v] of Object.entries(s.lists)) {
+    if (!Array.isArray(merged.lists[k])) merged.lists[k] = Array.isArray(v) ? v : [];
+  }
+}
+for (const c of merged.customListCategories) {
+  if (c?.key && !Array.isArray(merged.lists[c.key])) merged.lists[c.key] = [];
+}merged.vault = Array.isArray(s?.vault) ? s.vault : [];
       merged.debts = Array.isArray(s?.debts) ? s.debts : [];
       const rawSavHist = Array.isArray(s?.savings?.history) ? s.savings.history.slice(0, MAX_HISTORY_RECORDS) : [];
       merged.savings = { cash: Number(s?.savings?.cash) || 0, gram: Number(s?.savings?.gram) || 0, quarter: Number(s?.savings?.quarter) || 0, extra: Number(s?.savings?.extra) || 0, extraLabel: (s?.savings?.extraLabel || "USD").trim() || "USD", rateGram: Number(s?.savings?.rateGram) || 3200, rateQuarter: Number(s?.savings?.rateQuarter) || 5250, rateExtra: Number(s?.savings?.rateExtra) || 0, history: rawSavHist };
@@ -1588,7 +1857,7 @@ function trimCycleHistory(list, maxCount = MAX_STORED_CYCLES) {
    function getNearestUpcomingQuest() {
       const now = Date.now();
       const candidates = (state?.quests || [])
-        .filter(q => !q.done && q.due)
+        .filter(q => !q.done && !q.failed && q.due)
         .map(q => ({ q, dueMs: new Date(q.due).getTime() }))
         .filter(x => !Number.isNaN(x.dueMs) && x.dueMs > now)
         .sort((a, b) => a.dueMs - b.dueMs);
@@ -1784,7 +2053,7 @@ function trimCycleHistory(list, maxCount = MAX_STORED_CYCLES) {
           predEl.innerHTML = `${inPeriod ? `<span class="wishos-badge mythic">Dönem İçinde</span>` : ""}<strong>Tahmini Sonraki Dönem:</strong> ${nextStart} → ${nextEnd} <span class="muted">(${daysLeft >= 0 ? `${daysLeft} gün kaldı` : `${Math.abs(daysLeft)} gün geçti`})</span><div class="muted" style="margin-top:4px">Tahmini Yumurtlama (Ovülasyon): <strong>${ovulationDate}</strong> • Son Kayıt Bitişi: ${curEnd}</div>`;
           statsEl.innerHTML = `<div class="cycle-stat-box"><span class="muted">Ort. Döngü</span><strong>${avgCycle} gün</strong></div><div class="cycle-stat-box"><span class="muted">Ort. Süre</span><strong>${avgDur} gün</strong></div><div class="cycle-stat-box"><span class="muted">Kayıt Sayısı</span><strong>${cycles.length}</strong></div>`;
         } else {
-          predEl.innerHTML = `<span class="muted">Henüz döngü kaydı yok.</span>`;
+          predEl.innerHTML = `<span class="muted"></span>`;
           statsEl.innerHTML = `<div class="cycle-stat-box"><span class="muted">Ort. Döngü</span><strong>28 gün</strong></div><div class="cycle-stat-box"><span class="muted">Ort. Süre</span><strong>5 gün</strong></div><div class="cycle-stat-box"><span class="muted">Kayıt Sayısı</span><strong>0</strong></div>`;
         }
         const visibleCycles = cycles.slice(0, MAX_HISTORY_RECORDS);
@@ -1797,7 +2066,7 @@ document.getElementById("cycleList").innerHTML = visibleCycles.length
       }
       const selDate = mealDateEl.value, dayMeals = (state.health.meals || []).filter(m => m.date === selDate), totalKcal = dayMeals.reduce((a, b) => a + (Number(b.kcal) || 0), 0), slots = ["Kahvaltı", "Öğle", "Ara Öğün", "Akşam", "Gece Atıştırması"];
       document.getElementById("mealSummaryBar").innerHTML = `<div><strong>${escapeHTML(selDate)} Toplam:</strong> <span style="color:var(--ok);font-weight:800">${totalKcal} kcal</span></div><div class="muted">${slots.map(s => `${s}: ${dayMeals.filter(m => m.slot === s).reduce((a, b) => a + (Number(b.kcal) || 0), 0)}`).join(" • ")}</div>`;
-      document.getElementById("mealMenuList").innerHTML = dayMeals.length ? dayMeals.map(m => `<div class="health-row"><div><span class="wishos-badge">${escapeHTML(m.slot)}</span><strong>${escapeHTML(m.name)}</strong></div><div style="display:flex;align-items:center;gap:8px"><strong style="color:var(--legendary)">${m.kcal} kcal</strong><button type="button" class="btn danger" style="padding:3px 8px;font-size:11px" onclick="deleteMealEntry('${m.id}')">✕</button></div></div>`).join("") : `<div class="muted">Bu gün için menü kaydı yok.</div>`;
+      document.getElementById("mealMenuList").innerHTML = dayMeals.length ? dayMeals.map(m => `<div class="health-row"><div><span class="wishos-badge">${escapeHTML(m.slot)}</span><strong>${escapeHTML(m.name)}</strong></div><div style="display:flex;align-items:center;gap:8px"><strong style="color:var(--legendary)">${m.kcal} kcal</strong><button type="button" class="btn danger" style="padding:3px 8px;font-size:11px" onclick="deleteMealEntry('${m.id}')">✕</button></div></div>`).join("") : `<div class="muted"></div>`;
       const cups = Math.max(0, Number(state.health.waterByDate?.[selDate]) || 0), waterMl = cups * 250;
       document.getElementById("waterTrackerBox").innerHTML = `<div><strong style="font-size:14px">💧 Bugün İçilen Su (${escapeHTML(selDate)})</strong><div class="muted" style="font-size:12px">${cups} bardak • ${(waterMl / 1000).toFixed(2)} L (Hedef: 8 bardak / 2.00 L)</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn" onclick="stepWaterCups(-1)">-1</button><button type="button" class="btn primary" onclick="stepWaterCups(1)">+1 Bardak</button><button type="button" class="btn" onclick="resetWaterCups()">Sıfırla</button></div><div class="water-cups-row">${Array.from({ length: Math.max(8, cups) }, (_, i) => `<span class="water-cup-pill ${i < cups ? "filled" : ""}">💧 ${i + 1}</span>`).join("")}</div>`;
       const ym = selDate.slice(0, 7), [yy, mm] = ym.split("-").map(Number), daysInMonth = new Date(yy, mm, 0).getDate(), monthMap = {};
@@ -1807,21 +2076,160 @@ document.getElementById("cycleList").innerHTML = visibleCycles.length
       document.getElementById("mealMonthChart").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px"><strong style="font-size:13px">📊 Aylık Kalori Grafiği (${escapeHTML(ym)})</strong><span class="muted" style="font-size:11px">Toplam: ${monthTotal.toLocaleString("tr-TR")} kcal • Günlük Ort.: ${monthAvg.toLocaleString("tr-TR")} kcal</span></div><div class="meal-month-bars">${vals.map(v => `<div class="meal-day-col" title="${v.iso}: ${v.kcal} kcal"><div class="meal-day-fill" style="height:${v.kcal > 0 ? Math.max(6, Math.round((v.kcal / maxKcal) * 70)) : 2}px;opacity:${v.kcal > 0 ? 1 : 0.25}"></div><span class="meal-day-lbl">${v.day === 1 || v.day % 5 === 0 || v.day === daysInMonth ? v.day : ""}</span></div>`).join("")}</div>`;
     }
 
-    function syncSettingsLabels() { const t = document.documentElement.getAttribute("data-theme") || "dark", smBtn = document.getElementById("settingsMuteBtn"), stBtn = document.getElementById("settingsThemeBtn"), scBtn = document.getElementById("settingsClockBtn"), ssBtn = document.getElementById("settingsSidebarBtn"); if (smBtn) smBtn.firstChild.textContent = isMuted ? "🔇 Sessiz" : "🔊 Ses Açık"; if (stBtn) stBtn.firstChild.textContent = t === "dark" ? "☀️ Açık Tema" : "🌙 Koyu Tema"; if (scBtn) scBtn.firstChild.textContent = showTopClock ? "🕒 Üst Saat Açık" : "🕒 Üst Saat Kapalı"; if (ssBtn) ssBtn.firstChild.textContent = showProfileSidebar ? "📊 Sol Panel Açık" : "📊 Sol Panel Kapalı"; }
+   function getHiddenTabs() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(HIDDEN_TABS_KEY) || "[]");
+        if (!Array.isArray(arr)) return [];
+        return arr.filter(t => TOGGLEABLE_TABS.includes(t));
+      } catch { return []; }
+    }
+
+    function applyHiddenTabs(hiddenList) {
+      const hiddenSet = new Set((hiddenList || []).filter(t => TOGGLEABLE_TABS.includes(t)));
+      localStorage.setItem(HIDDEN_TABS_KEY, JSON.stringify([...hiddenSet]));
+      document.querySelectorAll("#tabs button[data-tab]").forEach(btn => {
+        const tab = btn.dataset.tab;
+        if (LOCKED_TABS.has(tab)) { btn.style.display = ""; return; }
+        btn.style.display = hiddenSet.has(tab) ? "none" : "";
+      });
+      TOGGLEABLE_TABS.forEach(tab => {
+        const badge = document.getElementById(`tabSwitch-${tab}`);
+        if (!badge) return;
+        const isOpen = !hiddenSet.has(tab);
+        badge.textContent = isOpen ? "Açık" : "Kapalı";
+        badge.classList.toggle("on", isOpen);
+      });
+      if (hiddenSet.has(activeTab)) switchTab("profile");
+    }
+
+    async function toggleTabVisibility(tab) {
+      if (!TOGGLEABLE_TABS.includes(tab)) return;
+      const hiddenSet = new Set(getHiddenTabs());
+      if (hiddenSet.has(tab)) hiddenSet.delete(tab); else hiddenSet.add(tab);
+      applyHiddenTabs([...hiddenSet]);
+      if (state) {
+        pushActivity(`🗂️ ${tab} sekmesi ${hiddenSet.has(tab) ? "kapatıldı" : "açıldı"}`, "system");
+        await storage.save(state);
+      }
+    }
+
+    function switchSettingsCat(cat) {
+      document.querySelectorAll(".settings-cat-btn").forEach(b => b.classList.toggle("active", b.dataset.settingsCat === cat));
+      document.querySelectorAll(".settings-panel").forEach(p => p.classList.toggle("active", p.id === `settings-cat-${cat}`));
+    }
+
+    function syncSettingsLabels() {
+      const t = document.documentElement.getAttribute("data-theme") || "dark";
+      const setBadge = (id, text, isOn) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = text;
+        el.classList.toggle("on", !!isOn);
+      };
+      setBadge("settingsMuteBadge", isMuted ? "Kapalı" : "Açık", !isMuted);
+      setBadge("settingsThemeBadge", t === "dark" ? "Koyu" : "Açık", false);
+      setBadge("settingsClockBadge", showTopClock ? "Açık" : "Kapalı", showTopClock);
+      setBadge("settingsSidebarBadge", showProfileSidebar ? "Açık" : "Kapalı", showProfileSidebar);
+      const streakBadge = document.getElementById("settingsStreakEmojiBadge");
+      if (streakBadge && state?.streak?.icon) streakBadge.textContent = state.streak.icon;
+      applyHiddenTabs(getHiddenTabs());
+    }
     function applyMute(m) { isMuted = !!m; localStorage.setItem(MUTE_KEY, isMuted ? "1" : "0"); syncSettingsLabels(); }
     function toggleMute() { applyMute(!isMuted); }
     function playAudioWithFallback(src, fallbackFreq = 520, volume = 0.76) { if (isMuted) return; const audio = new Audio(src); audio.volume = volume; audio.play().catch(() => { try { const ctx = new (window.AudioContext || window.webkitAudioContext)(), o = ctx.createOscillator(), g = ctx.createGain(); o.type = "triangle"; o.frequency.setValueAtTime(fallbackFreq, ctx.currentTime); o.frequency.exponentialRampToValueAtTime(fallbackFreq * 1.55, ctx.currentTime + 0.14); g.gain.setValueAtTime(Math.max(0.01, volume * 0.1), ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28); o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.29); } catch {} }); }
-    function playSteamSound(r = "common") { playAudioWithFallback(SOUND_MAP[r] || SOUND_MAP.default, r === "mythic" ? 820 : (r === "special" || r === "legendary") ? 660 : 520, 0.76); }
-    function playProgressSound() { playAudioWithFallback(SOUND_MAP.progress, 420, 0.55); }
-    function playUiClickSound() { playAudioWithFallback(SOUND_MAP.click, 380, 0.22); }
+   function playSteamSound(r = "common") { playAudioWithFallback(SOUND_MAP[r] || SOUND_MAP.default, r === "mythic" ? 820 : (r === "special" || r === "legendary") ? 660 : 520, 0.76); } function playProgressSound() { playAudioWithFallback(SOUND_MAP.progress, 420, 0.55); }
+    let lastUiClickAt = 0;
+    function playUiClickSound() {
+      const now = performance.now();
+      if (now - lastUiClickAt < 45) return;
+      lastUiClickAt = now;
+      playAudioWithFallback(SOUND_MAP.click, 380, 0.22);
+    }
     function applyTheme(t) { document.documentElement.setAttribute("data-theme", t); localStorage.setItem(THEME_KEY, t); syncSettingsLabels(); }
     function toggleTheme() { applyTheme((document.documentElement.getAttribute("data-theme") || "dark") === "dark" ? "light" : "dark"); }
-    function openSettingsModal() { syncSettingsLabels(); document.getElementById("settingsModal").classList.add("open"); }
+    function openSettingsModal() { syncSettingsLabels(); switchSettingsCat("general"); document.getElementById("settingsModal").classList.add("open"); }
     function closeSettingsModal() { document.getElementById("settingsModal").classList.remove("open"); }
 
     function updateClockOverlay() { const now = new Date(), p = n => String(n).padStart(2, "0"), timeStr = `${p(now.getHours())}:${p(now.getMinutes())}:${p(now.getSeconds())}`, dateStr = now.toLocaleDateString("tr-TR", { day: "2-digit", month: "long", year: "numeric", weekday: "long" }), shortDate = now.toLocaleDateString("tr-TR", { day: "2-digit", month: "short", year: "numeric" }); const topTime = document.getElementById("topbarTime"); if (topTime) topTime.textContent = timeStr; const topDate = document.getElementById("topbarDate"); if (topDate) topDate.textContent = shortDate; const overlayClock = document.getElementById("clockDisplay"); if (overlayClock) overlayClock.textContent = timeStr; const overlayDate = document.getElementById("clockDateDisplay"); if (overlayDate) overlayDate.textContent = dateStr; if (focusSessionStart) { const elapsed = Math.floor((Date.now() - focusSessionStart) / 1000), sessEl = document.getElementById("clockFocusSession"); if (sessEl) sessEl.textContent = `Bu oturum: ${Math.floor(elapsed / 60)} dk ${elapsed % 60} sn`; } renderFocusTodayCard(); }
     function openClockMode() { if (!focusSessionStart) focusSessionStart = Date.now(); updateClockOverlay(); document.getElementById("clockOverlay").classList.add("open"); startFocusStars(); }
     async function closeClockMode() { const overlay = document.getElementById("clockOverlay"); if (!overlay.classList.contains("open")) return; overlay.classList.remove("open"); stopFocusStars(); if (focusSessionStart) { const elapsed = Math.max(0, Math.floor((Date.now() - focusSessionStart) / 1000)); focusSessionStart = null; if (elapsed > 0) { const key = todayStr(); state.focusSecondsByDate[key] = (Number(state.focusSecondsByDate[key]) || 0) + elapsed; checkMilestoneAchievements(); await storage.save(state); render(); } } renderFocusTodayCard(); }
+    function formatStopwatchMs(ms) {
+  const safe = Math.max(0, Math.floor(ms));
+  const tenths = Math.floor((safe % 1000) / 100);
+  const totalSec = Math.floor(safe / 1000);
+  const h = Math.floor(totalSec / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
+  const p = n => String(n).padStart(2, "0");
+  return `${p(h)}:${p(m)}:${p(s)}.${tenths}`;
+}
+
+function renderStopwatchLaps() {
+  const el = document.getElementById("stopwatchLaps");
+  if (!el) return;
+  el.innerHTML = swLaps.map((t, i) => `<div class="stopwatch-lap-row"><span>Tur #${swLaps.length - i}</span><strong>${formatStopwatchMs(t)}</strong></div>`).join("");
+}
+
+function tickStopwatchFrame() {
+  const cur = swRunning ? swElapsedMs + (performance.now() - swStartPerf) : swElapsedMs;
+  const disp = document.getElementById("stopwatchDisplay");
+  if (disp) disp.textContent = formatStopwatchMs(cur);
+  if (swRunning) swRafId = requestAnimationFrame(tickStopwatchFrame);
+}
+
+function toggleStopwatchRun() {
+  const btn = document.getElementById("swStartBtn");
+  if (!swRunning) {
+    swRunning = true;
+    swStartPerf = performance.now();
+    if (btn) btn.textContent = "Duraklat";
+    swRafId = requestAnimationFrame(tickStopwatchFrame);
+  } else {
+    swElapsedMs += performance.now() - swStartPerf;
+    swRunning = false;
+    if (swRafId) cancelAnimationFrame(swRafId);
+    if (btn) btn.textContent = "Devam Et";
+    tickStopwatchFrame();
+  }
+}
+
+function lapStopwatch() {
+  const cur = swRunning ? swElapsedMs + (performance.now() - swStartPerf) : swElapsedMs;
+  if (cur <= 0) return;
+  swLaps.unshift(cur);
+  renderStopwatchLaps();
+}
+
+function resetStopwatch() {
+  swRunning = false;
+  swElapsedMs = 0;
+  swLaps = [];
+  if (swRafId) cancelAnimationFrame(swRafId);
+  const btn = document.getElementById("swStartBtn");
+  if (btn) btn.textContent = "Başlat";
+  renderStopwatchLaps();
+  tickStopwatchFrame();
+}
+
+function openStopwatchMode() {
+  document.getElementById("stopwatchOverlay").classList.add("open");
+  startStopwatchStars();
+  tickStopwatchFrame();
+}
+
+function closeStopwatchMode() {
+  const overlay = document.getElementById("stopwatchOverlay");
+  if (!overlay?.classList.contains("open")) return;
+  overlay.classList.remove("open");
+  stopStopwatchStars();
+  if (swRafId) cancelAnimationFrame(swRafId);
+  if (swRunning) {
+    swElapsedMs += performance.now() - swStartPerf;
+    swRunning = false;
+    const btn = document.getElementById("swStartBtn");
+    if (btn) btn.textContent = "Devam Et";
+  }
+}
     function openLogModal() { renderLogs(); document.getElementById("logModal").classList.add("open"); }
     function closeLogModal() { document.getElementById("logModal").classList.remove("open"); }
 
@@ -1928,9 +2336,27 @@ document.getElementById("cycleList").innerHTML = visibleCycles.length
         btn.textContent = full ? `Maks. Sayaç (${MAX_COUNTERS}/${MAX_COUNTERS})` : "+ Sayaç Ekle";
       });
     }
-    function renderCounters() { const html = buildCountersHTML(), el1 = document.getElementById("countdownList"), el2 = document.getElementById("questCountdownList"); if (el1) el1.innerHTML = html; if (el2) el2.innerHTML = html; const s = state.savings, banner = document.getElementById("questSavingsBanner"), extraPart = Number(s.extra) > 0 ? ` • 💱 ${s.extra} ${escapeHTML(s.extraLabel || "Ek")}` : ""; if (banner) banner.innerHTML = `<div><strong>🏦 Toplam Birikim:</strong> ${fmtTry(getTotalSavingsTry())}</div><div class="muted">💵 ${fmtTry(s.cash)} • 🪙 ${s.gram} gr • 🏅 ${s.quarter} çeyrek${extraPart}</div>`; syncCounterAddButtons(); }
-    function tickCountersOnly() { updateClockOverlay(); if (!state) return; state.counters.forEach(c => { const t = calcCountdown(c.targetIso), isShort = t.totalDays <= 29; document.querySelectorAll(`.countdown-card[data-cid="${c.id}"]`).forEach(card => { const mEl = card.querySelector('[data-part="months"]'); if (mEl) mEl.textContent = t.months; card.querySelector('[data-part="days"]').textContent = isShort ? t.totalDays : t.days; card.querySelector('[data-part="hours"]').textContent = String(t.hours).padStart(2, "0"); card.querySelector('[data-part="minutes"]').textContent = String(t.minutes).padStart(2, "0"); card.querySelector('[data-part="seconds"]').textContent = String(t.seconds).padStart(2, "0"); }); }); }
-    function renderCounterColorSwatches() { document.getElementById("counterColorSwatches").innerHTML = COUNTER_COLORS.map(hex => `<button type="button" class="color-swatch ${draftCounterColor === hex ? "active" : ""}" style="background:${hex}" onclick="pickCounterColor('${hex}')"></button>`).join(""); }
+   function renderCounters() {
+      const html = buildCountersHTML(), el1 = document.getElementById("countdownList");
+      if (el1) el1.innerHTML = html;
+      syncCounterAddButtons();
+    }
+   function tickCountersOnly() {
+    if (pruneQuestGrace() && activeTab === "quests") renderQuests();
+  updateClockOverlay();
+  if (syncExpiredQuests()) renderQuests();
+  (state.counters || []).forEach(c => {
+    const t = calcCountdown(c.targetIso), isShort = t.totalDays <= 29;
+    document.querySelectorAll(`.countdown-card[data-cid="${c.id}"]`).forEach(card => {
+      const mEl = card.querySelector('[data-part="months"]');
+      if (mEl) mEl.textContent = t.months;
+      card.querySelector('[data-part="days"]').textContent = isShort ? t.totalDays : t.days;
+      card.querySelector('[data-part="hours"]').textContent = String(t.hours).padStart(2, "0");
+      card.querySelector('[data-part="minutes"]').textContent = String(t.minutes).padStart(2, "0");
+      card.querySelector('[data-part="seconds"]').textContent = String(t.seconds).padStart(2, "0");
+    });
+  });
+} function renderCounterColorSwatches() { document.getElementById("counterColorSwatches").innerHTML = COUNTER_COLORS.map(hex => `<button type="button" class="color-swatch ${draftCounterColor === hex ? "active" : ""}" style="background:${hex}" onclick="pickCounterColor('${hex}')"></button>`).join(""); }
     function pickCounterColor(hex) { draftCounterColor = hex; renderCounterColorSwatches(); }
     function updateCounterLogoPreview() { const prev = document.getElementById("cLogoPreview"), icon = (document.getElementById("cIcon").value || "⏳").trim(); prev.innerHTML = isValidImageSrc(draftCounterImage) ? `<img src="${draftCounterImage}" alt="" />` : escapeHTML(icon.length > 4 ? "⏳" : icon); document.getElementById("btnClearCounterImg").style.display = draftCounterImage ? "inline-flex" : "none"; }
     function clearCounterImage() { draftCounterImage = ""; document.getElementById("cImage").value = ""; document.getElementById("cImageLabel").textContent = "Resim seçilmezse emoji kullanılır."; updateCounterLogoPreview(); }
@@ -1964,26 +2390,58 @@ document.getElementById("cycleList").innerHTML = visibleCycles.length
     async function addListItem() {
       const kind = document.getElementById("listKind").value, title = document.getElementById("listTitle").value.trim(), share = document.getElementById("listShare").value, status = document.getElementById("listStatus").value, rating = document.getElementById("listRating").value, note = document.getElementById("listNote").value.trim(), sharedNote = share === "Ortak" ? document.getElementById("listSharedNote").value.trim() : "";
       if (!title) return document.getElementById("listTitle").focus();
+      if (!Array.isArray(state.lists[kind])) state.lists[kind] = [];
       state.lists[kind].unshift({ id: "l_" + Date.now(), title, share, status, rating, meta: "", note, sharedNote, date: todayStr() });
       document.getElementById("listTitle").value = ""; document.getElementById("listNote").value = ""; document.getElementById("listSharedNote").value = ""; document.getElementById("listRating").value = "";
       pushActivity(`📚 Listeye eklendi: "${title}" (${share})`, "system");
+      const filterEl = document.getElementById("listStatusFilter");
+      if (filterEl) filterEl.value = status;
       await storage.save(state); renderLists();
     }
+
+    async function deleteCustomCategory(key) {
+  const cat = (state.customListCategories || []).find(c => c.key === key);
+  if (!cat) return;
+  if (!confirm(`"${cat.label}" kategorisi ve içindeki kayıtlar silinsin mi?`)) return;
+  const snapshot = structuredClone(state);
+  state.customListCategories = (state.customListCategories || []).filter(c => c.key !== key);
+  delete state.lists[key];
+  await storage.save(state);
+  renderLists();
+  showUndoToast(`"${cat.label}" kategorisi silindi`, snapshot);
+}
     async function moveListItem(kind, id, dir) { const arr = state.lists[kind] || [], idx = arr.findIndex(x => x.id === id); if (idx < 0) return; const next = idx + dir; if (next < 0 || next >= arr.length) return; [arr[idx], arr[next]] = [arr[next], arr[idx]]; await storage.save(state); renderLists(); }
     async function deleteListItem(kind, id) { const snapshot = structuredClone(state), item = (state.lists[kind] || []).find(x => x.id === id); if (!item) return; state.lists[kind] = state.lists[kind].filter(x => x.id !== id); await storage.save(state); showUndoToast(`"${item.title}" silindi`, snapshot); renderLists(); }
-    function renderLists() {
-      const q = (document.getElementById("listSearch")?.value || "").toLowerCase(), st = document.getElementById("listStatusFilter")?.value || "Tamamlandı";
-      const draw = (kind, elId, countId) => {
-        const all = state.lists[kind] || [], items = all.filter(x => (x.status || "Tamamlandı") === st && (!q || x.title.toLowerCase().includes(q) || (x.note || "").toLowerCase().includes(q) || (x.sharedNote || "").toLowerCase().includes(q)));
-        document.getElementById(countId).textContent = String(items.length);
-        document.getElementById(elId).innerHTML = items.length ? items.map((x, i) => {
-          const isUrl = /^https?:\/\//i.test(x.title.trim()), titleHTML = isUrl ? `<a href="${escapeHTML(x.title.trim())}" target="_blank" rel="noopener" style="color:var(--rare);text-decoration:none">${escapeHTML(x.title.trim())}</a>` : escapeHTML(x.title);
-          const sharedLine = (x.share === "Ortak" && x.sharedNote) ? `<div class="muted" style="font-size:11px;margin-top:3px">💬 Ortak Not: ${escapeHTML(x.sharedNote)}</div>` : "";
-          return `<div class="list-item-card"><div style="min-width:0;flex:1"><div class="list-item-title">${titleHTML}</div><div class="list-item-meta"><span class="list-share-pill">${escapeHTML(x.share || "Tek")}</span><span>${escapeHTML(x.status || "Tamamlandı")}</span>${x.rating ? `<span class="list-score-pill">⭐ ${escapeHTML(x.rating)}/10</span>` : ""}</div>${x.note ? `<div class="list-item-note">${escapeHTML(x.note)}</div>` : ""}${sharedLine}</div><div style="display:flex;flex-direction:column;gap:3px">${kind === "videos" ? `<button type="button" class="btn" style="padding:2px 6px;font-size:10px" ${i === 0 ? "disabled" : ""} onclick="moveListItem('${kind}','${x.id}',-1)">↑</button><button type="button" class="btn" style="padding:2px 6px;font-size:10px" ${i === items.length - 1 ? "disabled" : ""} onclick="moveListItem('${kind}','${x.id}',1)">↓</button>` : ""}<button type="button" class="btn danger" style="padding:3px 7px;font-size:11px" onclick="deleteListItem('${kind}','${x.id}')">✕</button></div></div>`;
-        }).join("") : `<div class="muted">Bu durumda kayıt yok.</div>`;
-      };
-      draw("movies", "listMovies", "listMoviesCount"); draw("books", "listBooks", "listBooksCount"); draw("videos", "listVideos", "listVideosCount"); draw("games100", "listGames100", "listGames100Count");
-    }
+  function renderLists() {
+  syncListKindSelect();
+  syncCreateCategoryButton();
+  const q = (document.getElementById("listSearch")?.value || "").toLowerCase();
+  const st = document.getElementById("listStatusFilter")?.value || "Tamamlandı";
+  const cats = getAllListCategories();
+  const container = document.getElementById("listsGridContainer");
+  if (!container) return;
+
+  container.innerHTML = cats.map(cat => {
+    const all = Array.isArray(state.lists[cat.key]) ? state.lists[cat.key] : [];
+    const items = all.filter(x =>
+      (x.status || "Tamamlandı") === st &&
+      (!q || x.title.toLowerCase().includes(q) || (x.note || "").toLowerCase().includes(q) || (x.sharedNote || "").toLowerCase().includes(q))
+    );
+    const cardsHTML = items.length ? items.map((x, i) => {
+    
+      const isUrl = /^https?:\/\//i.test(x.title.trim());
+      const titleHTML = isUrl ? `<a href="${escapeHTML(x.title.trim())}" target="_blank" rel="noopener" style="color:var(--rare);text-decoration:none">${escapeHTML(x.title.trim())}</a>` : escapeHTML(x.title);
+      const sharedLine = (x.share === "Ortak" && x.sharedNote) ? `<div class="muted" style="font-size:11px;margin-top:3px">💬 Ortak Not: ${escapeHTML(x.sharedNote)}</div>` : "";
+      return `<div class="list-item-card"><div style="min-width:0;flex:1"><div class="list-item-title">${titleHTML}</div><div class="list-item-meta"><span class="list-share-pill">${escapeHTML(x.share || "Tek")}</span><span>${escapeHTML(x.status || "Tamamlandı")}</span>${x.rating ? `<span class="list-score-pill">⭐ ${escapeHTML(x.rating)}/10</span>` : ""}</div>${x.note ? `<div class="list-item-note">${escapeHTML(x.note)}</div>` : ""}${sharedLine}</div><div style="display:flex;flex-direction:column;gap:3px">${cat.key === "videos" ? `<button type="button" class="btn" style="padding:2px 6px;font-size:10px" ${i === 0 ? "disabled" : ""} onclick="moveListItem('${cat.key}','${x.id}',-1)">↑</button><button type="button" class="btn" style="padding:2px 6px;font-size:10px" ${i === items.length - 1 ? "disabled" : ""} onclick="moveListItem('${cat.key}','${x.id}',1)">↓</button>` : ""}<button type="button" class="btn danger" style="padding:3px 7px;font-size:11px" onclick="deleteListItem('${cat.key}','${x.id}')">✕</button></div></div>`;
+    }).join("") : `<div class="muted"></div>`;
+
+    const delCatBtn = !cat.builtIn
+      ? `<button type="button" class="btn danger" style="padding:2px 6px;font-size:10px" title="Kategoriyi sil" onclick="deleteCustomCategory('${cat.key}')">✕</button>`
+      : "";
+
+    return `<div class="card" style="margin:0"><h3 class="quest-head"><span>${escapeHTML(cat.icon)} ${escapeHTML(cat.label)}</span><span style="display:flex;align-items:center;gap:4px"><span class="quest-badge">${items.length}</span>${delCatBtn}</span></h3><div>${cardsHTML}</div></div>`;
+  }).join("");
+}
 
     async function addVaultTx() { const type = document.getElementById("vaultType").value, amount = Number(document.getElementById("vaultAmount").value), category = document.getElementById("vaultCategory").value, note = document.getElementById("vaultNote").value.trim(); if (!Number.isFinite(amount) || amount <= 0) return document.getElementById("vaultAmount").focus(); state.vault.unshift({ id: "v_" + Date.now(), type, amount, category, note, date: todayStr() }); document.getElementById("vaultAmount").value = ""; document.getElementById("vaultNote").value = ""; pushActivity(`💰 Kasa: ${type === "income" ? "+" : "-"}${fmtTry(amount)} (${category})`, "system"); await storage.save(state); renderVault(); }
     async function deleteVaultTx(id) { const snapshot = structuredClone(state), item = state.vault.find(x => x.id === id); if (!item) return; state.vault = state.vault.filter(x => x.id !== id); await storage.save(state); showUndoToast(`Kasa kaydı silindi (${fmtTry(item.amount)})`, snapshot); renderVault(); }
@@ -2045,7 +2503,7 @@ document.getElementById("cycleList").innerHTML = visibleCycles.length
       const barBox = document.getElementById("vaultCategoryBarBox");
       if (barBox) {
         if (entries.length && monthExp > 0) barBox.innerHTML = `<div class="muted" style="font-size:11px;font-weight:700">Bu Ay Kategori Dağılımı</div><div class="vault-cat-bar">${entries.map(([k, v]) => `<div style="width:${(v / monthExp) * 100}%;background:${catColors[k] || "#38bdf8"}" title="${escapeHTML(k)}: ${fmtTry(v)}"></div>`).join("")}</div><div class="vault-cat-legend">${entries.map(([k, v]) => `<span><strong style="color:${catColors[k] || "#38bdf8"}">●</strong> ${escapeHTML(k)} ${fmtTry(v)}</span>`).join("")}</div>`;
-        else barBox.innerHTML = `<div class="muted" style="font-size:11px">Bu ay henüz kategori gideri yok.</div>`;
+        else barBox.innerHTML = `<div class="muted" style="font-size:11px"></div>`;
       }
 
       const filter = document.getElementById("vaultFilterType")?.value || "all";
@@ -2055,26 +2513,12 @@ document.getElementById("cycleList").innerHTML = visibleCycles.length
       if (vaultListEl) {
         vaultListEl.innerHTML = visibleRows.length
           ? visibleRows.map(tx => `<div class="tx-row ${tx.type}"><div style="min-width:0;flex:1"><strong>${escapeHTML(tx.category || "Diğer")}</strong><span class="muted" style="margin-left:8px">${escapeHTML(tx.date || "")}</span>${tx.note ? `<div class="muted" style="margin-top:2px">${escapeHTML(tx.note)}</div>` : ""}</div><div style="display:flex;align-items:center;gap:10px"><span class="tx-amt ${tx.type}">${tx.type === "income" ? "+" : "-"}${fmtTry(tx.amount)}</span><button type="button" class="btn danger" style="padding:3px 8px;font-size:11px" onclick="deleteVaultTx('${tx.id}')">✕</button></div></div>`).join("")
-          : `<div class="muted">Bu ay kasa işlemi yok.</div>`;
+          : `<div class="muted"></div>`;
       }
 
       const debts = (Array.isArray(state.debts) ? state.debts : []).filter(d => (d.date || "").startsWith(monthPrefix));
       const oweTotal = debts.filter(d => d.kind === "owe" && !d.settled).reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
       const recTotal = debts.filter(d => d.kind === "receivable" && !d.settled).reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
-      const summaryEl = document.getElementById("debtSummary");
-      if (summaryEl) {
-        summaryEl.innerHTML = `<div class="vault-kpi"><span class="muted">Borcum</span><strong style="color:var(--danger)">-${fmtTry(oweTotal)}</strong></div><div class="vault-kpi"><span class="muted">Alacağım</span><strong style="color:var(--ok)">+${fmtTry(recTotal)}</strong></div>`;
-      }
-      const listEl = document.getElementById("debtList");
-      if (listEl) {
-        const visibleDebts = debts.slice(0, MAX_HISTORY_RECORDS);
-        listEl.innerHTML = visibleDebts.length
-          ? visibleDebts.map(d => {
-              const isRec = d.kind === "receivable";
-              return `<div class="debt-row ${isRec ? "receivable" : ""} ${d.settled ? "settled" : ""}"><div style="min-width:0;flex:1"><strong>${escapeHTML(d.person)}</strong><span class="muted" style="margin-left:6px">${escapeHTML(d.date || "")}</span><div class="muted" style="font-size:12px">${isRec ? "Alacağım (+)" : "Borcum (-)"}${d.note ? ` • ${escapeHTML(d.note)}` : ""}</div></div><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><strong style="color:${isRec ? "var(--ok)" : "var(--danger)"}">${isRec ? "+" : "-"}${fmtTry(d.amount)}</strong><button type="button" class="btn" style="padding:3px 7px;font-size:11px" onclick="toggleDebtSettled('${d.id}')">${d.settled ? "Aç" : "Kapat"}</button><button type="button" class="btn danger" style="padding:3px 7px;font-size:11px" onclick="deleteDebtItem('${d.id}')">✕</button></div></div>`;
-            }).join("")
-          : `<div class="muted">Bu ay borç veya alacak kaydı yok.</div>`;
-      }
       const sav = state.savings || {};
       const extraLabel = sav.extraLabel || "USD";
       const extraOpt = document.getElementById("savAssetExtraOption");
@@ -2090,7 +2534,7 @@ document.getElementById("cycleList").innerHTML = visibleCycles.length
       if (extraRateEl && document.activeElement !== extraRateEl) extraRateEl.value = sav.rateExtra ?? 0;
 
       const assetsKpisEl = document.getElementById("savingsAssetsKpis");
-      if (assetsKpisEl) {
+     if (assetsKpisEl) {
         assetsKpisEl.innerHTML = `
           <div class="vault-kpi"><span class="muted">Toplam Birikim (₺)</span><strong style="color:var(--legendary)">${fmtTry(getTotalSavingsTry())}</strong></div>
           <div class="vault-kpi"><span class="muted">💵 TL Para</span><strong>${fmtTry(sav.cash || 0)}</strong></div>
@@ -2099,6 +2543,17 @@ document.getElementById("cycleList").innerHTML = visibleCycles.length
           <div class="vault-kpi"><span class="muted">💱 ${escapeHTML(extraLabel)}</span><strong>${Number(sav.extra) || 0}</strong></div>
         `;
       }
+
+      const debtSummaryEl = document.getElementById("debtSummary");
+      if (debtSummaryEl) {
+        debtSummaryEl.innerHTML = `<div class="vault-kpi"><span class="muted">Borcum</span><strong style="color:var(--danger)">-${fmtTry(oweTotal)}</strong></div><div class="vault-kpi"><span class="muted">Alacağım</span><strong style="color:var(--ok)">+${fmtTry(recTotal)}</strong></div>`;
+      }
+      const debtListEl = document.getElementById("debtList");
+      if (debtListEl) {
+        debtListEl.innerHTML = debts.length
+          ? debts.map(d => `<div class="debt-row ${d.kind === "receivable" ? "receivable" : ""} ${d.settled ? "settled" : ""}"><div style="min-width:0;flex:1"><strong>${escapeHTML(d.person)}</strong><span class="muted" style="margin-left:6px">${escapeHTML(d.date || "")}</span>${d.note ? `<div class="muted" style="font-size:12px">${escapeHTML(d.note)}</div>` : ""}</div><div style="display:flex;align-items:center;gap:6px"><strong style="color:${d.kind === "receivable" ? "var(--ok)" : "var(--danger)"}">${d.kind === "receivable" ? "+" : "-"}${fmtTry(d.amount)}</strong><button type="button" class="btn" style="padding:3px 7px;font-size:11px" onclick="toggleDebtSettled('${d.id}')">${d.settled ? "Geri Al" : "Ödendi"}</button><button type="button" class="btn danger" style="padding:3px 7px;font-size:11px" onclick="deleteDebtItem('${d.id}')">✕</button></div></div>`).join("")
+          : `<div class="muted"></div>`;
+      }
       
       const savHistEl = document.getElementById("savingsHistory");
       if (savHistEl) {
@@ -2106,7 +2561,7 @@ document.getElementById("cycleList").innerHTML = visibleCycles.length
         const monthSav = (state.savings.history || []).filter(h => (h.date || "").startsWith(monthPrefix)).slice(0, MAX_HISTORY_RECORDS);
         savHistEl.innerHTML = monthSav.length
           ? monthSav.map(h => `<div class="tx-row ${h.action === "add" ? "income" : "expense"}"><div style="min-width:0;flex:1"><strong>${escapeHTML(labels[h.asset] || h.asset)}</strong><span class="muted" style="margin-left:8px">${escapeHTML(h.date || "")}</span>${h.note ? `<div class="muted" style="margin-top:2px">${escapeHTML(h.note)}</div>` : ""}</div><div style="display:flex;align-items:center;gap:10px"><span class="tx-amt ${h.action === "add" ? "income" : "expense"}">${h.action === "add" ? "+" : "-"}${h.amount}</span><button type="button" class="btn danger" style="padding:3px 8px;font-size:11px" onclick="deleteSavingsTx('${h.id}')">✕</button></div></div>`).join("")
-          : `<div class="muted">Bu ay birikim hareketi yok.</div>`;
+          : `<div class="muted"></div>`;
       }
     }
       function renderProfileMiniLog() { const el = document.getElementById("profileMiniLog"); if (!el) return; const list = state.activity.slice(0, 5); el.innerHTML = list.length ? list.map(x => { const cls = x.badgeKind === "special" ? "special" : (x.badgeKind === "mythic" ? "mythic" : (x.type === "achievement" ? "ach" : (x.type === "quest" ? "quest" : ""))); return `<div class="mini-log-item ${cls}"><div>${escapeHTML(x.text)}</div><div class="mini-log-time"><span>${escapeHTML(x.time)}</span>${x.nightOwl ? `<span class="night-pill">🦉 Gece Kuşu</span>` : ""}</div></div>`; }).join("") : `<div class="muted">Henüz başarım veya hedef hareketi yok.</div>`; }
@@ -2122,55 +2577,59 @@ document.getElementById("cycleList").innerHTML = visibleCycles.length
     async function saveEnergyModal() { state.energy = draftEnergy; pushActivity(`${ENERGY_META[draftEnergy].icon} Enerji seviyesi güncellendi: ${draftEnergy}/5`, "system"); await storage.save(state); closeEnergyModal(); renderProfile(); renderQuests(); }
 
     function renderSetAndRarityBadges() {
-      
-      const unlocked = state.achievements.filter(isUnlocked), rarePlus = unlocked.filter(a => !a.isMilestone && a.rarity !== "common").length, doneQuests = state.quests.filter(q => q.done).length, journalCount = Object.keys(state.journal || {}).length, sets = [];
-      const catRareCounts = {}; for (const a of unlocked) { if (a.isMilestone || a.rarity === "common") continue; const cat = a.category || "Genel"; catRareCounts[cat] = (catRareCounts[cat] || 0) + 1; }
+      const unlocked = state.achievements.filter(isUnlocked);
+      const rarePlus = unlocked.filter(a => !a.isMilestone && a.rarity !== "common").length;
+      const doneQuests = (state.quests || []).filter(q => q.done).length;
+      const journalCount = getJournalEntries().length;
+      const sets = [];
+
+      const catRareCounts = {};
+      for (const a of unlocked) {
+        if (a.isMilestone || a.rarity === "common") continue;
+        const cat = a.category || "Genel";
+        catRareCounts[cat] = (catRareCounts[cat] || 0) + 1;
+      }
       for (const [cat, cnt] of Object.entries(catRareCounts)) {
-  if (cnt >= 50) sets.push({ cls: "gold", text: `👑 ${cat} Ustası (${cnt} Nadir+)` });
-  else if (cnt >= 25) sets.push({ cls: "gold", text: `🏅 ${cat} Seti (${cnt} Nadir+)` });
-}
-// ne zaman kayıt oldugu tarih rozeti 
-const parts = (state.profile.joinedAt || todayStr()).split("-");
-const joinedLabel = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : state.profile.joinedAt;
-document.getElementById("setBadgesRow").innerHTML = `<span class="set-badge">📅 ${escapeHTML(joinedLabel)}</span>` + sets.map(s => `<span class="set-badge ${s.cls}">${escapeHTML(s.text)}</span>`).join("");
- // nadir başarım üstü rozetleri:
+        if (cnt >= 50) sets.push({ cls: "gold", text: `👑 ${cat} Ustası (${cnt} Nadir+)` });
+        else if (cnt >= 25) sets.push({ cls: "gold", text: `🏅 ${cat} Seti (${cnt} Nadir+)` });
+      }
 
       if (rarePlus >= 1000) sets.push({ cls: "purple", text: "🌳 Yüce Wishope" });
-else if (rarePlus >= 600) sets.push({ cls: "coral", text: "🔥 Mitik Koleksiyoner" });
-else if (rarePlus >= 400) sets.push({ cls: "cyan", text: "💠 Kadim Koleksiyoncu" });
-else if (rarePlus >= 250) sets.push({ cls: "pink", text: "🌟 Adanmış Koleksiyoncu" });
-else if (rarePlus >= 150) sets.push({ cls: "purple", text: "🏆 Yüce Koleksiyoner" });
-else if (rarePlus >= 100) sets.push({ cls: "pink", text: "👑 Üstat Koleksiyoncu" });
-else if (rarePlus >= 50) sets.push({ cls: "purple", text: "🔮 Tecrübeli Koleksiyoncu" });
-else if (rarePlus >= 25) sets.push({ cls: "gold", text: "💎 Gurme Koleksiyoncu" });
-else if (rarePlus >= 5) sets.push({ cls: "emerald", text: "✨ Acemi Koleksiyoner" });
-else if (rarePlus >= 0) sets.push({ cls: "coral", text: "🪁 Yeni Başlangıç" });
-
- // görev tamamlama rozetleri:
+      else if (rarePlus >= 600) sets.push({ cls: "coral", text: "🔥 Mitik Koleksiyoner" });
+      else if (rarePlus >= 400) sets.push({ cls: "cyan", text: "💠 Kadim Koleksiyoncu" });
+      else if (rarePlus >= 250) sets.push({ cls: "pink", text: "🌟 Adanmış Koleksiyoncu" });
+      else if (rarePlus >= 150) sets.push({ cls: "purple", text: "🏆 Yüce Koleksiyoner" });
+      else if (rarePlus >= 100) sets.push({ cls: "pink", text: "👑 Üstat Koleksiyoncu" });
+      else if (rarePlus >= 50) sets.push({ cls: "purple", text: "🔮 Tecrübeli Koleksiyoncu" });
+      else if (rarePlus >= 25) sets.push({ cls: "gold", text: "💎 Gurme Koleksiyoncu" });
+      else if (rarePlus >= 5) sets.push({ cls: "emerald", text: "✨ Acemi Koleksiyoner" });
+      else sets.push({ cls: "coral", text: "🪁 Yeni Başlangıç" });
 
       if (doneQuests >= 1000) sets.push({ cls: "purple", text: "🌌 Kader Mimanı" });
-else if (doneQuests >= 750) sets.push({ cls: "pink", text: "☄️ Zaman Bükücü" });
-else if (doneQuests >= 500) sets.push({ cls: "coral", text: "🐉 Efsane Avcısı" });
-else if (doneQuests >= 350) sets.push({ cls: "purple", text: "🧭 Rota Ustası" });
-else if (doneQuests >= 200) sets.push({ cls: "gold", text: "🏹 Tam İsabet" });
-else if (doneQuests >= 100) sets.push({ cls: "cyan", text: "⚙️ Saat Gibi" });
-else if (doneQuests >= 50) sets.push({ cls: "emerald", text: "🧲 Odak Mıknatısı" });
-else if (doneQuests >= 25) sets.push({ cls: "gold", text: "🪁 Rüzgârı Yakalayan" });
-else if (doneQuests >= 10) sets.push({ cls: "cyan", text: "⚡ Hedefe Sadık" });
-
-// günlük yazma rozetleri:
+      else if (doneQuests >= 750) sets.push({ cls: "pink", text: "☄️ Zaman Bükücü" });
+      else if (doneQuests >= 500) sets.push({ cls: "coral", text: "🐉 Efsane Avcısı" });
+      else if (doneQuests >= 350) sets.push({ cls: "purple", text: "🧭 Rota Ustası" });
+      else if (doneQuests >= 200) sets.push({ cls: "gold", text: "🏹 Tam İsabet" });
+      else if (doneQuests >= 100) sets.push({ cls: "cyan", text: "⚙️ Saat Gibi" });
+      else if (doneQuests >= 50) sets.push({ cls: "emerald", text: "🧲 Odak Mıknatısı" });
+      else if (doneQuests >= 25) sets.push({ cls: "gold", text: "🪁 Rüzgârı Yakalayan" });
+      else if (doneQuests >= 10) sets.push({ cls: "cyan", text: "⚡ Hedefe Sadık" });
 
       if (journalCount >= 1000) sets.push({ cls: "purple", text: "🕯️ Sonsuz Arşiv" });
-else if (journalCount >= 750) sets.push({ cls: "pink", text: "📜 Zamanın Katibi" });
-else if (journalCount >= 500) sets.push({ cls: "coral", text: "🪶 Anı Dokumacısı" });
-else if (journalCount >= 350) sets.push({ cls: "purple", text: "🏛️ Kendi Destanını Yazan" });
-else if (journalCount >= 200) sets.push({ cls: "gold", text: "🗝️ Hafıza Bekçisi" });
-else if (journalCount >= 100) sets.push({ cls: "cyan", text: "✒️ Mürekkep Ustası" });
-else if (journalCount >= 50) sets.push({ cls: "emerald", text: "🌿 Satır Arası" });
-else if (journalCount >= 25) sets.push({ cls: "gold", text: "📖 Sayfa Çeviren" });
-else if (journalCount >= 10) sets.push({ cls: "cyan", text: "📓 Yazar" });
+      else if (journalCount >= 750) sets.push({ cls: "pink", text: "📜 Zamanın Katibi" });
+      else if (journalCount >= 500) sets.push({ cls: "coral", text: "🪶 Anı Dokumacısı" });
+      else if (journalCount >= 350) sets.push({ cls: "purple", text: "🏛️ Kendi Destanını Yazan" });
+      else if (journalCount >= 200) sets.push({ cls: "gold", text: "🗝️ Hafıza Bekçisi" });
+      else if (journalCount >= 100) sets.push({ cls: "cyan", text: "✒️ Mürekkep Ustası" });
+      else if (journalCount >= 50) sets.push({ cls: "emerald", text: "🌿 Satır Arası" });
+      else if (journalCount >= 25) sets.push({ cls: "gold", text: "📖 Sayfa Çeviren" });
+      else if (journalCount >= 10) sets.push({ cls: "cyan", text: "📓 Yazar" });
 
-    
+      const parts = (state.profile.joinedAt || todayStr()).split("-");
+      const joinedLabel = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : state.profile.joinedAt;
+      const badgesHTML = `<span class="set-badge">📅 ${escapeHTML(joinedLabel)}</span>` + sets.map(s => `<span class="set-badge ${s.cls}">${escapeHTML(s.text)}</span>`).join("");
+      document.getElementById("setBadgesRow").innerHTML = badgesHTML;
+
       const unlockedPool = state.achievements.filter(isUnlocked), total = Math.max(1, unlockedPool.length), keys = ["common", "rare", "epic", "legendary", "mythic", "special"], colors = { common: "var(--common)", rare: "var(--rare)", epic: "var(--epic)", legendary: "var(--legendary)", mythic: "var(--mythic)", special: "#f8fafc" }, counts = Object.fromEntries(keys.map(k => [k, unlockedPool.filter(a => a.rarity === k).length]));
       document.getElementById("rarityDistBox").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="muted" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px">Nadirlik Dağılımı</span><span class="muted" style="font-size:11px">Kazanılan: ${unlockedPool.length}</span></div><div class="rarity-dist-bar">${keys.map(k => `<div style="width:${(counts[k] / total) * 100}%;background:${colors[k]}" title="${RARITY_LABELS[k]}: ${counts[k]}"></div>`).join("")}</div><div class="rarity-dist-legend">${keys.map(k => `<span title="${RARITY_LABELS[k]}: ${counts[k]}"><strong style="color:${colors[k]};font-size:14px">●</strong> ${counts[k]}</span>`).join("")}</div>`;
     }
@@ -2195,17 +2654,16 @@ else if (journalCount >= 10) sets.push({ cls: "cyan", text: "📓 Yazar" });
       document.getElementById("xpFill").style.width = `${lv.pct}%`;
       document.getElementById("xpText").textContent = `Seviye ${lv.level} • ${lv.into} / ${lv.step} XP • Toplam ${state.profile.xp} XP`;
 
-      const regularAchs = state.achievements.filter(a => !a.isMilestone);
-      const unlockedRegular = regularAchs.filter(isUnlocked);
-      const unlockedCount = unlockedRegular.length;
-      const lockedCount = Math.max(0, regularAchs.length - unlockedCount);
+      const allAchs = state.achievements || [];
+      const unlockedCount = allAchs.filter(isUnlocked).length;
+      const totalAchCount = allAchs.length;
       const completedQuests = state.quests.filter(q => q.done).length;
       const energy = getLatestEnergy().energy, eMeta = ENERGY_META[energy] || ENERGY_META[3];
-      const completionPct = regularAchs.length ? Math.round((unlockedCount / regularAchs.length) * 100) : 0;
-      const mythicCount = unlockedRegular.filter(a => a.rarity === "mythic").length;
+      const completionPct = totalAchCount ? Math.round((unlockedCount / totalAchCount) * 100) : 0;
+      const mythicCount = allAchs.filter(a => isUnlocked(a) && a.rarity === "mythic").length;
 
       document.getElementById("statsStrip").innerHTML = `
-        <div class="stat"><span class="muted">Başarımlar (Açılan/Açılmayan)</span><strong>${unlockedCount} / ${lockedCount}</strong></div>
+        <div class="stat"><span class="muted">Başarımlar</span><strong>${unlockedCount} / ${totalAchCount}</strong></div>
         <div class="stat"><span class="muted">${escapeHTML(state.streak?.icon || "🔥")} Seri</span><strong>${state.streak.count} gün</strong></div>
         <div class="stat"><span class="muted">Tamamlanan Hedef</span><strong>${completedQuests}</strong></div>
         <button type="button" class="stat energy-slot-btn" onclick="openEnergyModal()" title="Enerji seviyesini değiştirmek için tıkla"><span class="muted">${eMeta.icon} Enerji</span><strong>${eMeta.label}</strong></button>
@@ -2215,18 +2673,19 @@ else if (journalCount >= 10) sets.push({ cls: "cyan", text: "📓 Yazar" });
       const bars = (state.xpHistory || []).slice(-7), maxBar = Math.max(1, ...bars.map(b => b.xp));
       const barsHTML = bars.length ? bars.map(b => `<div class="wishos-xp-bar" style="height:${Math.max(12, Math.round((b.xp / maxBar) * 100))}%" title="${b.date}: +${b.xp} XP"></div>`).join("") : `<div class="muted">Henüz XP kaydı yok.</div>`;
       const showcaseTilesHTML = Array.from({ length: SHOWCASE_SLOTS }, (_, i) => { const achId = state.profile.showcase[i] || "", ach = achId ? state.achievements.find(a => a.id === achId && isUnlocked(a)) : null; if (ach) return `<button type="button" class="showcase-tile filled" data-rarity="${ach.rarity}" title="${escapeHTML(getAchDisplayTitle(ach))}" onclick="openShowcasePicker(${i})"><div class="ach-icon">${renderAchLogoHTML(ach)}</div></button>`; return `<button type="button" class="showcase-tile" title="Slot ${i + 1} — Başarım ekle" onclick="openShowcasePicker(${i})"><span class="showcase-plus">+</span></button>`; }).join("");
-      document.getElementById("wishosStatsShowcase").innerHTML = `
+    document.getElementById("wishosStatsShowcase").innerHTML = ` 
         <div class="wishos-stats-strip">
           <div class="wishos-stat-card"><div class="muted">Toplam XP</div><div class="wishos-stat-val">${state.profile.xp}</div></div>
-          <div class="wishos-stat-card"><div class="muted">Tamamlama</div><div class="wishos-stat-val">%${completionPct}</div></div>
+          <div class="wishos-stat-card"><div class="muted">Tamamlama Oranı</div><div class="wishos-stat-val">%${completionPct}</div></div>
           <div class="wishos-stat-card"><div class="muted">Mitik Başarım</div><div class="wishos-stat-val">${mythicCount}</div></div>
           <div class="wishos-stat-card"><div class="muted">Son 7 Gün XP</div><div class="wishos-xp-bars">${barsHTML}</div></div>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="muted" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px">Başarım Vitrini (16 Slot)</span><span class="muted" style="font-size:12px">Slota tıklayarak başarım seç veya değiştir</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="muted" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px">Başarım Vitrini</span><span class="muted" style="font-size:12px"></span></div>
         <div class="wishos-showcase-16">${showcaseTilesHTML}</div>
       `;
 
       const unlockedAll = state.achievements.filter(isUnlocked).sort((a, b) => getUnlockedSortStamp(b) - getUnlockedSortStamp(a));
+  
       document.getElementById("collectorCount").textContent = `(${unlockedAll.length})`;
       const visibleTiles = unlockedAll.slice(0, COLLECTOR_MAX_VISIBLE), extraTiles = Math.max(0, unlockedAll.length - COLLECTOR_MAX_VISIBLE);
       document.getElementById("collectorList").innerHTML = unlockedAll.length
@@ -2339,20 +2798,170 @@ else if (journalCount >= 10) sets.push({ cls: "cyan", text: "📓 Yazar" });
     async function saveQuestModal() { const title = document.getElementById("qTitle").value.trim(); if (!title) return; const period = document.getElementById("qPeriod").value, xp = Number(document.getElementById("qXp").value) || 50, due = document.getElementById("qDue").value || ""; state.quests.unshift({ id: "q_" + Date.now(), title, desc: "", category: "Kişisel", priority: "mid", repeat: "none", period, xp, due, done: false }); pushActivity(`🎯 Yeni hedef eklendi: "${title}"`, "quest"); await storage.save(state); closeQuestModal(); renderQuests(); }
 
     function formatRemaining(dueIso) { if (!dueIso) return ""; const diff = new Date(dueIso).getTime() - Date.now(); if (Number.isNaN(diff)) return ""; if (diff <= 0) return "Süresi doldu"; const totalMin = Math.floor(diff / 60000), d = Math.floor(totalMin / 1440), h = Math.floor((totalMin % 1440) / 60), m = totalMin % 60; return d > 0 ? `${d}g ${h}s kaldı` : (h > 0 ? `${h}s ${m}dk kaldı` : `${m}dk kaldı`); }
-    function renderQuests() {
-      const energy = getLatestEnergy().energy, eMeta = ENERGY_META[energy] || ENERGY_META[3];
-      document.getElementById("questEnergyHint").textContent = `Şu anki enerjin: ${eMeta.icon} ${eMeta.label} • Günlük, haftalık ve aylık hedeflerini yönet.`;
-      const draw = (period, elId, countId) => {
-        const items = state.quests.filter(q => q.period === period), doneCount = items.filter(q => q.done).length;
-        document.getElementById(countId).textContent = `${doneCount}/${items.length}`;
-        document.getElementById(elId).innerHTML = items.length ? items.map(q => { const rem = !q.done && q.due ? formatRemaining(q.due) : ""; return `<div class="quest-item"><div>${rem ? `<div class="quest-remaining">⏳ ${escapeHTML(rem)}</div>` : ""}<div style="font-weight:600;${q.done ? "text-decoration:line-through;opacity:.65" : ""}">${escapeHTML(q.title)}</div><div class="quest-meta-row"><span class="quest-chip">+${q.xp} XP</span>${q.due ? `<span class="quest-chip">📅 ${escapeHTML(q.due.replace("T", " "))}</span>` : ""}</div></div><div style="display:flex;gap:4px;flex-wrap:wrap">${(period === "daily" && !q.done) ? `<button type="button" class="btn" style="padding:4px 7px;font-size:11px" onclick="carryQuestTomorrow('${q.id}')" title="Yarına taşı">→</button>` : ""}<button type="button" class="btn ${q.done ? "gold" : "primary"}" style="padding:4px 8px;font-size:12px" onclick="toggleQuest('${q.id}')">${q.done ? "✓" : "Bitir"}</button><button type="button" class="btn danger" style="padding:4px 8px;font-size:12px" onclick="deleteQuest('${q.id}')">✕</button></div></div>`; }).join("") : `<div class="muted">Hedef yok.</div>`;
-      };
-      draw("daily", "qDaily", "qDailyCount"); draw("weekly", "qWeekly", "qWeeklyCount"); draw("monthly", "qMonthly", "qMonthlyCount"); renderCounters();
+  function renderQuestStats() {
+      const grid = document.getElementById("questStatsGrid");
+      const badge = document.getElementById("questStatsSummaryBadge");
+      if (!grid || !state) return;
+
+      const all = Array.isArray(state.quests) ? state.quests : [];
+      const done = all.filter(q => q.done);
+      const active = all.filter(q => !q.done);
+      const totalDoneXp = done.reduce((sum, q) => sum + (Number(q.xp) || 0), 0);
+      const failed = all.filter(q => !q.done && q.failed);
+      const rate = all.length ? Math.round((done.length / all.length) * 100) : 0;
+      const avgXp = done.length ? Math.round(totalDoneXp / done.length) : 0;
+
+      if (badge) badge.textContent = `Aktif: ${active.length} • Başarılı: ${done.length} • Başarısız: ${failed.length}`;
+      grid.innerHTML = `
+        <div class="quest-stat-card ok">
+          <span class="muted">Tamamlanan Hedef</span>
+          <div class="quest-stat-val" style="color:var(--ok)">${done.length}</div>
+          <div class="quest-stat-sub">Aktif bekleyen: ${active.length}</div>
+        </div>
+        <div class="quest-stat-card gold">
+          <span class="muted">Hedeflerden Kazanılan XP</span>
+          <div class="quest-stat-val" style="color:var(--legendary)">+${totalDoneXp}</div>
+          <div class="quest-stat-sub">Hedef başı ort.: ${avgXp} XP</div>
+        </div>
+        <div class="quest-stat-card">
+          <span class="muted">Başarı Oranı</span>
+          <div class="quest-stat-val" style="color:var(--rare)">%${rate}</div>
+          <div class="quest-stat-sub">Toplam kayıt: ${all.length} hedef</div>
+        </div>
+      `;
     }
 
+    const GOAL_BADGE_TIERS = [
+  { min: 1000, cls: "purple",  text: "🌌 Kader Mimanı" },
+  { min: 750,  cls: "pink",    text: "☄️ Zaman Bükücü" },
+  { min: 500,  cls: "coral",   text: "🐉 Efsane Avcısı" },
+  { min: 350,  cls: "purple",  text: "🧭 Rota Ustası" },
+  { min: 200,  cls: "gold",    text: "🏹 Tam İsabet" },
+  { min: 100,  cls: "cyan",    text: "⚙️ Saat Gibi" },
+  { min: 50,   cls: "emerald", text: "🧲 Odak Mıknatısı" },
+  { min: 25,   cls: "gold",    text: "🪁 Rüzgârı Yakalayan" },
+  { min: 10,   cls: "cyan",    text: "⚡ Hedefe Sadık" }
+];
+
+function getDoneQuestsCount() {
+  const list = state?.quests || state?.goals || [];
+  return list.filter(q => q?.done === true || q?.completed === true || q?.status === "done").length;
+}
+
+function renderCurrentGoalBadgeSlot() {
+  const el = document.getElementById("currentGoalBadgeSlot");
+  if (!el || !state) return;
+
+  const doneQuests = getDoneQuestsCount();
+  const current = GOAL_BADGE_TIERS.find(t => doneQuests >= t.min) || null;
+  const nearest = GOAL_BADGE_TIERS[GOAL_BADGE_TIERS.length - 1]; // ⚡ Hedefe Sadık (10)
+  const nextTier = [...GOAL_BADGE_TIERS].reverse().find(t => doneQuests < t.min) || null;
+
+  if (!current) {
+    el.innerHTML = `
+      <div class="current-goal-badge-slot" style="margin-top:0">
+        <div class="current-goal-badge-left">
+          <div class="current-goal-badge-icon">🏅</div>
+          <div style="min-width:0">
+            <div class="muted" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px">Güncel Hedef Rozeti</div>
+            <div style="font-weight:800;font-size:15px">rozetin yok en yakın rozet =&gt; ${escapeHTML(nearest.text)}</div>
+          </div>
+        </div>
+        <span class="quest-badge">${doneQuests}/${nearest.min}</span>
+      </div>
+    `;
+    return;
+  }
+
+  el.innerHTML = `
+    <div class="current-goal-badge-slot" style="margin-top:0;border-left-color:var(--${escapeHTML(current.cls)})">
+      <div class="current-goal-badge-left">
+        <div class="current-goal-badge-icon">${escapeHTML(current.text.split(" ")[0] || "🏅")}</div>
+        <div style="min-width:0">
+          <div class="muted" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px">Güncel Hedef Rozeti</div>
+          <div style="font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHTML(current.text)}</div>
+          <div class="muted" style="font-size:12px">${nextTier ? `Sonraki: ${escapeHTML(nextTier.text)} (${doneQuests}/${nextTier.min})` : "Maksimum rozet seviyesindesin!"}</div>
+        </div>
+      </div>
+      <span class="quest-badge">${doneQuests} hedef</span>
+    </div>
+  `;
+}
+
+
+    function syncExpiredQuests() {
+  if (!Array.isArray(state?.quests)) return false;
+  const now = Date.now();
+  let changed = false;
+  for (const q of state.quests) {
+    if (!q.done && !q.failed && q.due) {
+      const dueMs = new Date(q.due).getTime();
+      if (!Number.isNaN(dueMs) && dueMs <= now) {
+        q.failed = true;
+        q.failedAt = todayStr();
+        changed = true;
+        pushActivity(`⌛ Süresi doldu (Başarısız): "${q.title}"`, "quest");
+      }
+    }
+  }
+  return changed;
+}
+
+    function renderQuests() {
+      syncExpiredQuests();
+      const energy = getLatestEnergy().energy, eMeta = ENERGY_META[energy] || ENERGY_META[3];
+      document.getElementById("questEnergyHint").textContent = `Şu anki enerjin: ${eMeta.icon} ${eMeta.label} • Günlük, haftalık ve aylık hedeflerini yönet.`;
+const draw = (period, elId, countId) => {
+  const now = Date.now();
+  pruneQuestGrace(now);
+  const allPeriod = state.quests.filter(q => q.period === period);
+  const doneCount = allPeriod.filter(q => q.done).length;
+  const visibleItems = allPeriod.filter(q => {
+    if (q.failed) return false;
+    if (!q.done) return true;
+    return (questDoneGraceUntil.get(q.id) || 0) > now;
+  });
+
+        document.getElementById(countId).textContent = `${visibleItems.length} aktif`;
+        document.getElementById(elId).innerHTML = visibleItems.length
+          ? visibleItems.map(q => {
+              const rem = q.due ? formatRemaining(q.due) : "";
+           const isGraceDone = !!q.done;
+const secLeft = isGraceDone
+  ? Math.max(1, Math.ceil(((questDoneGraceUntil.get(q.id) || now) - now) / 1000))
+  : 0;
+
+return `<div class="quest-item ${isGraceDone ? "done-grace" : ""}"><div>${rem ? `<div class="quest-remaining">⏳ ${escapeHTML(rem)}</div>` : ""}<div style="font-weight:600">${escapeHTML(q.title)}</div><div class="quest-meta-row"><span class="quest-chip">+${q.xp} XP</span>${q.due ? `<span class="quest-chip">📅 ${escapeHTML(q.due.replace("T", " "))}</span>` : ""}${isGraceDone ? `<span class="quest-chip done-chip">✓ Tamamlandı </span>` : ""}</div></div><div style="display:flex;gap:4px;flex-wrap:wrap">${isGraceDone ? `<button type="button" class="btn" style="padding:4px 8px;font-size:12px" onclick="toggleQuest('${q.id}')">Geri Al</button>` : `${period === "daily" ? `<button type="button" class="btn" style="padding:4px 7px;font-size:11px" onclick="carryQuestTomorrow('${q.id}')" title="Yarına taşı">→</button>` : ""}<button type="button" class="btn primary" style="padding:4px 8px;font-size:12px" onclick="toggleQuest('${q.id}')">Bitir</button>`}<button type="button" class="btn danger" style="padding:4px 8px;font-size:12px" onclick="deleteQuest('${q.id}')">✕</button></div></div>`;}).join("")
+          : `<div class="muted">${doneCount > 0 ? "Aktif hedef yok (tamamlananlar kayıtta)." : "Hedef yok."}</div>`;
+      };
+      draw("daily", "qDaily", "qDailyCount");
+      draw("weekly", "qWeekly", "qWeeklyCount");
+      draw("monthly", "qMonthly", "qMonthlyCount");
+      renderQuestStats();
+      renderCurrentGoalBadgeSlot();
+    }
     async function carryQuestTomorrow(id) { const q = state.quests.find(x => x.id === id); if (!q) return; const base = q.due ? new Date(q.due) : new Date(); if (Number.isNaN(base.getTime())) return; base.setDate(base.getDate() + 1); const p = n => String(n).padStart(2, "0"); q.due = `${base.getFullYear()}-${p(base.getMonth() + 1)}-${p(base.getDate())}T${p(base.getHours())}:${p(base.getMinutes())}`; pushActivity(`➡️ Hedef yarına taşındı: "${q.title}"`, "quest"); await storage.save(state); renderQuests(); }
-    async function toggleQuest(id) { const q = state.quests.find(x => x.id === id); if (!q) return; q.done = !q.done; const xp = q.xp || 50; if (q.done) { recordXpGain(xp); pushActivity(`🎯 Hedef tamamlandı: "${q.title}" • +${xp} XP`, "quest"); checkMilestoneAchievements(); } else { recordXpGain(-xp); revokeUnmetMilestoneAchievements(); pushActivity(`↩️ Hedef geri alındı: "${q.title}" • -${xp} XP`, "quest"); } await storage.save(state); render(); }
-    async function deleteQuest(id) { const snapshot = structuredClone(state), q = state.quests.find(x => x.id === id); if (!q) return; state.quests = state.quests.filter(x => x.id !== id); await storage.save(state); showUndoToast(`"${q.title}" silindi`, snapshot); renderQuests(); }
+    async function toggleQuest(id) {
+  const q = state.quests.find(x => x.id === id);
+  if (!q) return;
+  q.done = !q.done;
+  const xp = q.xp || 50;
+
+  if (q.done) {
+    questDoneGraceUntil.set(q.id, Date.now() + QUEST_GRACE_MS);
+    recordXpGain(xp);
+    pushActivity(`🎯 Hedef tamamlandı: "${q.title}" • +${xp} XP`, "quest");
+    checkMilestoneAchievements();
+  } else {
+    questDoneGraceUntil.delete(q.id);
+    recordXpGain(-xp);
+    revokeUnmetMilestoneAchievements();
+    pushActivity(`↩️ Hedef geri alındı: "${q.title}" • -${xp} XP`, "quest");
+  }
+
+  await storage.save(state);
+  render();
+}async function deleteQuest(id) { const snapshot = structuredClone(state), q = state.quests.find(x => x.id === id); if (!q) return; state.quests = state.quests.filter(x => x.id !== id); await storage.save(state); showUndoToast(`"${q.title}" silindi`, snapshot); renderQuests(); }
 
     function insertJournalTemplate() { const ta = document.getElementById("journalText"), tpl = "Bugün öne çıkan:\n- \n\nMinnettar olduğum şey:\n- \n\nYarınki odak:\n- "; ta.value = ta.value ? `${ta.value.trim()}\n\n${tpl}` : tpl; updateJournalStats(); ta.focus(); }
     function updateJournalStats() { const text = document.getElementById("journalText").value || "", words = text.trim() ? text.trim().split(/\s+/).length : 0; document.getElementById("journalStats").textContent = `${words} kelime • ${text.length} karakter`; }
@@ -2387,7 +2996,7 @@ else if (journalCount >= 10) sets.push({ cls: "cyan", text: "📓 Yazar" });
             const rangeText = g.dates.length > 1 ? `${fmtDateTR(oldestDate)} → ${fmtDateTR(latestDate)}` : fmtDateTR(latestDate);
             return `<div class="mood-history-item" onclick="openJournalReader('${latestDate}')"><div class="mood-history-date">${g.dates.length} gün • ${escapeHTML(rangeText)} ${g.pinnedCount ? `📌${g.pinnedCount}` : ""}</div><div class="mood-history-val">${escapeHTML(g.mood)}</div></div>`;
           }).join("")
-        : `<div class="muted">Henüz mod kaydı yok.</div>`;
+        : `<div class="muted"></div>`;
       const filtered = allEntries.filter(e => (activeJournalMood === "Tümü" || e.mood === activeJournalMood) && (!q || e.date.includes(q) || e.title.toLowerCase().includes(q) || e.text.toLowerCase().includes(q) || e.mood.toLowerCase().includes(q)));
       document.getElementById("journalHistory").innerHTML = filtered.length ? filtered.map(e => `<div class="journal-card ${e.pinned ? "pinned" : ""}" onclick="openJournalReader('${e.date}')"><div class="journal-card-head"><span class="journal-card-date">${escapeHTML(fmtDateTR(e.date))}</span><span>${e.pinned ? "📌" : ""} ${escapeHTML(e.mood)}</span></div>${e.title ? `<div class="journal-card-title">${escapeHTML(e.title)}</div>` : ""}<div class="journal-card-body">${escapeHTML(e.text)}</div><div class="journal-card-foot"><span>Defterde aç</span><span>${e.text.trim().split(/\s+/).filter(Boolean).length} kelime</span></div></div>`).join("") : `<div class="muted">Filtreye uygun günlük bulunamadı.</div>`;
       const pad = document.getElementById("journalScratchpad"); if (pad && document.activeElement !== pad) pad.value = state.scratchpad || "";
@@ -2569,8 +3178,9 @@ else if (journalCount >= 10) sets.push({ cls: "cyan", text: "📓 Yazar" });
     };
 
     function switchTab(tab) { activeTab = tab; document.querySelectorAll("#tabs button[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tab)); document.querySelectorAll("main > section").forEach(s => s.classList.toggle("hidden-tab", s.id !== `tab-${tab}`)); if (tab === "profile") renderProfile(); if (tab === "achievements") renderAchievements(); if (tab === "quests") renderQuests(); if (tab === "lists") renderLists(); if (tab === "vault") renderVault(); if (tab === "health") renderHealth(); if (tab === "journal") renderJournal(); if (tab === "manage") { updateCreatorPreview(); renderManageDeleteList(); } }
-    function render() { renderProfile(); renderAchievements(); renderQuests(); renderLists(); renderVault(); renderHealth(); renderJournal(); renderCounters(); }
-
+    function render() {
+      switchTab(activeTab);
+    }
     function initEvents() {
       document.querySelectorAll("#tabs button[data-tab]").forEach(b => b.addEventListener("click", () => { playUiClickSound(); switchTab(b.dataset.tab); }));
       document.querySelectorAll("#tabs button[data-open-settings]").forEach(b => b.addEventListener("click", () => { playUiClickSound(); openSettingsModal(); }));
@@ -2602,18 +3212,123 @@ else if (journalCount >= 10) sets.push({ cls: "cyan", text: "📓 Yazar" });
       document.getElementById("cImage").addEventListener("change", (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { draftCounterImage = String(r.result || ""); document.getElementById("cImageLabel").textContent = f.name; updateCounterLogoPreview(); }; r.readAsDataURL(f); });
       document.getElementById("mAvatarFile").addEventListener("change", (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { draftAvatar = String(r.result || DEFAULT_AVATAR); document.getElementById("mAvatarText").value = ""; openProfileModal(); }; r.readAsDataURL(f); });
       window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") { closeSettingsModal(); closeLogModal(); closeShowcasePicker(); closeQuestModal(); closeCounterModal(); closeJournalModal(); closeProfileModal(); closeEnergyModal(); closeEditAchModal(); closeClockMode(); document.getElementById("emojiPickerPopover")?.classList.remove("open"); }
-  if (e.key === "F11") { e.preventDefault(); document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  if (e.key === "Escape") { closeSettingsModal(); closeLogModal(); closeShowcasePicker(); closeQuestModal(); closeCounterModal(); closeJournalModal(); closeProfileModal(); closeEnergyModal(); closeEditAchModal(); closeClockMode(); document.getElementById("emojiPickerPopover")?.classList.remove("open"); closeStopwatchMode(); }
   if (e.altKey && e.key.toLowerCase() === "f") { e.preventDefault(); openClockMode(); }
   if (e.altKey && /^[1-8]$/.test(e.key)) { e.preventDefault(); const tabs = ["profile", "achievements", "quests", "lists", "vault", "health", "journal", "manage"]; switchTab(tabs[Number(e.key) - 1]); }
 });
+    document.addEventListener("click", (e) => {
+        if (e.target.closest("#tabs")) return;
+        const clickable = e.target.closest("button, .btn, .pill-btn, .showcase-tile, .gender-pill, .settings-row-btn, .energy-choice-btn, .emoji-item-btn, .custom-cat-emoji-btn");
+        if (!clickable) return;
+        if (clickable.disabled || clickable.getAttribute("aria-disabled") === "true") return;
+        playUiClickSound();
+      });
     }
+
+    
+    const CATEGORY_EMOJIS = ["📌","🎬","📖","▶️","🎮","📺","🎌","🎧","🧩","☕","🍜","✈️","🏋️","🎨","🎵","💡","⭐","🔥","💎","🍀","🛡️","🚀","🗺️","📷"];
+    const BASE_LIST_CATEGORIES = [
+      { key: "movies", label: "Filmler", icon: "🎬", builtIn: true },
+      { key: "books", label: "Kitaplar", icon: "📖", builtIn: true },
+      { key: "videos", label: "Videolar", icon: "▶️", builtIn: true },
+      { key: "games100", label: "Oyunlar", icon: "🎮", builtIn: true }
+    ];
+    let draftCategoryEmoji = "📌";
+
+    function getAllListCategories() {
+      const custom = Array.isArray(state.customListCategories) ? state.customListCategories.slice(0, MAX_CUSTOM_CATEGORIES) : [];
+      return [...BASE_LIST_CATEGORIES, ...custom];
+    }
+
+    function syncListKindSelect() {
+      const sel = document.getElementById("listKind");
+      if (!sel) return;
+      const prev = sel.value;
+      const cats = getAllListCategories();
+      sel.innerHTML = cats.map(c => `<option value="${escapeHTML(c.key)}">${escapeHTML(c.icon)} ${escapeHTML(c.label)}</option>`).join("");
+      if (prev && cats.some(c => c.key === prev)) sel.value = prev;
+    }
+
+    function syncCreateCategoryButton() {
+      const count = (state.customListCategories || []).length;
+      const btn = document.getElementById("openCreateCategoryBtn");
+      const hint = document.getElementById("customCategoryLimitHint");
+      const saveBtn = document.getElementById("saveCreateCategoryBtn");
+      if (btn) {
+        btn.disabled = count >= MAX_CUSTOM_CATEGORIES;
+        btn.textContent = count >= MAX_CUSTOM_CATEGORIES ? `Kategori Dolu (${count}/${MAX_CUSTOM_CATEGORIES})` : "+ Kategori Oluştur";
+      }
+      if (hint) hint.textContent = `${count} / ${MAX_CUSTOM_CATEGORIES} özel kategori kullanılıyor`;
+      if (saveBtn) saveBtn.disabled = count >= MAX_CUSTOM_CATEGORIES;
+    }
+
+    function renderCategoryEmojiGrid() {
+      const grid = document.getElementById("customCategoryEmojiGrid");
+      if (!grid) return;
+      grid.innerHTML = CATEGORY_EMOJIS.map(em => `<button type="button" class="custom-cat-emoji-btn ${draftCategoryEmoji === em ? "active" : ""}" onclick="selectCategoryEmoji('${em}')">${em}</button>`).join("");
+    }
+
+    function selectCategoryEmoji(em) {
+      draftCategoryEmoji = em;
+      const inp = document.getElementById("newCategoryEmoji");
+      if (inp) inp.value = em;
+      renderCategoryEmojiGrid();
+    }
+
+    function pickRandomCategoryEmoji() {
+      const em = CATEGORY_EMOJIS[Math.floor(Math.random() * CATEGORY_EMOJIS.length)];
+      selectCategoryEmoji(em);
+    }
+
+    function openCreateCategoryModal() {
+      state.customListCategories = Array.isArray(state.customListCategories) ? state.customListCategories : [];
+      if (state.customListCategories.length >= MAX_CUSTOM_CATEGORIES) {
+        return alert(`En fazla ${MAX_CUSTOM_CATEGORIES} özel kategori oluşturabilirsin.`);
+      }
+      draftCategoryEmoji = "📌";
+      document.getElementById("newCategoryName").value = "";
+      document.getElementById("newCategoryEmoji").value = draftCategoryEmoji;
+      renderCategoryEmojiGrid();
+      syncCreateCategoryButton();
+      document.getElementById("createCategoryModal").classList.add("open");
+      document.getElementById("newCategoryName").focus();
+    }
+
+    function closeCreateCategoryModal() {
+      document.getElementById("createCategoryModal").classList.remove("open");
+    }
+
+    async function saveCustomCategory() {
+      state.customListCategories = Array.isArray(state.customListCategories) ? state.customListCategories : [];
+      if (state.customListCategories.length >= MAX_CUSTOM_CATEGORIES) {
+        return alert(`En fazla ${MAX_CUSTOM_CATEGORIES} özel kategori oluşturabilirsin.`);
+      }
+      const label = (document.getElementById("newCategoryName").value || "").trim();
+      if (!label) return document.getElementById("newCategoryName").focus();
+      const icon = (document.getElementById("newCategoryEmoji").value || draftCategoryEmoji || "📌").trim().slice(0, 4) || "📌";
+      const slug = label.toLowerCase().replace(/[^a-z0-9ğüşöçı]+/gi, "_") || "custom";
+      const key = `custom_${slug}_${Date.now().toString(36)}`;
+      state.customListCategories.push({ key, label, icon, builtIn: false });
+      state.lists[key] = Array.isArray(state.lists[key]) ? state.lists[key] : [];
+      pushActivity(`📁 Yeni liste kategorisi eklendi: ${icon} ${label}`, "system");
+      await storage.save(state);
+      closeCreateCategoryModal();
+      syncListKindSelect();
+      document.getElementById("listKind").value = key;
+      renderLists();
+    }
+
+    document.getElementById("newCategoryEmoji")?.addEventListener("input", (e) => {
+      draftCategoryEmoji = e.target.value || "📌";
+      renderCategoryEmojiGrid();
+    });
 
     (async function boot() {
       applyTheme(localStorage.getItem(THEME_KEY) || "dark");
       applyMute(localStorage.getItem(MUTE_KEY) === "1");
       applyTopClock(localStorage.getItem(CLOCK_KEY) !== "0");
       applyProfileSidebar(localStorage.getItem(SIDEBAR_KEY) !== "0");
+      applyHiddenTabs(getHiddenTabs());
       startBgStars();
       startTopbarStars();
       state = await storage.load();
