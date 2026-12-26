@@ -338,7 +338,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
       padding: 6px 2px 12px;
       margin-bottom: 12px;
       border-bottom: 1px solid var(--border);
@@ -349,14 +350,42 @@
       letter-spacing: .4px;
       color: var(--muted);
       text-transform: uppercase;
+      flex: 0 0 auto;
     }
     .lists-top-actions {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
+      flex: 1 1 260px;
+      justify-content: flex-end;
     }
-    .lists-form-grid { display: grid; grid-template-columns: 165px minmax(0, 1fr) 120px 120px 115px auto; gap: 8px; align-items: center; }
-    .lists-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .lists-top-actions input {
+      flex: 1 1 160px;
+      min-width: 140px;
+    }
+    .lists-top-actions select,
+    .lists-top-actions button {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+   .lists-note-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .lists-note-row > input {
+      flex: 1 1 240px;
+      min-width: 0;
+    }
+    .lists-note-row > .btn {
+      flex: 0 0 auto;
+      min-width: 120px;
+      white-space: nowrap;
+    }
+   .lists-form-grid { display: grid; grid-template-columns: 165px minmax(0, 1fr) 120px 120px 115px; gap: 8px; align-items: center; }.lists-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     .list-item-card { background: var(--bg-2); border: 1px solid var(--border); border-radius: 11px; padding: 11px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .list-item-title { font-weight: 700; font-size: 14px; }
     .list-item-meta { font-size: 11px; color: var(--muted); margin-top: 3px; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
@@ -808,7 +837,7 @@
         <div class="lists-top-bar">
           <div class="lists-top-title">📌 Koleksiyon &amp; Filtre</div>
           <div class="lists-top-actions">
-            <input id="listSearch" placeholder="Listelerde ara..." style="min-width:190px" />
+            <input id="listSearch" placeholder="Listelerde ara..." />
             <select id="listStatusFilter">
               <option value="Tamamlandı">Tamamlandı</option>
               <option value="Devam Ediyor">Devam Ediyor</option>
@@ -848,14 +877,14 @@
             <option value="2">⭐ 2/10</option>
             <option value="1">⭐ 1/10</option>
           </select>
-          <button type="button" class="btn primary" onclick="addListItem()">+ Ekle</button>
         </div>
-        <div class="form-grid" style="margin-top:8px">
+        <div class="lists-note-row">
           <input id="listNote" placeholder="Kısa yorum veya not..." maxlength="200" />
           <input id="listSharedNote" placeholder="Ortak izleme / paylaşım notu..." maxlength="200" style="display:none" />
+          <button type="button" class="btn primary" onclick="addListItem()">+ Ekle</button>
         </div>
       </div>
-<div class="lists-grid" id="listsGridContainer"></div>
+      <div class="lists-grid" id="listsGridContainer"></div>
     </section>
 
     <section id="tab-vault" class="hidden-tab">
